@@ -55,27 +55,45 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 
 #### 3.1.1 最近代码位置（AutoBookmarks）
 
-可快速回到最近编辑位置。
+最近代码位置和设计器布局会以标签形式显示在窗口标题区域。IDE 会根据最近访问、修改等因素决定标签列表，并随项目保存/恢复。
+
+- 点击标题栏中的位置标签可跳转。
+- 也可按 `Ctrl + 3` 等快捷方式跳转到对应位置（按序号）。
+
+要禁用 AutoBookmarks：关闭 IDE，编辑对应产品的 `b4xV5.ini`（`%AppData%\Anywhere Software\...`），将 `ShowAutoBookmarks` 设为 `False`。
 
 #### 3.1.2 快速搜索框
 
-用于在 IDE 中快速查找。
+用于在 IDE 中快速查找代码/符号（见“快速搜索”章节）。
 
 ### 3.2 工具栏
 
-提供常用操作按钮（保存、运行、调试等）。
+常用按钮（部分）：
+- 新建（Ctrl+N）/打开/保存（Ctrl+S）/导出 Zip
+- 复制/剪切/粘贴、撤销/重做
+- 书签、后退/前进（Alt+Left/Alt+Right）、导航历史（Alt+N）
+- 块注释（Ctrl+Q）/取消块注释（Ctrl+W）、缩进
+- 运行（F5）；调试 Step In/Over/Out（F8/F9/F10）、Stop、Restart（F11）
+- 编译选项与条件编译选项
 
 ### 3.3 File（文件）菜单
 
-新建、打开、保存、导出等。
+- New / Open Source / Save / Export As Zip
+- Print Preview / Print
+- Exit
+- 最近打开项目列表
 
 ### 3.4 Edit（编辑）菜单
 
-撤销/重做、查找/替换、注释等。
+- Cut / Copy / Paste / Duplicate Line
+- Undo / Redo / Move Line(s) Up-Down
+- Find / Replace、Quick Search、Find All References、Find Sub
+- Block Comment/Uncomment、Auto Format
+- Remove All Breakpoints、Outlining
 
 ### 3.5 Project（项目）菜单
 
-编译、构建、添加模块等。
+常见项（按平台略有差异）：Add New/Existing Module、Build Configurations、Compile to Library (Alt+5)、Libraries Manager、B4J Build Standalone Package 等。
 
 #### 3.5.1 添加新模块
 
@@ -83,11 +101,15 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 
 ##### 3.5.1.1 类模块
 
-用于类与 CustomView。
+类模块用于封装对象和逻辑；B4XPages 项目中页面通常也是类模块。
 
 #### 3.5.2 添加现有模块
 
-可链接已有模块文件。
+可导入已有 `.bas` / `.b4x` 等模块文件。
+
+#### 3.5.3 B4J Build Standalone Package
+
+B4J 可通过 Build Standalone Package 生成可分发包（配合 Java/JDK/打包工具）。
 
 #### 3.5.3 B4J 构建独立包
 
