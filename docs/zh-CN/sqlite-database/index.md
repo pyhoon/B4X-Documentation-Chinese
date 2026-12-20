@@ -105,40 +105,128 @@ rs.Close
 #### 2.2.7 过滤 WHERE
 
 ```b4x
-Dim rs As ResultSet = SQL1.ExecQuery2("SELECT * FROM persons WHERE age >= ?", Array As String(25))
+' 仅年龄 > 20
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT * FROM persons WHERE age > 20")
+
+' 姓氏为 Smith
+rs = SQL1.ExecQuery("SELECT * FROM persons WHERE LastName = 'Smith'")
+
+' 文本包含
+rs = SQL1.ExecQuery("SELECT FirstName, LastName FROM persons WHERE FirstName LIKE '%oh%'")
 ```
 
 #### 2.2.8 排序 ORDER BY
 
 ```b4x
-Dim rs As ResultSet = SQL1.ExecQuery("SELECT * FROM persons ORDER BY name ASC")
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT * FROM persons ORDER BY LastName ASC")
+rs = SQL1.ExecQuery("SELECT * FROM persons ORDER BY age DESC")
 ```
 
 #### 2.2.9 限制行数 LIMIT / OFFSET
 
 ```b4x
-Dim rs As ResultSet = SQL1.ExecQuery("SELECT * FROM persons LIMIT 10 OFFSET 20")
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT * FROM persons LIMIT 3")        ' 前 3 行
+rs = SQL1.ExecQuery("SELECT * FROM persons LIMIT 1 OFFSET 3") ' 跳过前 3 行后取 1 行
 ```
 
 #### 2.2.10 日期/时间函数
 
-SQLite 提供日期/时间函数（如 `date()`、`time()`、`datetime()`、`strftime()`），可在 SQL 中直接使用。
+SQLite 日期/时间函数示例：
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT date('now')")                 ' 2013-07-15
+rs = SQL1.ExecQuery("SELECT time('now')")                                 ' 12:54:32
+rs = SQL1.ExecQuery("SELECT datetime('now')")                             ' 2013-07-15 12:54:32
+rs = SQL1.ExecQuery("SELECT strftime('%d.%m.%Y', 'now')")                 ' 15.07.2013
+```
+
+存储日期时可用 `Ticks`（毫秒）并在查询中转换：
+
+```b4x
+DateTime.DateFormat = "yyyy-MM-dd HH:mm:ss"
+Dim DateTicks As Long = DateTime.DateParse("2013-07-15 00:00:00")
+Query = "INSERT INTO persons VALUES(NULL, 'Alain', 'Baur', 876, " & DateTicks & ", 524.45, 'Lausanne')"
+SQL1.ExecNonQuery(Query)
+
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT datetime(birthdate / 1000, 'unixepoch', 'localtime') FROM persons WHERE ID = 26")
+```
 
 #### 2.2.11 其他函数
 
-常用函数示例：
+##### 2.2.11.1 获取列数据类型 `typeof()`
 
-- `typeof()`：列数据类型
-- `length()`：数据长度
-- `substr()`：子字符串
-- `replace()`：替换字符串
-- `instr()`：查找子串
-- `round()`：四舍五入
-- `count()`：行数
-- `sqlite_master`：数据库中的表信息
-- `PRAGMA table_info(TableName)`：列信息
-- `changes()`：最近更改的行数
-- `last_insert_rowid()`：最后插入行的 rowid
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT typeof(FirstName), typeof(LastName), typeof(age), typeof(birthdate), typeof(Height), typeof(City) FROM persons WHERE ID = 5")
+```
+
+##### 2.2.11.2 获取列数据最大长度 `length()`
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT max(length(FirstName)) FROM persons")
+```
+
+##### 2.2.11.3 获取子字符串 `substr()`
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT FirstName, substr(FirstName, 2, 4) FROM persons")
+```
+
+##### 2.2.11.4 替换字符串 `replace()`
+
+```b4x
+SQL1.ExecNonQuery("UPDATE persons SET FirstName = replace(FirstName, 'A', 'AA')")
+```
+
+##### 2.2.11.5 查找子字符串 `instr()`
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT FirstName, instr(FirstName, 'in') FROM persons WHERE instr(FirstName, 'in') > 0")
+```
+
+##### 2.2.11.6 四舍五入 `round()`
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT Height, round(Height) FROM persons")
+```
+
+##### 2.2.11.7 获取行数 `count()`
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT count(FirstName) FROM persons")
+```
+
+##### 2.2.11.8 获取数据库中的表 `sqlite_master`
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT name FROM sqlite_master WHERE type = 'table'")
+```
+
+##### 2.2.11.9 获取表的列名（通过空查询）
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT * FROM persons LIMIT 1")
+For i = 0 To rs.ColumnCount - 1
+    Log(rs.GetColumnName(i))
+Next
+```
+
+##### 2.2.11.10 获取变更行数 `changes()`
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT changes()")
+```
+
+##### 2.2.11.11 获取 PRIMARY KEY / rowid
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT rowid FROM persons")
+```
+
+##### 2.2.11.12 获取最后插入的 rowid
+
+```b4x
+Dim rs As ResultSet = SQL1.ExecQuery("SELECT last_insert_rowid()")
+```
 
 #### 2.2.12 ResultSet（B4A、B4i、B4J）
 
@@ -177,21 +265,33 @@ SQL1.ExecNonQuery("DELETE FROM persons WHERE id = 1")
 #### 2.2.16 重命名表 ALTER TABLE ... RENAME TO
 
 ```b4x
-SQL1.ExecNonQuery("ALTER TABLE persons RENAME TO people")
+SQL1.ExecNonQuery("ALTER TABLE TableName RENAME TO NewTableName")
 ```
 
 #### 2.2.17 添加列 ALTER TABLE ... ADD COLUMN
 
 ```b4x
-SQL1.ExecNonQuery("ALTER TABLE persons ADD COLUMN city TEXT")
+SQL1.ExecNonQuery("ALTER TABLE TableName ADD COLUMN ColN TEXT")
 ```
 
-添加列后，可能需要为旧数据更新默认值。
+##### 2.2.17.1 添加列后更新数据库
+
+添加新列后，可为已有行设置默认值：
+
+```b4x
+' 将新列所有行设为空字符串
+SQL1.ExecNonQuery("UPDATE TableName SET ColN = ''")
+
+' 按条件更新
+SQL1.ExecNonQuery("UPDATE TableName SET ColN = 'ValueNew' WHERE ColN = 'ValueOld'")
+```
 
 #### 2.2.18 删除表 DROP TABLE
 
+`DROP TABLE` 会从数据库中完全删除表及其索引/触发器，无法恢复。`IF EXISTS` 可避免表不存在时报错。
+
 ```b4x
-SQL1.ExecNonQuery("DROP TABLE IF EXISTS persons")
+SQL1.ExecNonQuery("DROP TABLE IF EXISTS TableName")
 ```
 
 #### 2.2.19 插入图片
@@ -232,8 +332,7 @@ rs.Close
 
 推荐使用参数化版本：
 
-- `ExecQuery2`
-- `ExecNonQuery2`
+- `ExecQuery2` / `ExecNonQuery2`（也有 `ExecQuerySingleResult2`）
 
 优点：
 - 避免 SQL 注入/字符串转义问题
@@ -243,29 +342,41 @@ rs.Close
 示例：
 
 ```b4x
-' 不推荐
-SQL1.ExecNonQuery("INSERT INTO persons VALUES (NULL, '" & edtName.Text & "', " & edtAge.Text & ")")
+' ExecQuery（需自行处理引号与类型）
+ResultSet1 = SQL1.ExecQuery("SELECT * FROM TableName WHERE Col1 = '" & MyText & "' AND Col2 >= " & minVal & " AND Col2 <= " & maxVal)
 
-' 推荐
-SQL1.ExecNonQuery2("INSERT INTO persons VALUES (NULL, ?, ?)", Array As Object(edtName.Text, edtAge.Text))
+' ExecQuery2（推荐：用 ? 占位）
+ResultSet1 = SQL1.ExecQuery2("SELECT * FROM TableName WHERE Col1 = ? AND Col2 >= ? AND Col2 <= ?", Array As String(MyText, minVal, maxVal))
 ```
 
-#### 2.2.22 批量插入与事务
+```b4x
+' ExecNonQuery
+SQL1.ExecNonQuery("INSERT INTO table1 VALUES('abc', 1, 2)")
+
+' ExecNonQuery2（推荐）
+SQL1.ExecNonQuery2("INSERT INTO table1 VALUES(?, ?, ?)", Array As String("abc", 3, 4))
+```
+
+注意：使用 `ExecQuery`/`ExecNonQuery` 时，文本值需要自己加引号；使用 `ExecQuery2`/`ExecNonQuery2` 时不要手动加引号。
+
+#### 2.2.22 批量插入与事务（BeginTransaction / EndTransaction）
 
 逐条插入大量数据时很慢。应使用事务：
 
 ```b4x
 SQL1.BeginTransaction
 Try
-    For i = 1 To 1000
-        SQL1.ExecNonQuery2("INSERT INTO table1 VALUES (?, ?)", Array As Object(i, "Name " & i))
-    Next
-    SQL1.TransactionSuccessful
+   For i = 1 To 500
+      SQL1.ExecNonQuery2("INSERT INTO table1 VALUES ('def', ?, ?)", Array As String(i, i))
+   Next
+   SQL1.TransactionSuccessful
 Catch
-    Log(LastException.Message)
+   Log(LastException.Message) 'no changes will be made
 End Try
 SQL1.EndTransaction
 ```
+
+说明：只有调用 `TransactionSuccessful` 后，事务中的更改才会提交；发生异常时不会提交更改。
 
 #### 2.2.23 异步查询
 
@@ -295,34 +406,67 @@ Log("Success = " & Success)
 
 ### 2.3 多表
 
-数据库可以包含多个表。可以通过 SQL `JOIN` 或多次查询组合数据。设计时应明确主键/外键关系并保持命名一致。
+数据库可以包含多个表。示例（SQLiteLight4）使用 3 个表：`Stock`、`Products`、`Suppliers`。
+
+```b4x
+Query = "SELECT Stock.Number, Products.Name AS Product, Suppliers.Name AS Supplier, " & _
+        "Products.Price AS Price, Stock.Number * Products.Price AS Value, " & _
+        "date(Stock.Date / 1000, 'unixepoch') AS Date"
+Query = Query & " FROM Stock, Products, Suppliers"
+Query = Query & " WHERE Products.rowid = Stock.ProductID AND Suppliers.rowid = Products.SupplierID"
+```
+
+要点：
+- 通过 `WHERE` 建立表关联（如 `Products.rowid = Stock.ProductID`）。
+- 可用 `AS` 指定列别名。
+- 日期若以 B4X `Ticks` 存储，需除以 1000 再用 SQLite `date(..., 'unixepoch')`。
 
 ### 2.4 事务速度
 
-事务能显著提高批量写入性能。大量 `INSERT/UPDATE` 时应始终使用事务或批处理。
+当需要执行大量插入时，应使用 `BeginTransaction` / `EndTransaction`，速度会显著提升。只有调用 `TransactionSuccessful` 才会提交；异常时不提交更改。
+
+```b4x
+SQL1.BeginTransaction
+Try
+    For i = 1 To 1000
+        SQL1.ExecNonQuery("INSERT INTO table1 VALUES(...)")
+    Next
+    SQL1.TransactionSuccessful
+Catch
+    Log(LastException.Message) 'no changes will be made
+End Try
+SQL1.EndTransaction
+```
 
 ### 2.5 第一步
 
 #### 2.5.1 引用 SQLite 库
 
-在 IDE 的 Libraries Manager（库管理器）中勾选 SQL/SQLite 相关库（按平台名称略有不同）。
+在 IDE 的 Libs（库）选项卡中勾选 SQL/SQLite 相关库（按平台而定）。
 
-#### 2.5.2 声明 SQL 对象
+#### 2.5.2 声明 SQLite
 
-```b4x
-Private SQL1 As SQL
-```
-
-#### 2.5.3 初始化 SQL 对象和变量
+建议在公共位置声明：
 
 ```b4x
-If File.Exists(File.DirInternal, "persons.db") = False Then
-    File.Copy(File.DirAssets, "persons.db", File.DirInternal, "persons.db")
-End If
-SQL1.Initialize(File.DirInternal, "persons.db", True)
+Sub Process_Globals
+    Public SQL1 As SQL
+    Public SQLDataBasePath As String
+    Public SQLDataBaseName As String
+End Sub
 ```
 
-（根据平台选择合适的数据库目录。）
+B4XPages 项目中通常放在 `B4XMainPage`；B4A 也可放在 `Starter` 服务模块。
+
+#### 2.5.3 初始化 SQLite
+
+设置路径和文件名后初始化（路径因平台而异）。若数据库来自 `File.DirAssets`，首次运行时先复制到可写目录。
+
+```b4x
+SQLDataBasePath = xui.DefaultFolder
+SQLDataBaseName = "persons.db"
+SQL1.Initialize(SQLDataBasePath, SQLDataBaseName, True)
+```
 
 ### 2.6 第一个简单示例：SQLiteLight1
 
@@ -370,40 +514,46 @@ End Sub
 
 ### 2.10 SQLite Viewer
 
-可使用 SQLite Viewer 工具查看和调试数据库内容（见原文工具说明）。
+SQLite Viewer 是一个 B4J 工具程序，可用于查看/调试 SQLite 数据库（表、数据、结构）。当数据库行为异常时，可用它检查实际内容。
 
 ## 3 DBUtils 版本 2
 
-DBUtils 是一个实用模块，封装了常见 SQLite 操作，减少重复代码。
+DBUtils 是一个代码模块（非库），封装了常见 SQLite 操作，减少重复代码。它有 B4A/B4i/B4J 版本，接口基本一致。
 
-### 3.1 DBUtils 函数
+### 3.1 DBUtils 函数（常用）
 
-常用函数包括：
+- `CopyDBFromAssets(FileName As String)`（B4A/B4i）：将数据库从 assets 复制到可写目录。
+- `CopyDBFromAssets(Dir As String, FileName As String)`（B4J）：从指定目录复制数据库。
+- `CreateTable(SQL As SQL, TableName As String, FieldsAndTypes As Map, PrimaryKey As String)`：创建表（若不存在）。
+- `DropTable(SQL As SQL, TableName As String)`：删除表。
+- `TableExists(SQL As SQL, TableName As String) As Boolean`：判断表是否存在。
+- `InsertMaps(SQL As SQL, TableName As String, ListOfMaps As List)`：批量插入 Map 列表。
+- `UpdateRecord(SQL As SQL, TableName As String, Field As String, NewValue As Object, WhereFieldEquals As Map)`：更新记录。
+- `UpdateRecord2(...)`：按条件更新多个字段。
+- `DeleteRecord(SQL As SQL, TableName As String, WhereFieldEquals As Map)`：删除记录。
+- `ExecuteMemoryTable(SQL As SQL, Query As String, StringArgs() As String, Limit As Int) As List`：查询结果转为 List（每行是字符串数组）。
+- `ExecuteMap(SQL As SQL, Query As String, StringArgs() As String) As Map`：读取单行到 Map。
+- `ExecuteListView(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, ListView1 As ListView, TwoLines As Boolean)`（B4A）：填充 ListView。
+- `ExecuteSpinner(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, Spinner1 As Spinner)`（B4A）：填充 Spinner。
+- `ExecuteJSON(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, DBTypes As List) As String`：导出 JSON。
+- `ExecuteHtml(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, Clickable As Boolean) As String`：导出 HTML 表格。
+- `GetDBVersion / SetDBVersion`：读取/设置数据库版本。
+- `GetTables / GetFieldsInfo`：获取表和字段信息。
 
-- `CopyDBFromAssets` / `CopyDBFormAssets`：从 Assets 复制数据库
-- `CreateTable`：创建表
-- `DropTable`：删除表
-- `TableExists`：判断表是否存在
-- `InsertMaps`：插入 Map 列表
-- `UpdateRecord` / `UpdateRecord2`：更新记录
-- `DeleteRecord`：删除记录
-- `ExecuteMap` / `ExecuteList` / `ExecuteMemoryTable` / `ExecuteJSON` / `ExecuteHtml` / `ExecuteSpinner` 等：执行查询并输出为常用结构
-- `GetTables` / `GetFieldsInfo` / `GetDBVersion` / `SetDBVersion` 等
-
-（函数名/可用性按平台版本以源码为准。）
-
-### 3.2 示例
+示例：创建表与插入。
 
 ```b4x
 DBUtils.CreateTable(SQL1, "persons", _
     CreateMap("id": DBUtils.DB_INTEGER, "name": DBUtils.DB_TEXT, "age": DBUtils.DB_INTEGER), _
     "id")
+
+Dim m As Map = CreateMap("name": "John", "age": 30)
+DBUtils.InsertMaps(SQL1, "persons", Array(m))
 ```
 
-### 3.3 DBUtilsDemo 示例（B4XPages 项目）
+### 3.2 DBUtilsDemo 示例（B4XPages 项目）
 
-DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作的方式。不同平台代码差异较小，主要是文件路径与 UI 控件差异。
-
+DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作。不同平台代码差异较小，主要是数据库路径与 UI 控件差异；数据库逻辑可复用。
 
 ## 附录：原文截图（按页补充）
 以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。

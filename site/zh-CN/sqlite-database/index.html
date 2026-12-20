@@ -128,28 +128,61 @@
 <span class="tok-k">Loop</span>
 rs.Close</code></pre>
 <h4 id="sec-2-2-7-过滤-where"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-7-过滤-where">#</a>2.2.7 过滤 WHERE</h4>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery2</span>(<span class="tok-s">"SELECT * FROM persons WHERE age &gt;= ?"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">String</span>(<span class="tok-n">25</span>))</code></pre>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 仅年龄 &gt; 20</span>
+<span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons WHERE age &gt; 20"</span>)
+
+<span class="tok-c">' 姓氏为 Smith</span>
+rs = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons WHERE LastName = 'Smith'"</span>)
+
+<span class="tok-c">' 文本包含</span>
+rs = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT FirstName, LastName FROM persons WHERE FirstName LIKE '%oh%'"</span>)</code></pre>
 <h4 id="sec-2-2-8-排序-order-by"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-8-排序-order-by">#</a>2.2.8 排序 ORDER BY</h4>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons ORDER BY name ASC"</span>)</code></pre>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons ORDER BY LastName ASC"</span>)
+rs = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons ORDER BY age DESC"</span>)</code></pre>
 <h4 id="sec-2-2-9-限制行数-limit-offset"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-9-限制行数-limit-offset">#</a>2.2.9 限制行数 LIMIT / OFFSET</h4>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons LIMIT 10 OFFSET 20"</span>)</code></pre>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons LIMIT 3"</span>)        <span class="tok-c">' 前 3 行</span>
+rs = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons LIMIT 1 OFFSET 3"</span>) <span class="tok-c">' 跳过前 3 行后取 1 行</span></code></pre>
 <h4 id="sec-2-2-10-日期-时间函数"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-10-日期-时间函数">#</a>2.2.10 日期/时间函数</h4>
-<p>SQLite 提供日期/时间函数（如 <code>date()</code>、<code>time()</code>、<code>datetime()</code>、<code>strftime()</code>），可在 SQL 中直接使用。</p>
+<p>SQLite 日期/时间函数示例：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT date('now')"</span>)                 <span class="tok-c">' 2013-07-15</span>
+rs = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT time('now')"</span>)                                 <span class="tok-c">' 12:54:32</span>
+rs = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT datetime('now')"</span>)                             <span class="tok-c">' 2013-07-15 12:54:32</span>
+rs = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT strftime('%d.%m.%Y', 'now')"</span>)                 <span class="tok-c">' 15.07.2013</span></code></pre>
+<p>存储日期时可用 <code>Ticks</code>（毫秒）并在查询中转换：</p>
+<pre class="code-pre"><code class="language-b4x">DateTime.DateFormat = <span class="tok-s">"yyyy-MM-dd HH:mm:ss"</span>
+<span class="tok-k">Dim</span> DateTicks <span class="tok-k">As</span> <span class="tok-t">Long</span> = DateTime.<span class="tok-f">DateParse</span>(<span class="tok-s">"2013-07-15 00:00:00"</span>)
+Query = <span class="tok-s">"INSERT INTO persons VALUES(NULL, 'Alain', 'Baur', 876, "</span> &amp; DateTicks &amp; <span class="tok-s">", 524.45, 'Lausanne')"</span>
+SQL1.<span class="tok-f">ExecNonQuery</span>(Query)
+
+<span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT datetime(birthdate / 1000, 'unixepoch', 'localtime') FROM persons WHERE ID = 26"</span>)</code></pre>
 <h4 id="sec-2-2-11-其他函数"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-其他函数">#</a>2.2.11 其他函数</h4>
-<p>常用函数示例：</p>
-<ul>
-<li><code>typeof()</code>：列数据类型</li>
-<li><code>length()</code>：数据长度</li>
-<li><code>substr()</code>：子字符串</li>
-<li><code>replace()</code>：替换字符串</li>
-<li><code>instr()</code>：查找子串</li>
-<li><code>round()</code>：四舍五入</li>
-<li><code>count()</code>：行数</li>
-<li><code>sqlite_master</code>：数据库中的表信息</li>
-<li><code>PRAGMA table_info(TableName)</code>：列信息</li>
-<li><code>changes()</code>：最近更改的行数</li>
-<li><code>last_insert_rowid()</code>：最后插入行的 rowid</li>
-</ul>
+<h5 id="sec-2-2-11-1-获取列数据类型-typeof"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-1-获取列数据类型-typeof">#</a>2.2.11.1 获取列数据类型 <code>typeof()</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT typeof(FirstName), typeof(LastName), typeof(age), typeof(birthdate), typeof(Height), typeof(City) FROM persons WHERE ID = 5"</span>)</code></pre>
+<h5 id="sec-2-2-11-2-获取列数据最大长度-length"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-2-获取列数据最大长度-length">#</a>2.2.11.2 获取列数据最大长度 <code>length()</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT max(length(FirstName)) FROM persons"</span>)</code></pre>
+<h5 id="sec-2-2-11-3-获取子字符串-substr"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-3-获取子字符串-substr">#</a>2.2.11.3 获取子字符串 <code>substr()</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT FirstName, substr(FirstName, 2, 4) FROM persons"</span>)</code></pre>
+<h5 id="sec-2-2-11-4-替换字符串-replace"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-4-替换字符串-replace">#</a>2.2.11.4 替换字符串 <code>replace()</code></h5>
+<pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"UPDATE persons SET FirstName = replace(FirstName, 'A', 'AA')"</span>)</code></pre>
+<h5 id="sec-2-2-11-5-查找子字符串-instr"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-5-查找子字符串-instr">#</a>2.2.11.5 查找子字符串 <code>instr()</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT FirstName, instr(FirstName, 'in') FROM persons WHERE instr(FirstName, 'in') &gt; 0"</span>)</code></pre>
+<h5 id="sec-2-2-11-6-四舍五入-round"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-6-四舍五入-round">#</a>2.2.11.6 四舍五入 <code>round()</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT Height, round(Height) FROM persons"</span>)</code></pre>
+<h5 id="sec-2-2-11-7-获取行数-count"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-7-获取行数-count">#</a>2.2.11.7 获取行数 <code>count()</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT count(FirstName) FROM persons"</span>)</code></pre>
+<h5 id="sec-2-2-11-8-获取数据库中的表-sqlite_master"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-8-获取数据库中的表-sqlite_master">#</a>2.2.11.8 获取数据库中的表 <code>sqlite_master</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT name FROM sqlite_master WHERE type = 'table'"</span>)</code></pre>
+<h5 id="sec-2-2-11-9-获取表的列名-通过空查询"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-9-获取表的列名-通过空查询">#</a>2.2.11.9 获取表的列名（通过空查询）</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM persons LIMIT 1"</span>)
+<span class="tok-k">For</span> i = <span class="tok-n">0</span> <span class="tok-k">To</span> rs.ColumnCount - <span class="tok-n">1</span>
+    <span class="tok-f">Log</span>(rs.<span class="tok-f">GetColumnName</span>(i))
+<span class="tok-k">Next</span></code></pre>
+<h5 id="sec-2-2-11-10-获取变更行数-changes"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-10-获取变更行数-changes">#</a>2.2.11.10 获取变更行数 <code>changes()</code></h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT changes()"</span>)</code></pre>
+<h5 id="sec-2-2-11-11-获取-primary-key-rowid"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-11-获取-primary-key-rowid">#</a>2.2.11.11 获取 PRIMARY KEY / rowid</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT rowid FROM persons"</span>)</code></pre>
+<h5 id="sec-2-2-11-12-获取最后插入的-rowid"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-11-12-获取最后插入的-rowid">#</a>2.2.11.12 获取最后插入的 rowid</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT last_insert_rowid()"</span>)</code></pre>
 <h4 id="sec-2-2-12-resultset-b4a-b4i-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-12-resultset-b4a-b4i-b4j">#</a>2.2.12 ResultSet（B4A、B4i、B4J）</h4>
 <p><code>ResultSet</code> 用于读取查询结果，常用方法：</p>
 <ul>
@@ -173,12 +206,19 @@ rs.Close</code></pre>
 <h4 id="sec-2-2-15-删除数据-delete-from"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-15-删除数据-delete-from">#</a>2.2.15 删除数据 DELETE FROM</h4>
 <pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"DELETE FROM persons WHERE id = 1"</span>)</code></pre>
 <h4 id="sec-2-2-16-重命名表-alter-table-rename-to"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-16-重命名表-alter-table-rename-to">#</a>2.2.16 重命名表 ALTER TABLE ... RENAME TO</h4>
-<pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"ALTER TABLE persons RENAME TO people"</span>)</code></pre>
+<pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"ALTER TABLE TableName RENAME TO NewTableName"</span>)</code></pre>
 <h4 id="sec-2-2-17-添加列-alter-table-add-column"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-17-添加列-alter-table-add-column">#</a>2.2.17 添加列 ALTER TABLE ... ADD COLUMN</h4>
-<pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"ALTER TABLE persons ADD COLUMN city TEXT"</span>)</code></pre>
-<p>添加列后，可能需要为旧数据更新默认值。</p>
+<pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"ALTER TABLE TableName ADD COLUMN ColN TEXT"</span>)</code></pre>
+<h5 id="sec-2-2-17-1-添加列后更新数据库"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-17-1-添加列后更新数据库">#</a>2.2.17.1 添加列后更新数据库</h5>
+<p>添加新列后，可为已有行设置默认值：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 将新列所有行设为空字符串</span>
+SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"UPDATE TableName SET ColN = ''"</span>)
+
+<span class="tok-c">' 按条件更新</span>
+SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"UPDATE TableName SET ColN = 'ValueNew' WHERE ColN = 'ValueOld'"</span>)</code></pre>
 <h4 id="sec-2-2-18-删除表-drop-table"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-18-删除表-drop-table">#</a>2.2.18 删除表 DROP TABLE</h4>
-<pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"DROP TABLE IF EXISTS persons"</span>)</code></pre>
+<p><code>DROP TABLE</code> 会从数据库中完全删除表及其索引/触发器，无法恢复。<code>IF EXISTS</code> 可避免表不存在时报错。</p>
+<pre class="code-pre"><code class="language-b4x">SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"DROP TABLE IF EXISTS TableName"</span>)</code></pre>
 <h4 id="sec-2-2-19-插入图片"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-19-插入图片">#</a>2.2.19 插入图片</h4>
 <p>可将图片作为 BLOB 存储。</p>
 <h5 id="sec-2-2-19-1-从文件插入"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-19-1-从文件插入">#</a>2.2.19.1 从文件插入</h5>
@@ -204,8 +244,7 @@ rs.Close</code></pre>
 <h4 id="sec-2-2-21-execquery-vs-execquery2-execnonquery-vs-execnonquery2"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-21-execquery-vs-execquery2-execnonquery-vs-execnonquery2">#</a>2.2.21 ExecQuery vs ExecQuery2 / ExecNonQuery vs ExecNonQuery2</h4>
 <p>推荐使用参数化版本：</p>
 <ul>
-<li><code>ExecQuery2</code></li>
-<li><code>ExecNonQuery2</code></li>
+<li><code>ExecQuery2</code> / <code>ExecNonQuery2</code>（也有 <code>ExecQuerySingleResult2</code>）</li>
 </ul>
 <p>优点：</p>
 <ul>
@@ -214,23 +253,30 @@ rs.Close</code></pre>
 <li>代码更安全、更清晰</li>
 </ul>
 <p>示例：</p>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐</span>
-SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"INSERT INTO persons VALUES (NULL, '"</span> &amp; edtName.Text &amp; <span class="tok-s">"', "</span> &amp; edtAge.Text &amp; <span class="tok-s">")"</span>)
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' ExecQuery（需自行处理引号与类型）</span>
+ResultSet1 = SQL1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM TableName WHERE Col1 = '"</span> &amp; MyText &amp; <span class="tok-s">"' AND Col2 &gt;= "</span> &amp; minVal &amp; <span class="tok-s">" AND Col2 &lt;= "</span> &amp; maxVal)
 
-<span class="tok-c">' 推荐</span>
-SQL1.<span class="tok-f">ExecNonQuery2</span>(<span class="tok-s">"INSERT INTO persons VALUES (NULL, ?, ?)"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(edtName.Text, edtAge.Text))</code></pre>
-<h4 id="sec-2-2-22-批量插入与事务"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-22-批量插入与事务">#</a>2.2.22 批量插入与事务</h4>
+<span class="tok-c">' ExecQuery2（推荐：用 ? 占位）</span>
+ResultSet1 = SQL1.<span class="tok-f">ExecQuery2</span>(<span class="tok-s">"SELECT * FROM TableName WHERE Col1 = ? AND Col2 &gt;= ? AND Col2 &lt;= ?"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">String</span>(MyText, minVal, maxVal))</code></pre>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' ExecNonQuery</span>
+SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"INSERT INTO table1 VALUES('abc', 1, 2)"</span>)
+
+<span class="tok-c">' ExecNonQuery2（推荐）</span>
+SQL1.<span class="tok-f">ExecNonQuery2</span>(<span class="tok-s">"INSERT INTO table1 VALUES(?, ?, ?)"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">String</span>(<span class="tok-s">"abc"</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>))</code></pre>
+<p>注意：使用 <code>ExecQuery</code>/<code>ExecNonQuery</code> 时，文本值需要自己加引号；使用 <code>ExecQuery2</code>/<code>ExecNonQuery2</code> 时不要手动加引号。</p>
+<h4 id="sec-2-2-22-批量插入与事务-begintransaction-endtransaction"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-22-批量插入与事务-begintransaction-endtransaction">#</a>2.2.22 批量插入与事务（BeginTransaction / EndTransaction）</h4>
 <p>逐条插入大量数据时很慢。应使用事务：</p>
 <pre class="code-pre"><code class="language-b4x">SQL1.BeginTransaction
 <span class="tok-k">Try</span>
-    <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000</span>
-        SQL1.<span class="tok-f">ExecNonQuery2</span>(<span class="tok-s">"INSERT INTO table1 VALUES (?, ?)"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(i, <span class="tok-s">"Name "</span> &amp; i))
-    <span class="tok-k">Next</span>
-    SQL1.TransactionSuccessful
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">500</span>
+      SQL1.<span class="tok-f">ExecNonQuery2</span>(<span class="tok-s">"INSERT INTO table1 VALUES ('def', ?, ?)"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">String</span>(i, i))
+   <span class="tok-k">Next</span>
+   SQL1.TransactionSuccessful
 <span class="tok-k">Catch</span>
-    <span class="tok-f">Log</span>(LastException.Message)
+   <span class="tok-f">Log</span>(LastException.Message) <span class="tok-c">'no changes will be made</span>
 <span class="tok-k">End Try</span>
 SQL1.EndTransaction</code></pre>
+<p>说明：只有调用 <code>TransactionSuccessful</code> 后，事务中的更改才会提交；发生异常时不会提交更改。</p>
 <h4 id="sec-2-2-23-异步查询"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-23-异步查询">#</a>2.2.23 异步查询</h4>
 <p>SQL 库支持异步方法（例如 <code>ExecQueryAsync</code> / <code>AddNonQueryToBatch</code> / <code>ExecNonQueryBatch</code>），可避免阻塞主线程。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> SenderFilter <span class="tok-k">As</span> <span class="tok-t">Object</span> = SQL1.<span class="tok-f">ExecQueryAsync</span>(<span class="tok-s">"SQL"</span>, <span class="tok-s">"SELECT * FROM persons"</span>, <span class="tok-k">Null</span>)
@@ -249,20 +295,46 @@ SQL1.EndTransaction</code></pre>
 <span class="tok-k">Wait For</span> (SenderFilter) <span class="tok-f">SQL_NonQueryComplete</span> (Success <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
 <span class="tok-f">Log</span>(<span class="tok-s">"Success = "</span> &amp; Success)</code></pre>
 <h3 id="sec-2-3-多表"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-多表">#</a>2.3 多表</h3>
-<p>数据库可以包含多个表。可以通过 SQL <code>JOIN</code> 或多次查询组合数据。设计时应明确主键/外键关系并保持命名一致。</p>
+<p>数据库可以包含多个表。示例（SQLiteLight4）使用 3 个表：<code>Stock</code>、<code>Products</code>、<code>Suppliers</code>。</p>
+<pre class="code-pre"><code class="language-b4x">Query = <span class="tok-s">"SELECT Stock.Number, Products.Name AS Product, Suppliers.Name AS Supplier, "</span> &amp; _
+        <span class="tok-s">"Products.Price AS Price, Stock.Number * Products.Price AS Value, "</span> &amp; _
+        <span class="tok-s">"date(Stock.Date / 1000, 'unixepoch') AS Date"</span>
+Query = Query &amp; <span class="tok-s">" FROM Stock, Products, Suppliers"</span>
+Query = Query &amp; <span class="tok-s">" WHERE Products.rowid = Stock.ProductID AND Suppliers.rowid = Products.SupplierID"</span></code></pre>
+<p>要点：</p>
+<ul>
+<li>通过 <code>WHERE</code> 建立表关联（如 <code>Products.rowid = Stock.ProductID</code>）。</li>
+<li>可用 <code>AS</code> 指定列别名。</li>
+<li>日期若以 B4X <code>Ticks</code> 存储，需除以 1000 再用 SQLite <code>date(..., 'unixepoch')</code>。</li>
+</ul>
 <h3 id="sec-2-4-事务速度"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-事务速度">#</a>2.4 事务速度</h3>
-<p>事务能显著提高批量写入性能。大量 <code>INSERT/UPDATE</code> 时应始终使用事务或批处理。</p>
+<p>当需要执行大量插入时，应使用 <code>BeginTransaction</code> / <code>EndTransaction</code>，速度会显著提升。只有调用 <code>TransactionSuccessful</code> 才会提交；异常时不提交更改。</p>
+<pre class="code-pre"><code class="language-b4x">SQL1.BeginTransaction
+<span class="tok-k">Try</span>
+    <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000</span>
+        SQL1.<span class="tok-f">ExecNonQuery</span>(<span class="tok-s">"INSERT INTO table1 VALUES(...)"</span>)
+    <span class="tok-k">Next</span>
+    SQL1.TransactionSuccessful
+<span class="tok-k">Catch</span>
+    <span class="tok-f">Log</span>(LastException.Message) <span class="tok-c">'no changes will be made</span>
+<span class="tok-k">End Try</span>
+SQL1.EndTransaction</code></pre>
 <h3 id="sec-2-5-第一步"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-第一步">#</a>2.5 第一步</h3>
 <h4 id="sec-2-5-1-引用-sqlite-库"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-1-引用-sqlite-库">#</a>2.5.1 引用 SQLite 库</h4>
-<p>在 IDE 的 Libraries Manager（库管理器）中勾选 SQL/SQLite 相关库（按平台名称略有不同）。</p>
-<h4 id="sec-2-5-2-声明-sql-对象"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-2-声明-sql-对象">#</a>2.5.2 声明 SQL 对象</h4>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> SQL1 <span class="tok-k">As</span> <span class="tok-t">SQL</span></code></pre>
-<h4 id="sec-2-5-3-初始化-sql-对象和变量"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-3-初始化-sql-对象和变量">#</a>2.5.3 初始化 SQL 对象和变量</h4>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">If</span> File.<span class="tok-f">Exists</span>(File.DirInternal, <span class="tok-s">"persons.db"</span>) = <span class="tok-k">False</span> <span class="tok-k">Then</span>
-    File.<span class="tok-f">Copy</span>(File.DirAssets, <span class="tok-s">"persons.db"</span>, File.DirInternal, <span class="tok-s">"persons.db"</span>)
-<span class="tok-k">End If</span>
-SQL1.<span class="tok-f">Initialize</span>(File.DirInternal, <span class="tok-s">"persons.db"</span>, <span class="tok-k">True</span>)</code></pre>
-<p>（根据平台选择合适的数据库目录。）</p>
+<p>在 IDE 的 Libs（库）选项卡中勾选 SQL/SQLite 相关库（按平台而定）。</p>
+<h4 id="sec-2-5-2-声明-sqlite"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-2-声明-sqlite">#</a>2.5.2 声明 SQLite</h4>
+<p>建议在公共位置声明：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+    <span class="tok-k">Public</span> SQL1 <span class="tok-k">As</span> <span class="tok-t">SQL</span>
+    <span class="tok-k">Public</span> SQLDataBasePath <span class="tok-k">As</span> <span class="tok-t">String</span>
+    <span class="tok-k">Public</span> SQLDataBaseName <span class="tok-k">As</span> <span class="tok-t">String</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p>B4XPages 项目中通常放在 <code>B4XMainPage</code>；B4A 也可放在 <code>Starter</code> 服务模块。</p>
+<h4 id="sec-2-5-3-初始化-sqlite"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-3-初始化-sqlite">#</a>2.5.3 初始化 SQLite</h4>
+<p>设置路径和文件名后初始化（路径因平台而异）。若数据库来自 <code>File.DirAssets</code>，首次运行时先复制到可写目录。</p>
+<pre class="code-pre"><code class="language-b4x">SQLDataBasePath = xui.DefaultFolder
+SQLDataBaseName = <span class="tok-s">"persons.db"</span>
+SQL1.<span class="tok-f">Initialize</span>(SQLDataBasePath, SQLDataBaseName, <span class="tok-k">True</span>)</code></pre>
 <h3 id="sec-2-6-第一个简单示例-sqlitelight1"><a aria-hidden="true" class="heading-anchor" href="#sec-2-6-第一个简单示例-sqlitelight1">#</a>2.6 第一个简单示例：SQLiteLight1</h3>
 <p>示例演示基本 CRUD：创建数据库、添加、读取、更新、删除记录。</p>
 <p>典型代码结构：</p>
@@ -296,29 +368,38 @@ SQL1.<span class="tok-f">Initialize</span>(File.DirInternal, <span class="tok-s"
 <h3 id="sec-2-9-第四个示例-sqlitelight4"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-第四个示例-sqlitelight4">#</a>2.9 第四个示例：SQLiteLight4</h3>
 <p>更完整的示例，包含更多实际操作场景（示例项目见源码）。</p>
 <h3 id="sec-2-10-sqlite-viewer"><a aria-hidden="true" class="heading-anchor" href="#sec-2-10-sqlite-viewer">#</a>2.10 SQLite Viewer</h3>
-<p>可使用 SQLite Viewer 工具查看和调试数据库内容（见原文工具说明）。</p>
+<p>SQLite Viewer 是一个 B4J 工具程序，可用于查看/调试 SQLite 数据库（表、数据、结构）。当数据库行为异常时，可用它检查实际内容。</p>
 <h2 id="sec-3-dbutils-版本-2"><a aria-hidden="true" class="heading-anchor" href="#sec-3-dbutils-版本-2">#</a>3 DBUtils 版本 2</h2>
-<p>DBUtils 是一个实用模块，封装了常见 SQLite 操作，减少重复代码。</p>
-<h3 id="sec-3-1-dbutils-函数"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-dbutils-函数">#</a>3.1 DBUtils 函数</h3>
-<p>常用函数包括：</p>
+<p>DBUtils 是一个代码模块（非库），封装了常见 SQLite 操作，减少重复代码。它有 B4A/B4i/B4J 版本，接口基本一致。</p>
+<h3 id="sec-3-1-dbutils-函数-常用"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-dbutils-函数-常用">#</a>3.1 DBUtils 函数（常用）</h3>
 <ul>
-<li><code>CopyDBFromAssets</code> / <code>CopyDBFormAssets</code>：从 Assets 复制数据库</li>
-<li><code>CreateTable</code>：创建表</li>
-<li><code>DropTable</code>：删除表</li>
-<li><code>TableExists</code>：判断表是否存在</li>
-<li><code>InsertMaps</code>：插入 Map 列表</li>
-<li><code>UpdateRecord</code> / <code>UpdateRecord2</code>：更新记录</li>
-<li><code>DeleteRecord</code>：删除记录</li>
-<li><code>ExecuteMap</code> / <code>ExecuteList</code> / <code>ExecuteMemoryTable</code> / <code>ExecuteJSON</code> / <code>ExecuteHtml</code> / <code>ExecuteSpinner</code> 等：执行查询并输出为常用结构</li>
-<li><code>GetTables</code> / <code>GetFieldsInfo</code> / <code>GetDBVersion</code> / <code>SetDBVersion</code> 等</li>
+<li><code>CopyDBFromAssets(FileName As String)</code>（B4A/B4i）：将数据库从 assets 复制到可写目录。</li>
+<li><code>CopyDBFromAssets(Dir As String, FileName As String)</code>（B4J）：从指定目录复制数据库。</li>
+<li><code>CreateTable(SQL As SQL, TableName As String, FieldsAndTypes As Map, PrimaryKey As String)</code>：创建表（若不存在）。</li>
+<li><code>DropTable(SQL As SQL, TableName As String)</code>：删除表。</li>
+<li><code>TableExists(SQL As SQL, TableName As String) As Boolean</code>：判断表是否存在。</li>
+<li><code>InsertMaps(SQL As SQL, TableName As String, ListOfMaps As List)</code>：批量插入 Map 列表。</li>
+<li><code>UpdateRecord(SQL As SQL, TableName As String, Field As String, NewValue As Object, WhereFieldEquals As Map)</code>：更新记录。</li>
+<li><code>UpdateRecord2(...)</code>：按条件更新多个字段。</li>
+<li><code>DeleteRecord(SQL As SQL, TableName As String, WhereFieldEquals As Map)</code>：删除记录。</li>
+<li><code>ExecuteMemoryTable(SQL As SQL, Query As String, StringArgs() As String, Limit As Int) As List</code>：查询结果转为 List（每行是字符串数组）。</li>
+<li><code>ExecuteMap(SQL As SQL, Query As String, StringArgs() As String) As Map</code>：读取单行到 Map。</li>
+<li><code>ExecuteListView(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, ListView1 As ListView, TwoLines As Boolean)</code>（B4A）：填充 ListView。</li>
+<li><code>ExecuteSpinner(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, Spinner1 As Spinner)</code>（B4A）：填充 Spinner。</li>
+<li><code>ExecuteJSON(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, DBTypes As List) As String</code>：导出 JSON。</li>
+<li><code>ExecuteHtml(SQL As SQL, Query As String, StringArgs() As String, Limit As Int, Clickable As Boolean) As String</code>：导出 HTML 表格。</li>
+<li><code>GetDBVersion / SetDBVersion</code>：读取/设置数据库版本。</li>
+<li><code>GetTables / GetFieldsInfo</code>：获取表和字段信息。</li>
 </ul>
-<p>（函数名/可用性按平台版本以源码为准。）</p>
-<h3 id="sec-3-2-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-示例">#</a>3.2 示例</h3>
+<p>示例：创建表与插入。</p>
 <pre class="code-pre"><code class="language-b4x">DBUtils.<span class="tok-f">CreateTable</span>(SQL1, <span class="tok-s">"persons"</span>, _
     <span class="tok-f">CreateMap</span>(<span class="tok-s">"id"</span>: DBUtils.DB_INTEGER, <span class="tok-s">"name"</span>: DBUtils.DB_TEXT, <span class="tok-s">"age"</span>: DBUtils.DB_INTEGER), _
-    <span class="tok-s">"id"</span>)</code></pre>
-<h3 id="sec-3-3-dbutilsdemo-示例-b4xpages-项目"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-dbutilsdemo-示例-b4xpages-项目">#</a>3.3 DBUtilsDemo 示例（B4XPages 项目）</h3>
-<p>DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作的方式。不同平台代码差异较小，主要是文件路径与 UI 控件差异。</p>
+    <span class="tok-s">"id"</span>)
+
+<span class="tok-k">Dim</span> m <span class="tok-k">As</span> <span class="tok-t">Map</span> = <span class="tok-f">CreateMap</span>(<span class="tok-s">"name"</span>: <span class="tok-s">"John"</span>, <span class="tok-s">"age"</span>: <span class="tok-n">30</span>)
+DBUtils.<span class="tok-f">InsertMaps</span>(SQL1, <span class="tok-s">"persons"</span>, <span class="tok-t">Array</span>(m))</code></pre>
+<h3 id="sec-3-2-dbutilsdemo-示例-b4xpages-项目"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-dbutilsdemo-示例-b4xpages-项目">#</a>3.2 DBUtilsDemo 示例（B4XPages 项目）</h3>
+<p>DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作。不同平台代码差异较小，主要是数据库路径与 UI 控件差异；数据库逻辑可复用。</p>
 <h2 id="附录-原文截图-按页补充"><a aria-hidden="true" class="heading-anchor" href="#附录-原文截图-按页补充">#</a>附录：原文截图（按页补充）</h2>
 <p>以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。</p>
 <h3 id="第-1-页"><a aria-hidden="true" class="heading-anchor" href="#第-1-页">#</a>第 1 页</h3>
@@ -378,7 +459,7 @@ SQL1.<span class="tok-f">Initialize</span>(File.DirInternal, <span class="tok-s"
   </main>
   <aside class="toc" id="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-sqlite-数据库">2 SQLite 数据库</a><ul><li class="toc-l3"><a href="#sec-2-1-一般信息">2.1 一般信息</a></li><li class="toc-l3"><a href="#sec-2-2-sqlite-数据库基础">2.2 SQLite 数据库基础</a></li><li class="toc-l3"><a href="#sec-2-3-多表">2.3 多表</a></li><li class="toc-l3"><a href="#sec-2-4-事务速度">2.4 事务速度</a></li><li class="toc-l3"><a href="#sec-2-5-第一步">2.5 第一步</a></li><li class="toc-l3"><a href="#sec-2-6-第一个简单示例-sqlitelight1">2.6 第一个简单示例：SQLiteLight1</a></li><li class="toc-l3"><a href="#sec-2-7-第二个简单示例-sqlitelight2">2.7 第二个简单示例：SQLiteLight2</a></li><li class="toc-l3"><a href="#sec-2-8-第三个简单示例-sqlitelight3">2.8 第三个简单示例：SQLiteLight3</a></li><li class="toc-l3"><a href="#sec-2-9-第四个示例-sqlitelight4">2.9 第四个示例：SQLiteLight4</a></li><li class="toc-l3"><a href="#sec-2-10-sqlite-viewer">2.10 SQLite Viewer</a></li></ul></li><li class="toc-l2"><a href="#sec-3-dbutils-版本-2">3 DBUtils 版本 2</a><ul><li class="toc-l3"><a href="#sec-3-1-dbutils-函数">3.1 DBUtils 函数</a></li><li class="toc-l3"><a href="#sec-3-2-示例">3.2 示例</a></li><li class="toc-l3"><a href="#sec-3-3-dbutilsdemo-示例-b4xpages-项目">3.3 DBUtilsDemo 示例（B4XPages 项目）</a></li></ul></li><li class="toc-l2"><a href="#附录-原文截图-按页补充">附录：原文截图（按页补充）</a><ul><li class="toc-l3"><a href="#第-1-页">第 1 页</a></li><li class="toc-l3"><a href="#第-5-页">第 5 页</a></li><li class="toc-l3"><a href="#第-32-页">第 32 页</a></li><li class="toc-l3"><a href="#第-34-页">第 34 页</a></li><li class="toc-l3"><a href="#第-38-页">第 38 页</a></li><li class="toc-l3"><a href="#第-45-页">第 45 页</a></li><li class="toc-l3"><a href="#第-46-页">第 46 页</a></li><li class="toc-l3"><a href="#第-51-页">第 51 页</a></li><li class="toc-l3"><a href="#第-55-页">第 55 页</a></li><li class="toc-l3"><a href="#第-56-页">第 56 页</a></li><li class="toc-l3"><a href="#第-57-页">第 57 页</a></li><li class="toc-l3"><a href="#第-65-页">第 65 页</a></li></ul></li></ul>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-sqlite-数据库">2 SQLite 数据库</a><ul><li class="toc-l3"><a href="#sec-2-1-一般信息">2.1 一般信息</a></li><li class="toc-l3"><a href="#sec-2-2-sqlite-数据库基础">2.2 SQLite 数据库基础</a></li><li class="toc-l3"><a href="#sec-2-3-多表">2.3 多表</a></li><li class="toc-l3"><a href="#sec-2-4-事务速度">2.4 事务速度</a></li><li class="toc-l3"><a href="#sec-2-5-第一步">2.5 第一步</a></li><li class="toc-l3"><a href="#sec-2-6-第一个简单示例-sqlitelight1">2.6 第一个简单示例：SQLiteLight1</a></li><li class="toc-l3"><a href="#sec-2-7-第二个简单示例-sqlitelight2">2.7 第二个简单示例：SQLiteLight2</a></li><li class="toc-l3"><a href="#sec-2-8-第三个简单示例-sqlitelight3">2.8 第三个简单示例：SQLiteLight3</a></li><li class="toc-l3"><a href="#sec-2-9-第四个示例-sqlitelight4">2.9 第四个示例：SQLiteLight4</a></li><li class="toc-l3"><a href="#sec-2-10-sqlite-viewer">2.10 SQLite Viewer</a></li></ul></li><li class="toc-l2"><a href="#sec-3-dbutils-版本-2">3 DBUtils 版本 2</a><ul><li class="toc-l3"><a href="#sec-3-1-dbutils-函数-常用">3.1 DBUtils 函数（常用）</a></li><li class="toc-l3"><a href="#sec-3-2-dbutilsdemo-示例-b4xpages-项目">3.2 DBUtilsDemo 示例（B4XPages 项目）</a></li></ul></li><li class="toc-l2"><a href="#附录-原文截图-按页补充">附录：原文截图（按页补充）</a><ul><li class="toc-l3"><a href="#第-1-页">第 1 页</a></li><li class="toc-l3"><a href="#第-5-页">第 5 页</a></li><li class="toc-l3"><a href="#第-32-页">第 32 页</a></li><li class="toc-l3"><a href="#第-34-页">第 34 页</a></li><li class="toc-l3"><a href="#第-38-页">第 38 页</a></li><li class="toc-l3"><a href="#第-45-页">第 45 页</a></li><li class="toc-l3"><a href="#第-46-页">第 46 页</a></li><li class="toc-l3"><a href="#第-51-页">第 51 页</a></li><li class="toc-l3"><a href="#第-55-页">第 55 页</a></li><li class="toc-l3"><a href="#第-56-页">第 56 页</a></li><li class="toc-l3"><a href="#第-57-页">第 57 页</a></li><li class="toc-l3"><a href="#第-65-页">第 65 页</a></li></ul></li></ul>
   </aside>
 </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">
