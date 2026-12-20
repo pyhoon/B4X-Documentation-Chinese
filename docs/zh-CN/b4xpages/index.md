@@ -340,3 +340,155 @@ B4XPagesNavBar 是与导航栏相关的示例/工具（见原文与论坛示例�
 
 - B4XPages 示例与讨论：<https://www.b4x.com/android/forum/pages/results/?query=b4xpages>
 - 官方文档与手册：<https://www.b4x.com/android/documentation.html>
+
+
+## 附录：原文截图（按页补充）
+以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
+
+### 第 1 页
+![第 1 页截图](images/img-001-001.png)
+![第 1 页截图](images/img-001-002.png)
+
+### 第 4 页
+![第 4 页截图](images/img-004-004.png)
+![第 4 页截图](images/img-004-005.png)
+![第 4 页截图](images/img-004-006.png)
+![第 4 页截图](images/img-004-007.png)
+
+### 第 5 页
+![第 5 页截图](images/img-005-008.png)
+
+### 第 6 页
+![第 6 页截图](images/img-006-010.png)
+![第 6 页截图](images/img-006-012.png)
+![第 6 页截图](images/img-006-013.png)
+
+### 第 10 页
+![第 10 页截图](images/img-010-014.png)
+![第 10 页截图](images/img-010-015.png)
+![第 10 页截图](images/img-010-016.png)
+![第 10 页截图](images/img-010-017.png)
+
+### 第 11 页
+![第 11 页截图](images/img-011-018.png)
+![第 11 页截图](images/img-011-019.png)
+![第 11 页截图](images/img-011-023.png)
+
+### 第 12 页
+![第 12 页截图](images/img-012-024.png)
+![第 12 页截图](images/img-012-025.png)
+![第 12 页截图](images/img-012-026.png)
+![第 12 页截图](images/img-012-027.png)
+
+### 第 13 页
+![第 13 页截图](images/img-013-029.png)
+![第 13 页截图](images/img-013-031.png)
+![第 13 页截图](images/img-013-032.png)
+![第 13 页截图](images/img-013-033.png)
+![第 13 页截图](images/img-013-034.png)
+![第 13 页截图](images/img-013-035.png)
+![第 13 页截图](images/img-013-036.png)
+![第 13 页截图](images/img-013-037.png)
+
+### 第 16 页
+![第 16 页截图](images/img-016-038.png)
+![第 16 页截图](images/img-016-039.png)
+![第 16 页截图](images/img-016-040.png)
+![第 16 页截图](images/img-016-041.png)
+![第 16 页截图](images/img-016-042.png)
+![第 16 页截图](images/img-016-043.png)
+
+### 第 19 页
+![第 19 页截图](images/img-019-044.png)
+
+### 第 21 页
+![第 21 页截图](images/img-021-045.png)
+![第 21 页截图](images/img-021-046.png)
+![第 21 页截图](images/img-021-047.png)
+
+### 第 24 页
+![第 24 页截图](images/img-024-048.png)
+
+### 第 25 页
+![第 25 页截图](images/img-025-049.png)
+![第 25 页截图](images/img-025-050.png)
+![第 25 页截图](images/img-025-051.png)
+
+### 第 26 页
+![第 26 页截图](images/img-026-052.png)
+![第 26 页截图](images/img-026-053.png)
+![第 26 页截图](images/img-026-055.png)
+![第 26 页截图](images/img-026-056.png)
+
+### 第 27 页
+![第 27 页截图](images/img-027-058.png)
+![第 27 页截图](images/img-027-060.png)
+
+### 第 28 页
+![第 28 页截图](images/img-028-062.png)
+![第 28 页截图](images/img-028-063.png)
+![第 28 页截图](images/img-028-064.png)
+
+### 第 30 页
+![第 30 页截图](images/img-030-065.png)
+![第 30 页截图](images/img-030-066.png)
+![第 30 页截图](images/img-030-067.png)
+![第 30 页截图](images/img-030-069.png)
+
+### 第 31 页
+![第 31 页截图](images/img-031-071.png)
+![第 31 页截图](images/img-031-072.png)
+![第 31 页截图](images/img-031-074.png)
+![第 31 页截图](images/img-031-075.png)
+![第 31 页截图](images/img-031-076.png)
+![第 31 页截图](images/img-031-077.png)
+![第 31 页截图](images/img-031-079.png)
+
+### 第 32 页
+![第 32 页截图](images/img-032-081.png)
+![第 32 页截图](images/img-032-082.png)
+
+### 第 37 页
+![第 37 页截图](images/img-037-084.png)
+![第 37 页截图](images/img-037-085.png)
+![第 37 页截图](images/img-037-086.png)
+![第 37 页截图](images/img-037-087.png)
+![第 37 页截图](images/img-037-088.png)
+
+### 第 38 页
+![第 38 页截图](images/img-038-089.png)
+![第 38 页截图](images/img-038-090.png)
+![第 38 页截图](images/img-038-092.png)
+![第 38 页截图](images/img-038-093.png)
+![第 38 页截图](images/img-038-094.png)
+
+### 第 39 页
+![第 39 页截图](images/img-039-095.png)
+![第 39 页截图](images/img-039-096.png)
+![第 39 页截图](images/img-039-098.png)
+![第 39 页截图](images/img-039-100.png)
+![第 39 页截图](images/img-039-101.png)
+
+### 第 40 页
+![第 40 页截图](images/img-040-102.png)
+![第 40 页截图](images/img-040-103.png)
+![第 40 页截图](images/img-040-104.png)
+![第 40 页截图](images/img-040-105.png)
+
+### 第 41 页
+![第 41 页截图](images/img-041-106.png)
+![第 41 页截图](images/img-041-107.png)
+![第 41 页截图](images/img-041-108.png)
+![第 41 页截图](images/img-041-109.png)
+![第 41 页截图](images/img-041-110.png)
+
+### 第 43 页
+![第 43 页截图](images/img-043-111.png)
+![第 43 页截图](images/img-043-112.png)
+
+### 第 45 页
+![第 45 页截图](images/img-045-114.png)
+
+### 第 47 页
+![第 47 页截图](images/img-047-116.png)
+

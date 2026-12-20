@@ -350,3 +350,133 @@ Button1.Background = gd
 用于可拉伸的九宫格图片背景。
 
 > 说明：本章为 Phase 2 初稿，已覆盖图形手册的主要章节与关键代码；原书中大量截图与部分示例细节可在后续校订时继续补图与逐段精校。
+
+
+## 附录：原文截图（按页补充）
+以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
+
+### 第 1 页
+![第 1 页截图](images/img-001-001.png)
+![第 1 页截图](images/img-001-002.png)
+
+### 第 5 页
+![第 5 页截图](images/img-005-004.png)
+![第 5 页截图](images/img-005-005.png)
+![第 5 页截图](images/img-005-006.png)
+![第 5 页截图](images/img-005-007.png)
+
+### 第 31 页
+![第 31 页截图](images/img-031-008.png)
+
+### 第 33 页
+![第 33 页截图](images/img-033-009.png)
+![第 33 页截图](images/img-033-010.png)
+![第 33 页截图](images/img-033-011.png)
+![第 33 页截图](images/img-033-012.png)
+
+### 第 34 页
+![第 34 页截图](images/img-034-013.png)
+
+### 第 35 页
+![第 35 页截图](images/img-035-014.png)
+![第 35 页截图](images/img-035-015.png)
+
+### 第 36 页
+![第 36 页截图](images/img-036-016.png)
+![第 36 页截图](images/img-036-017.png)
+![第 36 页截图](images/img-036-018.png)
+![第 36 页截图](images/img-036-019.png)
+
+### 第 40 页
+![第 40 页截图](images/img-040-020.png)
+![第 40 页截图](images/img-040-021.png)
+
+### 第 41 页
+![第 41 页截图](images/img-041-022.png)
+![第 41 页截图](images/img-041-023.png)
+
+### 第 42 页
+![第 42 页截图](images/img-042-024.png)
+
+### 第 44 页
+![第 44 页截图](images/img-044-026.png)
+
+### 第 45 页
+![第 45 页截图](images/img-045-028.png)
+![第 45 页截图](images/img-045-029.png)
+
+### 第 46 页
+![第 46 页截图](images/img-046-030.png)
+
+### 第 47 页
+![第 47 页截图](images/img-047-031.png)
+![第 47 页截图](images/img-047-032.png)
+![第 47 页截图](images/img-047-033.png)
+
+### 第 48 页
+![第 48 页截图](images/img-048-034.png)
+![第 48 页截图](images/img-048-036.png)
+![第 48 页截图](images/img-048-038.png)
+![第 48 页截图](images/img-048-040.png)
+![第 48 页截图](images/img-048-042.png)
+![第 48 页截图](images/img-048-044.png)
+![第 48 页截图](images/img-048-052.png)
+![第 48 页截图](images/img-048-054.png)
+
+### 第 49 页
+![第 49 页截图](images/img-049-058.png)
+![第 49 页截图](images/img-049-059.png)
+![第 49 页截图](images/img-049-060.png)
+
+### 第 50 页
+![第 50 页截图](images/img-050-062.png)
+![第 50 页截图](images/img-050-064.png)
+![第 50 页截图](images/img-050-066.png)
+![第 50 页截图](images/img-050-068.png)
+![第 50 页截图](images/img-050-070.png)
+![第 50 页截图](images/img-050-072.png)
+![第 50 页截图](images/img-050-074.png)
+![第 50 页截图](images/img-050-076.png)
+![第 50 页截图](images/img-050-078.png)
+![第 50 页截图](images/img-050-080.png)
+![第 50 页截图](images/img-050-082.png)
+![第 50 页截图](images/img-050-084.png)
+![第 50 页截图](images/img-050-086.png)
+![第 50 页截图](images/img-050-088.png)
+![第 50 页截图](images/img-050-092.png)
+
+### 第 60 页
+![第 60 页截图](images/img-060-094.png)
+
+### 第 62 页
+![第 62 页截图](images/img-062-096.png)
+
+### 第 63 页
+![第 63 页截图](images/img-063-104.png)
+
+### 第 64 页
+![第 64 页截图](images/img-064-105.png)
+
+### 第 65 页
+![第 65 页截图](images/img-065-106.png)
+![第 65 页截图](images/img-065-108.png)
+![第 65 页截图](images/img-065-110.png)
+![第 65 页截图](images/img-065-112.png)
+![第 65 页截图](images/img-065-114.png)
+
+### 第 66 页
+![第 66 页截图](images/img-066-116.png)
+![第 66 页截图](images/img-066-117.png)
+
+### 第 67 页
+![第 67 页截图](images/img-067-118.png)
+
+### 第 68 页
+![第 68 页截图](images/img-068-119.png)
+
+### 第 69 页
+![第 69 页截图](images/img-069-120.png)
+
+### 第 74 页
+![第 74 页截图](images/img-074-121.png)
+

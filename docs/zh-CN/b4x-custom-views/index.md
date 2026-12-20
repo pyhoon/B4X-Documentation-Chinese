@@ -465,3 +465,124 @@ End Sub
 将 xLimitBar 打包为 `.b4xlib` 供跨平台使用。
 
 > 说明：本章为 Phase 2 初稿，已覆盖 CustomView 的核心结构与两个示例的主流程；原书中的逐步截图和完整源码细节可在后续校订时继续补齐。
+
+
+## 附录：原文截图（按页补充）
+以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
+
+### 第 1 页
+![第 1 页截图](images/img-001-000.png)
+![第 1 页截图](images/img-001-001.png)
+![第 1 页截图](images/img-001-002.png)
+
+### 第 5 页
+![第 5 页截图](images/img-005-004.png)
+![第 5 页截图](images/img-005-005.png)
+
+### 第 8 页
+![第 8 页截图](images/img-008-006.png)
+![第 8 页截图](images/img-008-007.png)
+![第 8 页截图](images/img-008-008.png)
+![第 8 页截图](images/img-008-009.png)
+![第 8 页截图](images/img-008-010.png)
+![第 8 页截图](images/img-008-011.png)
+
+### 第 14 页
+![第 14 页截图](images/img-014-012.png)
+![第 14 页截图](images/img-014-013.png)
+
+### 第 24 页
+![第 24 页截图](images/img-024-014.png)
+![第 24 页截图](images/img-024-015.png)
+
+### 第 25 页
+![第 25 页截图](images/img-025-016.png)
+
+### 第 26 页
+![第 26 页截图](images/img-026-017.png)
+![第 26 页截图](images/img-026-018.png)
+![第 26 页截图](images/img-026-019.png)
+![第 26 页截图](images/img-026-020.png)
+
+### 第 31 页
+![第 31 页截图](images/img-031-021.png)
+![第 31 页截图](images/img-031-022.png)
+
+### 第 33 页
+![第 33 页截图](images/img-033-023.png)
+![第 33 页截图](images/img-033-025.png)
+
+### 第 34 页
+![第 34 页截图](images/img-034-026.png)
+![第 34 页截图](images/img-034-027.png)
+![第 34 页截图](images/img-034-028.png)
+
+### 第 36 页
+![第 36 页截图](images/img-036-029.png)
+![第 36 页截图](images/img-036-030.png)
+![第 36 页截图](images/img-036-031.png)
+![第 36 页截图](images/img-036-032.png)
+![第 36 页截图](images/img-036-033.png)
+
+### 第 38 页
+![第 38 页截图](images/img-038-034.png)
+![第 38 页截图](images/img-038-035.png)
+![第 38 页截图](images/img-038-036.png)
+
+### 第 41 页
+![第 41 页截图](images/img-041-037.png)
+![第 41 页截图](images/img-041-039.png)
+
+### 第 42 页
+![第 42 页截图](images/img-042-040.png)
+![第 42 页截图](images/img-042-041.png)
+![第 42 页截图](images/img-042-042.png)
+![第 42 页截图](images/img-042-043.png)
+![第 42 页截图](images/img-042-044.png)
+![第 42 页截图](images/img-042-045.png)
+![第 42 页截图](images/img-042-046.png)
+
+### 第 43 页
+![第 43 页截图](images/img-043-047.png)
+
+### 第 44 页
+![第 44 页截图](images/img-044-048.png)
+
+### 第 45 页
+![第 45 页截图](images/img-045-049.png)
+![第 45 页截图](images/img-045-050.png)
+![第 45 页截图](images/img-045-051.png)
+![第 45 页截图](images/img-045-052.png)
+
+### 第 48 页
+![第 48 页截图](images/img-048-053.png)
+
+### 第 49 页
+![第 49 页截图](images/img-049-054.png)
+
+### 第 50 页
+![第 50 页截图](images/img-050-055.png)
+![第 50 页截图](images/img-050-057.png)
+
+### 第 59 页
+![第 59 页截图](images/img-059-059.png)
+
+### 第 62 页
+![第 62 页截图](images/img-062-060.png)
+![第 62 页截图](images/img-062-062.png)
+
+### 第 63 页
+![第 63 页截图](images/img-063-063.png)
+![第 63 页截图](images/img-063-064.png)
+![第 63 页截图](images/img-063-065.png)
+![第 63 页截图](images/img-063-066.png)
+![第 63 页截图](images/img-063-067.png)
+![第 63 页截图](images/img-063-068.png)
+
+### 第 70 页
+![第 70 页截图](images/img-070-069.png)
+![第 70 页截图](images/img-070-070.png)
+
+### 第 76 页
+![第 76 页截图](images/img-076-071.png)
+

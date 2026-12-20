@@ -403,3 +403,57 @@ DBUtils.CreateTable(SQL1, "persons", _
 ### 3.3 DBUtilsDemo 示例（B4XPages 项目）
 
 DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作的方式。不同平台代码差异较小，主要是文件路径与 UI 控件差异。
+
+
+## 附录：原文截图（按页补充）
+以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
+
+### 第 1 页
+![第 1 页截图](images/img-001-001.png)
+![第 1 页截图](images/img-001-002.png)
+
+### 第 5 页
+![第 5 页截图](images/img-005-004.png)
+![第 5 页截图](images/img-005-005.png)
+![第 5 页截图](images/img-005-006.png)
+![第 5 页截图](images/img-005-007.png)
+
+### 第 32 页
+![第 32 页截图](images/img-032-008.png)
+
+### 第 34 页
+![第 34 页截图](images/img-034-009.png)
+![第 34 页截图](images/img-034-010.png)
+![第 34 页截图](images/img-034-011.png)
+
+### 第 38 页
+![第 38 页截图](images/img-038-012.png)
+![第 38 页截图](images/img-038-013.png)
+![第 38 页截图](images/img-038-014.png)
+
+### 第 45 页
+![第 45 页截图](images/img-045-016.png)
+
+### 第 46 页
+![第 46 页截图](images/img-046-018.png)
+
+### 第 51 页
+![第 51 页截图](images/img-051-022.png)
+![第 51 页截图](images/img-051-023.png)
+
+### 第 55 页
+![第 55 页截图](images/img-055-024.png)
+
+### 第 56 页
+![第 56 页截图](images/img-056-025.png)
+![第 56 页截图](images/img-056-026.png)
+
+### 第 57 页
+![第 57 页截图](images/img-057-027.png)
+![第 57 页截图](images/img-057-028.png)
+
+### 第 65 页
+![第 65 页截图](images/img-065-030.png)
+![第 65 页截图](images/img-065-031.png)
+![第 65 页截图](images/img-065-032.png)
+
