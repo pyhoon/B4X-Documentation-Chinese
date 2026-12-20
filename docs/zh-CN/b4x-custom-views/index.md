@@ -114,6 +114,37 @@ CustomView 是可在 Designer 中使用或通过代码添加的可复用视图�
 
 ### 4.2 CustomView 类结构
 
+默认模板（XUI）：
+
+```b4x
+#Event: ExampleEvent (Value As Int)
+#DesignerProperty: Key: BooleanExample, DisplayName: Boolean Example, FieldType: Boolean, DefaultValue: True
+
+Sub Class_Globals
+    Private mEventName As String 'ignore
+    Private mCallBack As Object 'ignore
+    Public mBase As B4XView
+    Private xui As XUI
+    Public Tag As Object
+End Sub
+
+Public Sub Initialize (Callback As Object, EventName As String)
+    mEventName = EventName
+    mCallBack = Callback
+End Sub
+
+Public Sub DesignerCreateView (Base As Object, Lbl As Label, Props As Map)
+    mBase = Base
+    Tag = mBase.Tag
+    mBase.Tag = Me
+End Sub
+
+Public Sub GetBase As B4XView
+    Return mBase
+End Sub
+```
+
+
 常见组成：
 
 - 事件声明

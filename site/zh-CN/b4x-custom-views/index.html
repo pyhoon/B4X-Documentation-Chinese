@@ -150,6 +150,32 @@
 <li>XUI 跨平台 CustomView（推荐）</li>
 </ul>
 <h3 id="sec-4-2-customview-类结构"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-customview-类结构">#</a>4.2 CustomView 类结构</h3>
+<p>默认模板（XUI）：</p>
+<pre class="code-pre"><code class="language-b4x">#Event: <span class="tok-f">ExampleEvent</span> (Value <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+#DesignerProperty: Key: BooleanExample, DisplayName: <span class="tok-t">Boolean</span> Example, FieldType: <span class="tok-t">Boolean</span>, DefaultValue: <span class="tok-k">True</span>
+
+<span class="tok-k">Sub</span> Class_Globals
+    <span class="tok-k">Private</span> mEventName <span class="tok-k">As</span> <span class="tok-t">String</span> <span class="tok-c">'ignore</span>
+    <span class="tok-k">Private</span> mCallBack <span class="tok-k">As</span> <span class="tok-t">Object</span> <span class="tok-c">'ignore</span>
+    <span class="tok-k">Public</span> mBase <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+    <span class="tok-k">Private</span> xui <span class="tok-k">As</span> <span class="tok-t">XUI</span>
+    <span class="tok-k">Public</span> Tag <span class="tok-k">As</span> <span class="tok-t">Object</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Public</span> <span class="tok-k">Sub</span> <span class="tok-f">Initialize</span> (Callback <span class="tok-k">As</span> <span class="tok-t">Object</span>, EventName <span class="tok-k">As</span> <span class="tok-t">String</span>)
+    mEventName = EventName
+    mCallBack = Callback
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Public</span> <span class="tok-k">Sub</span> <span class="tok-f">DesignerCreateView</span> (Base <span class="tok-k">As</span> <span class="tok-t">Object</span>, Lbl <span class="tok-k">As</span> <span class="tok-t">Label</span>, Props <span class="tok-k">As</span> <span class="tok-t">Map</span>)
+    mBase = Base
+    Tag = mBase.Tag
+    mBase.Tag = Me
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Public</span> <span class="tok-k">Sub</span> GetBase <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+    <span class="tok-k">Return</span> mBase
+<span class="tok-k">End Sub</span></code></pre>
 <p>常见组成：</p>
 <ul>
 <li>事件声明</li>
