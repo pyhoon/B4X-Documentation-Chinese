@@ -183,12 +183,19 @@
 <p>可在属性窗口中设置颜色，也可通过 Designer Script 或代码设置。</p>
 <h3 id="sec-3-9-布局变体-layout-variants"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-布局变体-layout-variants">#</a>3.9 布局变体（Layout variants）</h3>
 <p><img alt="Layout variants" decoding="async" loading="lazy" src="images/img-034-112.png"/></p>
-<p>布局变体用于适配不同屏幕尺寸、方向或平台条件。</p>
-<p>常见做法：</p>
+<p>布局变体用于在同一个布局文件中适配不同屏幕尺寸/方向。</p>
+<p>常见流程：</p>
+<ol>
+<li>在 Variants（变体）窗口点击新增变体。</li>
+<li>选择目标尺寸（如 <code>480 x 320, scale = 1</code> 的横屏）。</li>
+<li>为该变体调整视图位置/大小/锚点。</li>
+<li>将差异放在 <code>Script (Variant)</code>，通用规则放在 <code>Script (General)</code>。</li>
+</ol>
+<p>示例（横屏时将工具栏放右侧并垂直居中）：</p>
 <ul>
-<li>新建变体（例如 <code>320x480, scale=1</code>）</li>
-<li>为不同变体调整视图位置/大小</li>
-<li>使用通用脚本 + 变体脚本减少重复</li>
+<li>将 <code>ListView</code> 宽度减小，为右侧工具栏留空间</li>
+<li><code>pnlToolBox</code> 设为右锚定、顶部锚定</li>
+<li>在变体脚本中设置：<code>pnlToolBox.VerticalCenter = 50%y</code></li>
 </ul>
 <p>建议尽量少用变体，优先用锚点和脚本自动适配。</p>
 <h3 id="sec-3-10-abstract-designer-抽象设计器"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-abstract-designer-抽象设计器">#</a>3.10 Abstract Designer（抽象设计器）</h3>
