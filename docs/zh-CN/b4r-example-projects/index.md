@@ -509,7 +509,18 @@ End Sub
 核心差异：用 `NextPulse` / `EndPulse`（`CallSubPlus`）替代固定定时器调速，适合慢速场景。
 
 ### 5.9 LCDDisplay.b4r
-LCD 显示示例。
+
+在 TrafficLight 基础上增加 LCD 显示状态（使用 `rLiquidCrystal`）。
+
+常用方法：
+- `LCD.Initialize(RS, RW, Enable, DataPins())`
+- `LCD.Begin(NumberOfColumns, NumberOfRows)`（示例 16x2）
+- `LCD.Clear` / `LCD.SetCursor(col, row)` / `LCD.Write(msg)`
+
+典型接线（示例）：
+- RS -> D12，RW -> GND，E -> D11
+- D4~D7 -> D5/D4/D3/D2
+- Vo 接电位器滑动端调对比度
 
 ### 5.10 PulseWidthMeter
 脉宽测量。

@@ -423,7 +423,19 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <span class="tok-k">End Sub</span></code></pre>
 <p>核心差异：用 <code>NextPulse</code> / <code>EndPulse</code>（<code>CallSubPlus</code>）替代固定定时器调速，适合慢速场景。</p>
 <h3 id="sec-5-9-lcddisplay-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-9-lcddisplay-b4r">#</a>5.9 LCDDisplay.b4r</h3>
-<p>LCD 显示示例。</p>
+<p>在 TrafficLight 基础上增加 LCD 显示状态（使用 <code>rLiquidCrystal</code>）。</p>
+<p>常用方法：</p>
+<ul>
+<li><code>LCD.Initialize(RS, RW, Enable, DataPins())</code></li>
+<li><code>LCD.Begin(NumberOfColumns, NumberOfRows)</code>（示例 16x2）</li>
+<li><code>LCD.Clear</code> / <code>LCD.SetCursor(col, row)</code> / <code>LCD.Write(msg)</code></li>
+</ul>
+<p>典型接线（示例）：</p>
+<ul>
+<li>RS -&gt; D12，RW -&gt; GND，E -&gt; D11</li>
+<li>D4~D7 -&gt; D5/D4/D3/D2</li>
+<li>Vo 接电位器滑动端调对比度</li>
+</ul>
 <h3 id="sec-5-10-pulsewidthmeter"><a aria-hidden="true" class="heading-anchor" href="#sec-5-10-pulsewidthmeter">#</a>5.10 PulseWidthMeter</h3>
 <p>脉宽测量。</p>
 <h3 id="sec-5-11-objectarrays-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-11-objectarrays-b4r">#</a>5.11 ObjectArrays.b4r</h3>
