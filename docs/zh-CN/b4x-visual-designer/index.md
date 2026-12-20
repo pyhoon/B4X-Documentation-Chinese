@@ -121,6 +121,8 @@ B4A/B4J 支持所见即所得 (WYSIWYG) 连接方式。
 
 ### 3.4 浮动窗口
 
+![Floating windows](images/img-019-031.png)
+
 Designer 窗口支持多种停靠方式：
 
 #### 3.4.1 Float（浮动）
@@ -180,6 +182,8 @@ B4A/B4J 可连接设备/模拟器或桌面运行环境进行所见即所得预�
 可在属性窗口中设置颜色，也可通过 Designer Script 或代码设置。
 
 ### 3.9 布局变体（Layout variants）
+
+![Layout variants](images/img-034-112.png)
 
 布局变体用于适配不同屏幕尺寸、方向或平台条件。
 
@@ -262,6 +266,8 @@ MainForm.RootPane.AddNode(btn, 10, 10, 100, 50)
 
 ### 3.13 锚点（Anchors）
 
+![Anchors](images/img-052-193.png)
+
 锚点控制视图在父容器尺寸变化时如何调整位置和大小。
 
 #### 3.13.1 Horizontal Anchor（水平锚点）
@@ -293,6 +299,8 @@ AnchorChecker 用于检查锚点设置是否合理，帮助发现布局缩放问
 嵌套布局时，锚点相对于直接父容器生效；复杂界面可拆分为多个 Panel/Pane。
 
 ### 3.14 Designer Scripts（设计器脚本）
+
+![Designer Scripts](images/img-064-207.png)
 
 Designer Scripts 用于在布局加载时按规则调整视图属性。
 
