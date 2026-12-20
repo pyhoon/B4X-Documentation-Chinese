@@ -354,7 +354,22 @@ Label1.VerticalCenter = 50%y
 
 ### 3.15 AutoScale
 
-AutoScale 用于按比例缩放布局，使界面在不同屏幕尺寸下保持比例。
+AutoScale 用于按屏幕物理尺寸缩放视图和文字（比单纯 `%x/%y` 更自然）。
+
+常用函数：
+- `AutoScaleRate(rate)`：设置缩放强度（0~1，常用 0.2~0.5，默认 0.3）
+- `AutoScale(View)`：缩放单个视图
+- `AutoScaleAll`：缩放当前布局中的所有视图
+
+原理（基于 320x480, scale=1 基准变体）：
+
+```text
+delta = ((100%x + 100%y) / (320dip + 430dip) - 1)
+rate = 0.3
+scale = 1 + rate * delta
+```
+
+`AutoScale` 会按 `scale` 调整 Left/Top/Width/Height，若有 Text 也会调整 TextSize。
 
 #### 3.15.1 只有一个布局变体的简单 AutoScale 示例
 
