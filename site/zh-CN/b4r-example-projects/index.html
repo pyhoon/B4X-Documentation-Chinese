@@ -511,9 +511,54 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <h3 id="sec-6-2-hc05lightdimmer"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-hc05lightdimmer">#</a>6.2 HC05LightDimmer</h3>
 <p>在 LED 开关基础上增加 PWM 调光控制（通过蓝牙发送亮度值）。</p>
 <h3 id="sec-6-3-hc05datalogger-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-hc05datalogger-b4r">#</a>6.3 HC05DataLogger.b4r</h3>
-<p>通过蓝牙传输/记录传感器数据到 Android 端。</p>
+<p>通过蓝牙将 Arduino 端电位器数据发送到 Android 端（示例每 100ms 发送一次）。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> SoftwareSerial1 <span class="tok-k">As</span> SoftwareSerial
+   <span class="tok-k">Private</span> astream <span class="tok-k">As</span> AsyncStreams
+   <span class="tok-k">Private</span> Timer1 <span class="tok-k">As</span> <span class="tok-t">Timer</span>
+   <span class="tok-k">Private</span> pinData, pinLED <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> Send <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   SoftwareSerial1.<span class="tok-f">Initialize</span>(<span class="tok-n">9600</span>, <span class="tok-n">11</span>, <span class="tok-n">12</span>)
+   astream.<span class="tok-f">Initialize</span>(SoftwareSerial1.Stream, <span class="tok-s">"astream_NewData"</span>, <span class="tok-k">Null</span>)
+   pinData.<span class="tok-f">Initialize</span>(pinData.A1, pinData.MODE_INPUT)
+   pinLED.<span class="tok-f">Initialize</span>(<span class="tok-n">5</span>, pinLED.MODE_OUTPUT)
+   Timer1.<span class="tok-f">Initialize</span>(<span class="tok-s">"Timer1_Tick"</span>, <span class="tok-n">100</span>)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> Timer1_Tick
+   astream.<span class="tok-f">Write</span>(<span class="tok-f">NumberFormat</span>(pinData.AnalogRead, <span class="tok-n">0</span>, <span class="tok-n">0</span>).GetBytes)
+   astream.<span class="tok-f">Write</span>(<span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Byte</span>(<span class="tok-n">10</span>))
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">AStream_NewData</span> (<span class="tok-f">Buffer</span>() <span class="tok-k">As</span> <span class="tok-t">Byte</span>)
+   Send = <span class="tok-f">Buffer</span>(<span class="tok-n">0</span>) = <span class="tok-n">1</span>
+   pinLED.<span class="tok-f">DigitalWrite</span>(Send)
+   Timer1.Enabled = Send
+<span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-6-4-hc-05-dcmotor"><a aria-hidden="true" class="heading-anchor" href="#sec-6-4-hc-05-dcmotor">#</a>6.4 HC-05 DCMotor</h3>
-<p>通过蓝牙控制直流电机启停/速度/方向（按示例项目）。</p>
+<p>通过 Android（B4A）经 HC-05 控制直流电机（L293D）：开关、方向、速度。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> SoftwareSerial1 <span class="tok-k">As</span> SoftwareSerial
+   <span class="tok-k">Private</span> astream <span class="tok-k">As</span> AsyncStreams
+   <span class="tok-k">Private</span> MotorDirection1, MotorDirection2, MotorSpeed <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> Speed <span class="tok-k">As</span> UInt
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   MotorDirection1.<span class="tok-f">Initialize</span>(<span class="tok-n">4</span>, MotorDirection1.MODE_OUTPUT)
+   MotorDirection2.<span class="tok-f">Initialize</span>(<span class="tok-n">5</span>, MotorDirection2.MODE_OUTPUT)
+   MotorSpeed.<span class="tok-f">Initialize</span>(<span class="tok-n">3</span>, MotorSpeed.MODE_OUTPUT)
+   SoftwareSerial1.<span class="tok-f">Initialize</span>(<span class="tok-n">9600</span>, <span class="tok-n">11</span>, <span class="tok-n">12</span>)
+   astream.<span class="tok-f">Initialize</span>(SoftwareSerial1.Stream, <span class="tok-s">"astream_NewData"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<p>通信协议（原书示例）：2 字节消息（索引 + 值）。</p>
 <h2 id="sec-7-hc-sr04-超声波测距传感器"><a aria-hidden="true" class="heading-anchor" href="#sec-7-hc-sr04-超声波测距传感器">#</a>7 HC-SR04 超声波测距传感器</h2>
 <h3 id="sec-7-1-hc-sr04-简单演示项目"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-hc-sr04-简单演示项目">#</a>7.1 HC-SR04 简单演示项目</h3>
 <p>通过触发/回波引脚测量距离。</p>

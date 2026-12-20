@@ -620,11 +620,63 @@ Android 端使用 Serial/AsyncStreams 与 HC-05 配对连接（首次配对常�
 
 ### 6.3 HC05DataLogger.b4r
 
-通过蓝牙传输/记录传感器数据到 Android 端。
+通过蓝牙将 Arduino 端电位器数据发送到 Android 端（示例每 100ms 发送一次）。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private SoftwareSerial1 As SoftwareSerial
+   Private astream As AsyncStreams
+   Private Timer1 As Timer
+   Private pinData, pinLED As Pin
+   Private Send As Boolean
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   SoftwareSerial1.Initialize(9600, 11, 12)
+   astream.Initialize(SoftwareSerial1.Stream, "astream_NewData", Null)
+   pinData.Initialize(pinData.A1, pinData.MODE_INPUT)
+   pinLED.Initialize(5, pinLED.MODE_OUTPUT)
+   Timer1.Initialize("Timer1_Tick", 100)
+End Sub
+
+Private Sub Timer1_Tick
+   astream.Write(NumberFormat(pinData.AnalogRead, 0, 0).GetBytes)
+   astream.Write(Array As Byte(10))
+End Sub
+
+Private Sub AStream_NewData (Buffer() As Byte)
+   Send = Buffer(0) = 1
+   pinLED.DigitalWrite(Send)
+   Timer1.Enabled = Send
+End Sub
+```
 
 ### 6.4 HC-05 DCMotor
 
-通过蓝牙控制直流电机启停/速度/方向（按示例项目）。
+通过 Android（B4A）经 HC-05 控制直流电机（L293D）：开关、方向、速度。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private SoftwareSerial1 As SoftwareSerial
+   Private astream As AsyncStreams
+   Private MotorDirection1, MotorDirection2, MotorSpeed As Pin
+   Private Speed As UInt
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   MotorDirection1.Initialize(4, MotorDirection1.MODE_OUTPUT)
+   MotorDirection2.Initialize(5, MotorDirection2.MODE_OUTPUT)
+   MotorSpeed.Initialize(3, MotorSpeed.MODE_OUTPUT)
+   SoftwareSerial1.Initialize(9600, 11, 12)
+   astream.Initialize(SoftwareSerial1.Stream, "astream_NewData", Null)
+End Sub
+```
+
+通信协议（原书示例）：2 字节消息（索引 + 值）。
 
 ## 7 HC-SR04 超声波测距传感器
 
