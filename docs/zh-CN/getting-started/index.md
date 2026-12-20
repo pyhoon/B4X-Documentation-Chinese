@@ -234,11 +234,15 @@ End Sub
 
 ### 5.2 配置 B4A 路径
 
-在 `Tools > Configure Paths` 中设置 SDK/javac/附加库路径。
+在 `Tools > Configure Paths` 中设置 `javac.exe`、`android.jar`（SDK 平台）及附加库路径。
 
 #### 5.2.1 配置附加库文件夹
 
+建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并让 IDE 指向该目录（避免 IDE 升级覆盖）。
+
 ### 5.3 选择语言
+
+在 `Tools > IDE Options > Language`（工具 > IDE 选项 > 语言）中选择界面语言。
 
 ### 5.4 连接真实设备
 
