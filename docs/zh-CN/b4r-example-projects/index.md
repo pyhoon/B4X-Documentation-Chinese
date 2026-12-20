@@ -491,7 +491,22 @@ End Sub
 核心思路：在 `NextPulse` 中用 `MapRange` 计算 `PulsePeriod`，点亮 LED 后用 `CallSubPlus("EndPulse", PulseWidth, 0)` 关灯，并用 `CallSubPlus("NextPulse", PulsePeriod, 0)` 安排下一次脉冲。
 
 ### 5.8 DCMotor slow motion
-电机慢动作/细步控制。
+
+结合 DCMotorHBridge 与 PulsePeriodModulation：按钮控制开关/方向，电位器通过脉冲周期调制实现极慢速运动。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private MotorON = False As Boolean
+   Private MotorDirection = False As Boolean
+   Private MaxPulsePeriod = 500 As ULong
+   Private PulseWidth = 20 As ULong
+   Private PulsePeriod As ULong
+   Private pinSwitchMotorONOFF, pinSwitchMotorDirection, pinMotorSpeed, pinMotorControl1, pinMotorControl2, pinPot As Pin
+End Sub
+```
+
+核心差异：用 `NextPulse` / `EndPulse`（`CallSubPlus`）替代固定定时器调速，适合慢速场景。
 
 ### 5.9 LCDDisplay.b4r
 LCD 显示示例。
