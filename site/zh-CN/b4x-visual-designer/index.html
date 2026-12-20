@@ -257,15 +257,25 @@ MainForm.RootPane.<span class="tok-f">AddNode</span>(btn, <span class="tok-n">10
 <p>嵌套布局时，锚点相对于直接父容器生效；复杂界面可拆分为多个 Panel/Pane。</p>
 <h3 id="sec-3-14-designer-scripts-设计器脚本"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-designer-scripts-设计器脚本">#</a>3.14 Designer Scripts（设计器脚本）</h3>
 <p><img alt="Designer Scripts" decoding="async" loading="lazy" src="images/img-064-207.png"/></p>
-<p>Designer Scripts 用于在布局加载时按规则调整视图属性。</p>
+<p>Designer Scripts 用于在布局加载时按规则调整视图位置/大小，是比多变体更灵活的适配方案。</p>
+<p>有两个作用域：</p>
+<ul>
+<li><strong>General（通用）脚本</strong>：对所有变体生效</li>
+<li><strong>Variant（变体）脚本</strong>：仅对当前变体生效</li>
+</ul>
 <h4 id="sec-3-14-1-总体说明"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-1-总体说明">#</a>3.14.1 总体说明</h4>
-<p>脚本可用于根据屏幕尺寸、方向或比例调整位置、字体、可见性等。</p>
+<p>脚本可用于根据屏幕尺寸、方向或比例调整位置、字体、可见性等。常用尺寸变量：<code>%x</code>（宽度）、<code>%y</code>（高度）。</p>
 <h4 id="sec-3-14-2-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-2-菜单">#</a>3.14.2 菜单</h4>
 <p>脚本窗口提供保存/检查等基本操作。</p>
 <h4 id="sec-3-14-3-支持的属性"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-3-支持的属性">#</a>3.14.3 支持的属性</h4>
 <p>常见可设置属性：Left、Top、Width、Height、TextSize、Visible、Color 等（以实际版本支持为准）。</p>
 <h4 id="sec-3-14-4-支持的方法"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-4-支持的方法">#</a>3.14.4 支持的方法</h4>
-<p>例如 <code>Min</code>、<code>Max</code> 等计算方法。</p>
+<p>常用方法示例：</p>
+<pre class="code-pre"><code class="language-text">TextField1.SetLeftAndRight(10dip, 100%x - 10dip)
+Button1.SetTopAndBottom(100%y - 60dip, 100%y - 10dip)
+Label1.HorizontalCenter = 50%x
+Label1.VerticalCenter = 50%y</code></pre>
+<p>也可使用 <code>Min</code>、<code>Max</code> 等计算方法。</p>
 <h4 id="sec-3-14-5-支持的关键字"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-5-支持的关键字">#</a>3.14.5 支持的关键字</h4>
 <p>如 <code>Activity</code>/根容器尺寸相关变量、条件判断等。</p>
 <h4 id="sec-3-14-6-自动完成"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-6-自动完成">#</a>3.14.6 自动完成</h4>

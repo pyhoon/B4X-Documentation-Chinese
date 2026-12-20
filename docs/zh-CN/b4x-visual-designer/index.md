@@ -298,11 +298,15 @@ AnchorChecker 用于检查锚点设置是否合理，帮助发现布局缩放问
 
 ![Designer Scripts](images/img-064-207.png)
 
-Designer Scripts 用于在布局加载时按规则调整视图属性。
+Designer Scripts 用于在布局加载时按规则调整视图位置/大小，是比多变体更灵活的适配方案。
+
+有两个作用域：
+- **General（通用）脚本**：对所有变体生效
+- **Variant（变体）脚本**：仅对当前变体生效
 
 #### 3.14.1 总体说明
 
-脚本可用于根据屏幕尺寸、方向或比例调整位置、字体、可见性等。
+脚本可用于根据屏幕尺寸、方向或比例调整位置、字体、可见性等。常用尺寸变量：`%x`（宽度）、`%y`（高度）。
 
 #### 3.14.2 菜单
 
@@ -314,7 +318,16 @@ Designer Scripts 用于在布局加载时按规则调整视图属性。
 
 #### 3.14.4 支持的方法
 
-例如 `Min`、`Max` 等计算方法。
+常用方法示例：
+
+```text
+TextField1.SetLeftAndRight(10dip, 100%x - 10dip)
+Button1.SetTopAndBottom(100%y - 60dip, 100%y - 10dip)
+Label1.HorizontalCenter = 50%x
+Label1.VerticalCenter = 50%y
+```
+
+也可使用 `Min`、`Max` 等计算方法。
 
 #### 3.14.5 支持的关键字
 
