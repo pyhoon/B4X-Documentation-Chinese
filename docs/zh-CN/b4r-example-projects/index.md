@@ -348,10 +348,61 @@ End Sub
 说明：模拟输入最大 1023（10 位），模拟输出（PWM）最大 255（8 位），因此需要除以 4。
 
 ### 5.3 DCMotor.b4r
-直流电机基本控制。
+
+基于 LightDimmer 思路：按钮开关电机，电位器通过 PWM 调速。电机由 9V 电池供电，MOSFET（如 IRF520）作为开关，二极管（如 1N4007）保护。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton, pinPot, pinMotor As Pin
+   Private Reading = False As Boolean
+   Private Timer1 As Timer
+   Private BounceTime As ULong
+   Private BounceDelay = 10 As ULong
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.AddListener("pinButton_StateChanged")
+   pinMotor.Initialize(10, pinMotor.MODE_OUTPUT)
+   Timer1.Initialize("Timer1_Tick", 200)
+   pinPot.Initialize(pinPot.A1, pinPot.MODE_INPUT)
+End Sub
+
+Private Sub Timer1_Tick
+   Dim Value As UInt = pinPot.AnalogRead
+   pinMotor.AnalogWrite(Value / 4)
+End Sub
+```
+
+注意：Arduino GND 与外部电源 GND 必须共地。
 
 ### 5.4 DCMotorHBridge.b4r
-使用 H 桥控制电机方向与速度。
+
+使用 H 桥（L293D）控制直流电机方向与速度：
+- 右侧按钮：电机开/关
+- 左侧按钮：方向切换
+- 电位器：速度（PWM）
+
+关键引脚（示例）：
+- 控制方向：`pinMotorControl1`/`pinMotorControl2`（如 D2/D3）
+- 速度 PWM：`pinMotorSpeed`（如 D9/~10，按接线）
+- 按钮：A5（开关）、A3（方向）
+- 电位器：A1
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private MotorON = False As Boolean
+   Private MotorDirection = False As Boolean
+   Private MotorSpeed = 0 As UInt
+   Private TimerMotor As Timer
+   Private pinSwitchMotorONOFF, pinSwitchMotorDirection, pinMotorSpeed, pinMotorControl1, pinMotorControl2, pinPot As Pin
+End Sub
+```
+
+方向控制逻辑：两控制脚一个 HIGH 一个 LOW；同为 LOW/HIGH 时停止（按 L293D 逻辑）。
 
 ### 5.5 ServoMotor.b4r
 

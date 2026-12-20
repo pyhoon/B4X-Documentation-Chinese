@@ -294,9 +294,53 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <span class="tok-k">End Sub</span></code></pre>
 <p>说明：模拟输入最大 1023（10 位），模拟输出（PWM）最大 255（8 位），因此需要除以 4。</p>
 <h3 id="sec-5-3-dcmotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-dcmotor-b4r">#</a>5.3 DCMotor.b4r</h3>
-<p>直流电机基本控制。</p>
+<p>基于 LightDimmer 思路：按钮开关电机，电位器通过 PWM 调速。电机由 9V 电池供电，MOSFET（如 IRF520）作为开关，二极管（如 1N4007）保护。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton, pinPot, pinMotor <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> Reading = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> Timer1 <span class="tok-k">As</span> <span class="tok-t">Timer</span>
+   <span class="tok-k">Private</span> BounceTime <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButton_StateChanged"</span>)
+   pinMotor.<span class="tok-f">Initialize</span>(<span class="tok-n">10</span>, pinMotor.MODE_OUTPUT)
+   Timer1.<span class="tok-f">Initialize</span>(<span class="tok-s">"Timer1_Tick"</span>, <span class="tok-n">200</span>)
+   pinPot.<span class="tok-f">Initialize</span>(pinPot.A1, pinPot.MODE_INPUT)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> Timer1_Tick
+   <span class="tok-k">Dim</span> Value <span class="tok-k">As</span> UInt = pinPot.AnalogRead
+   pinMotor.<span class="tok-f">AnalogWrite</span>(Value / <span class="tok-n">4</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<p>注意：Arduino GND 与外部电源 GND 必须共地。</p>
 <h3 id="sec-5-4-dcmotorhbridge-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-dcmotorhbridge-b4r">#</a>5.4 DCMotorHBridge.b4r</h3>
-<p>使用 H 桥控制电机方向与速度。</p>
+<p>使用 H 桥（L293D）控制直流电机方向与速度：</p>
+<ul>
+<li>右侧按钮：电机开/关</li>
+<li>左侧按钮：方向切换</li>
+<li>电位器：速度（PWM）</li>
+</ul>
+<p>关键引脚（示例）：</p>
+<ul>
+<li>控制方向：<code>pinMotorControl1</code>/<code>pinMotorControl2</code>（如 D2/D3）</li>
+<li>速度 PWM：<code>pinMotorSpeed</code>（如 D9/~10，按接线）</li>
+<li>按钮：A5（开关）、A3（方向）</li>
+<li>电位器：A1</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> MotorON = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> MotorDirection = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> MotorSpeed = <span class="tok-n">0</span> <span class="tok-k">As</span> UInt
+   <span class="tok-k">Private</span> TimerMotor <span class="tok-k">As</span> <span class="tok-t">Timer</span>
+   <span class="tok-k">Private</span> pinSwitchMotorONOFF, pinSwitchMotorDirection, pinMotorSpeed, pinMotorControl1, pinMotorControl2, pinPot <span class="tok-k">As</span> Pin
+<span class="tok-k">End Sub</span></code></pre>
+<p>方向控制逻辑：两控制脚一个 HIGH 一个 LOW；同为 LOW/HIGH 时停止（按 L293D 逻辑）。</p>
 <h3 id="sec-5-5-servomotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-servomotor-b4r">#</a>5.5 ServoMotor.b4r</h3>
 <p>使用电位器控制舵机角度（示例中将模拟输入映射到较稳定的 PWM 范围）。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
