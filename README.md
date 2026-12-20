@@ -81,10 +81,11 @@ python3 scripts/build_site.py
 
 `site/` 是完整的发布目录，可直接部署到 GitHub Pages、Cloudflare Pages、Netlify 或任意 Web 服务器：
 
-1. 将发布目录设置为 `site/`，或把 `site/` 的内容复制到托管服务的发布目录/分支。
-2. 站内资源、图片与页面链接均使用相对路径，可部署在域名根路径或子路径下。
-3. 修改 `docs/` 或 `scripts/` 后，重新运行构建脚本并提交更新后的 `site/`。
-4. 搜索功能依赖 `search-index.json` 通过 HTTP 加载，部署后请确认该文件可访问。
+1. **GitHub Pages（推荐）**：仓库已包含 `.github/workflows/pages.yml`。在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**；推送到 `main` 或在 Actions 页面手动运行 `Deploy GitHub Pages` 工作流后，站点将发布到 `https://<用户名>.github.io/<仓库名>/`。工作流会重新运行构建脚本与两项检查，再上传 `site/`。
+2. **其他静态托管**：将发布目录设置为 `site/`，或把 `site/` 的内容复制到托管服务的发布目录/分支。
+3. 站内资源、图片与页面链接均使用相对路径，可部署在域名根路径或子路径下。
+4. 修改 `docs/` 或 `scripts/` 后，重新运行构建脚本并提交更新后的 `site/`（GitHub Actions 也会在部署时重新构建）。
+5. 搜索功能依赖 `search-index.json` 通过 HTTP 加载，部署后请确认该文件可访问。
 
 ### 质量检查
 
@@ -110,6 +111,7 @@ python3 scripts/extract_docx.py
 
 ```text
 .
+├── .github/workflows/pages.yml # GitHub Pages 构建与部署工作流
 ├── B4X语言V2.5_简体.docx      # 保留：现有完整中文译稿（试点来源）
 ├── B4X语言V2.5_简体.pdf       # 保留：现有译稿 PDF
 ├── LICENSE                    # 保留：仓库 CC0 许可
