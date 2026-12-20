@@ -211,57 +211,110 @@ B4R 常用类型包括 `Byte`、`Int`、`UInt`、`ULong`、`Double`、`Boolean`�
 
 ### 4.1 Button.b4r
 
-读取按钮状态并控制 LED/日志输出。
+使用按钮控制 Arduino UNO 板载 LED（Pin 13）。按钮接 A5，使用内部上拉。
 
 #### 4.1.1 接线图
 
-（见原书示意图/源码项目。）
+见本页附录截图/原书示意图（按钮一端接 GND，另一端接 A5）。
 
 #### 4.1.2 代码
 
 ```b4x
 Sub Process_Globals
    Public Serial1 As Serial
-   Private btn As Pin
-   Private led As Pin
-   Private btnState As Boolean
+   Private pinButton As Pin          'pin for the button
+   Private pinLED13 As Pin           'pin for LED 13 on the Arduino
 End Sub
 
 Private Sub AppStart
    Serial1.Initialize(115200)
    Log("AppStart")
-   btn.Initialize(btn.A0, btn.MODE_INPUT_PULLUP)
-   led.Initialize(13, led.MODE_OUTPUT)
-   AddLooper("CheckButton")
+
+   pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   'Using the internal pull up resistor to prevent the pin from floating.
+   pinButton.AddListener("pinButton_StateChanged")
+
+   pinLED13.Initialize(13, pinLED13.MODE_OUTPUT)
 End Sub
 
-Private Sub CheckButton
-   Dim s As Boolean = Not(btn.DigitalRead) ' pullup
-   If s <> btnState Then
-      btnState = s
-      led.DigitalWrite(btnState)
-      Log("State: ", btnState)
-   End If
-   Delay(50)
+Sub pinButton_StateChanged (State As Boolean)
+   Log("State: ", State)
+   'state will be False when the button is clicked because of the PULLUP mode.
+   pinLED13.DigitalWrite(Not(State))
 End Sub
 ```
 
-（示例代码按原书项目结构整理；具体引脚以实际接线为准。）
-
 ### 4.2 LedGreen.b4r
 
-控制绿色 LED 点亮/熄灭。
+在 Button 示例基础上增加外接绿色 LED。LED 阳极接数字引脚（示例为 7），阴极经 220Ω 电阻接 GND；按钮仍使用上拉输入。
 
 ### 4.3 LedGreenNoSwitchBounce.b4r
 
-处理按钮抖动（debounce），避免一次按键触发多次。
+机械按键会产生抖动（bouncing）。可通过时间窗口过滤抖动：
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton As Pin
+   Private pinLEDGreen As Pin
+   Private LightOn = False As Boolean
+   Private BounceTime As ULong
+   Private BounceDelay = 10 As ULong
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.AddListener("pinButton_StateChanged")
+   pinLEDGreen.Initialize(7, pinLEDGreen.MODE_OUTPUT)
+End Sub
+
+Private Sub pinButton_StateChanged (State As Boolean)
+   If State = False Then 'remember, False means button pressed.
+      If Millis - BounceTime < BounceDelay Then
+         Return            'Return, bouncing
+      Else
+         LightOn = Not(LightOn)
+         pinLEDGreen.DigitalWrite(LightOn)
+         BounceTime = Millis   'reset BounceTime to current time
+      End If
+   End If
+End Sub
+```
 
 ## 5 更高级的 Arduino UNO 程序
 
 本章包含多个硬件示例项目：
 
 ### 5.1 TrafficLight.b4r
-交通灯控制（红/黄/绿 LED 时序）。
+
+交通灯控制（红/黄/绿 LED 时序），使用两个 Timer 控制绿/红切换与黄灯时间。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton As Pin
+   Private pinLEDGreen, pinLEDYellow, pinLEDRed As Pin
+   Private TimerGreenRed, TimerYellow As Timer
+   Private LightOn = False As Boolean
+   Private LightGreen = False As Boolean
+   Private BounceTime As ULong
+   Private BounceDelay = 10 As ULong
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   TimerGreenRed.Initialize("TimerGreenRed_Tick", 2000)
+   TimerYellow.Initialize("TimerYellow_Tick", 500)
+   pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.AddListener("pinButton_StateChanged")
+   pinLEDGreen.Initialize(7, pinLEDGreen.MODE_OUTPUT)
+   pinLEDYellow.Initialize(8, pinLEDYellow.MODE_OUTPUT)
+   pinLEDRed.Initialize(9, pinLEDRed.MODE_OUTPUT)
+End Sub
+```
+
+按钮按下后启停交通灯定时器；`TimerGreenRed_Tick`/`TimerYellow_Tick` 负责切换灯色（详见原书源码）。
 
 ### 5.2 LightDimmer.b4r
 使用 PWM 调节亮度。

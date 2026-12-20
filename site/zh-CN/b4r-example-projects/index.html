@@ -185,43 +185,89 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <p>在 B4R 中经常需要显式类型转换以避免溢出或类型不匹配。</p>
 <h2 id="sec-4-第一个示例程序"><a aria-hidden="true" class="heading-anchor" href="#sec-4-第一个示例程序">#</a>4 第一个示例程序</h2>
 <h3 id="sec-4-1-button-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-button-b4r">#</a>4.1 Button.b4r</h3>
-<p>读取按钮状态并控制 LED/日志输出。</p>
+<p>使用按钮控制 Arduino UNO 板载 LED（Pin 13）。按钮接 A5，使用内部上拉。</p>
 <h4 id="sec-4-1-1-接线图"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-1-接线图">#</a>4.1.1 接线图</h4>
-<p>（见原书示意图/源码项目。）</p>
+<p>见本页附录截图/原书示意图（按钮一端接 GND，另一端接 A5）。</p>
 <h4 id="sec-4-1-2-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-2-代码">#</a>4.1.2 代码</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
    <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
-   <span class="tok-k">Private</span> btn <span class="tok-k">As</span> Pin
-   <span class="tok-k">Private</span> led <span class="tok-k">As</span> Pin
-   <span class="tok-k">Private</span> btnState <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> pinButton <span class="tok-k">As</span> Pin          <span class="tok-c">'pin for the button</span>
+   <span class="tok-k">Private</span> pinLED13 <span class="tok-k">As</span> Pin           <span class="tok-c">'pin for LED 13 on the Arduino</span>
 <span class="tok-k">End Sub</span>
 
 <span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
    Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
    <span class="tok-f">Log</span>(<span class="tok-s">"AppStart"</span>)
-   btn.<span class="tok-f">Initialize</span>(btn.A0, btn.MODE_INPUT_PULLUP)
-   led.<span class="tok-f">Initialize</span>(<span class="tok-n">13</span>, led.MODE_OUTPUT)
-   <span class="tok-f">AddLooper</span>(<span class="tok-s">"CheckButton"</span>)
+
+   pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   <span class="tok-c">'Using the internal pull up resistor to prevent the pin from floating.</span>
+   pinButton.<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButton_StateChanged"</span>)
+
+   pinLED13.<span class="tok-f">Initialize</span>(<span class="tok-n">13</span>, pinLED13.MODE_OUTPUT)
 <span class="tok-k">End Sub</span>
 
-<span class="tok-k">Private</span> <span class="tok-k">Sub</span> CheckButton
-   <span class="tok-k">Dim</span> s <span class="tok-k">As</span> <span class="tok-t">Boolean</span> = <span class="tok-k">Not</span>(btn.DigitalRead) <span class="tok-c">' pullup</span>
-   <span class="tok-k">If</span> s &lt;&gt; btnState <span class="tok-k">Then</span>
-      btnState = s
-      led.<span class="tok-f">DigitalWrite</span>(btnState)
-      <span class="tok-f">Log</span>(<span class="tok-s">"State: "</span>, btnState)
-   <span class="tok-k">End If</span>
-   <span class="tok-f">Delay</span>(<span class="tok-n">50</span>)
+<span class="tok-k">Sub</span> <span class="tok-f">pinButton_StateChanged</span> (State <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-f">Log</span>(<span class="tok-s">"State: "</span>, State)
+   <span class="tok-c">'state will be False when the button is clicked because of the PULLUP mode.</span>
+   pinLED13.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">Not</span>(State))
 <span class="tok-k">End Sub</span></code></pre>
-<p>（示例代码按原书项目结构整理；具体引脚以实际接线为准。）</p>
 <h3 id="sec-4-2-ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-ledgreen-b4r">#</a>4.2 LedGreen.b4r</h3>
-<p>控制绿色 LED 点亮/熄灭。</p>
+<p>在 Button 示例基础上增加外接绿色 LED。LED 阳极接数字引脚（示例为 7），阴极经 220Ω 电阻接 GND；按钮仍使用上拉输入。</p>
 <h3 id="sec-4-3-ledgreennoswitchbounce-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-ledgreennoswitchbounce-b4r">#</a>4.3 LedGreenNoSwitchBounce.b4r</h3>
-<p>处理按钮抖动（debounce），避免一次按键触发多次。</p>
+<p>机械按键会产生抖动（bouncing）。可通过时间窗口过滤抖动：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> pinLEDGreen <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> LightOn = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> BounceTime <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButton_StateChanged"</span>)
+   pinLEDGreen.<span class="tok-f">Initialize</span>(<span class="tok-n">7</span>, pinLEDGreen.MODE_OUTPUT)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">pinButton_StateChanged</span> (State <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-k">If</span> State = <span class="tok-k">False</span> <span class="tok-k">Then</span> <span class="tok-c">'remember, False means button pressed.</span>
+      <span class="tok-k">If</span> Millis - BounceTime &lt; BounceDelay <span class="tok-k">Then</span>
+         <span class="tok-k">Return</span>            <span class="tok-c">'Return, bouncing</span>
+      <span class="tok-k">Else</span>
+         LightOn = <span class="tok-k">Not</span>(LightOn)
+         pinLEDGreen.<span class="tok-f">DigitalWrite</span>(LightOn)
+         BounceTime = Millis   <span class="tok-c">'reset BounceTime to current time</span>
+      <span class="tok-k">End If</span>
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
 <h2 id="sec-5-更高级的-arduino-uno-程序"><a aria-hidden="true" class="heading-anchor" href="#sec-5-更高级的-arduino-uno-程序">#</a>5 更高级的 Arduino UNO 程序</h2>
 <p>本章包含多个硬件示例项目：</p>
 <h3 id="sec-5-1-trafficlight-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-trafficlight-b4r">#</a>5.1 TrafficLight.b4r</h3>
-<p>交通灯控制（红/黄/绿 LED 时序）。</p>
+<p>交通灯控制（红/黄/绿 LED 时序），使用两个 Timer 控制绿/红切换与黄灯时间。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> pinLEDGreen, pinLEDYellow, pinLEDRed <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> TimerGreenRed, TimerYellow <span class="tok-k">As</span> <span class="tok-t">Timer</span>
+   <span class="tok-k">Private</span> LightOn = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> LightGreen = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> BounceTime <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   TimerGreenRed.<span class="tok-f">Initialize</span>(<span class="tok-s">"TimerGreenRed_Tick"</span>, <span class="tok-n">2000</span>)
+   TimerYellow.<span class="tok-f">Initialize</span>(<span class="tok-s">"TimerYellow_Tick"</span>, <span class="tok-n">500</span>)
+   pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButton_StateChanged"</span>)
+   pinLEDGreen.<span class="tok-f">Initialize</span>(<span class="tok-n">7</span>, pinLEDGreen.MODE_OUTPUT)
+   pinLEDYellow.<span class="tok-f">Initialize</span>(<span class="tok-n">8</span>, pinLEDYellow.MODE_OUTPUT)
+   pinLEDRed.<span class="tok-f">Initialize</span>(<span class="tok-n">9</span>, pinLEDRed.MODE_OUTPUT)
+<span class="tok-k">End Sub</span></code></pre>
+<p>按钮按下后启停交通灯定时器；<code>TimerGreenRed_Tick</code>/<code>TimerYellow_Tick</code> 负责切换灯色（详见原书源码）。</p>
 <h3 id="sec-5-2-lightdimmer-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-lightdimmer-b4r">#</a>5.2 LightDimmer.b4r</h3>
 <p>使用 PWM 调节亮度。</p>
 <h3 id="sec-5-3-dcmotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-dcmotor-b4r">#</a>5.3 DCMotor.b4r</h3>
