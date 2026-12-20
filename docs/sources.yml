@@ -62,7 +62,8 @@ guides:
     edition: "2.5"
     updated: "2024-01"
     source_url: https://www.b4x.com/guides/B4XVisualDesigner.html
-    status: planned
+    status: published
+    path: zh-CN/b4x-visual-designer/index.md
 
   - slug: b4x-custom-views
     order: 5
