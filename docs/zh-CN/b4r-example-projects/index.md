@@ -676,7 +676,37 @@ Private Sub AppStart
 End Sub
 ```
 
-通信协议（原书示例）：2 字节消息（索引 + 值）。
+通信协议（2 字节：索引 + 值）：
+
+```b4x
+Sub AStream_NewData (Buffer() As Byte)
+   Select Buffer(0)
+      Case 0 'motor On / Off
+         If Buffer(1) = 0 Then
+            MotorSpeed.DigitalWrite(False)
+         Else
+            MotorSpeed.DigitalWrite(True)
+         End If
+      Case 1 'motor direction
+         If Buffer(1) = 0 Then
+            MotorDirection1.DigitalWrite(True)
+            MotorDirection2.DigitalWrite(False)
+         Else
+            MotorDirection1.DigitalWrite(False)
+            MotorDirection2.DigitalWrite(True)
+         End If
+      Case 2 'motor speed
+         Speed = Buffer(1)
+         MotorSpeed.AnalogWrite(Speed)
+   End Select
+End Sub
+```
+
+B4A 端发送示例：
+
+```b4x
+CallSub2(Starter, "SendMessage", Array As Byte(MsgMotorOnOff, b))
+```
 
 ## 7 HC-SR04 超声波测距传感器
 
