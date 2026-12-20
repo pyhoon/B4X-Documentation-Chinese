@@ -57,27 +57,34 @@ XUI 库的目的，是让 B4A、B4J 和 B4i 项目之间更容易共享代码。
 
 任何视图或节点都可以赋给 `B4XView` 对象。B4XView 类型包含通用方法，包括某些原生类型本身没有直接暴露的方法。
 
-常用成员（节选）：
+常用成员（节选，按原文）：
 
-- `AddView(View, Left, Top, Width, Height)`：添加视图。
-  - 支持类型：B4A - Activity、Panel；B4i - Panel；B4J - Pane。
 - `BringToFront`：将视图置于前面。
-- `Checked As Boolean`：获取/设置选中状态（也称 selected 或 value）。
-  - 支持类型：B4A - CheckBox、RadioButton、ToggleButton、Switch；B4i - Switch。
-- `Color` / `SetColorAndBorder`：设置颜色与边框。
-- `Enabled As Boolean`：启用/禁用。
-- `GetBitmap` / `Snapshot`：获取视图位图。
-- `GetView(Index)` / `NumberOfViews`：访问子视图。
-- `Height` / `Width` / `Left` / `Top`：位置与尺寸。
-- `LoadLayout(LayoutFile)`：加载布局。
-- `Parent`：父视图。
+- `Checked As Boolean`：获取/设置选中状态（selected/value）。支持：B4A CheckBox/RadioButton/ToggleButton/Switch；B4i Switch；B4J CheckBox/RadioButton/ToggleButton。
+- `Color As Int`：背景颜色；不可用时返回 0。
+- `EditTextHint As String`：提示文本。支持：B4A EditText；B4i TextField；B4J TextArea/TextField。
+- `Enabled As Boolean`：是否启用。
+- `Font As B4XFont`：字体（字体与字号）。
+- `GetAllViewsRecursive As IterableList`：递归遍历所有子视图（含嵌套子视图）。支持：B4A Activity/Panel；B4i Panel；B4J Pane。
+- `GetView(Index As Int) As B4XView`：按索引获取子视图。
+- `Height/Width/Left/Top As Int`：尺寸与位置。
+- `LoadLayout(LayoutFile As String)`：加载布局（Panel/Pane）。
+- `NumberOfViews As Int`（只读）：直接子视图数量。
+- `Parent As B4XView`（只读）：父视图。
+- `Progress As Int`：进度值（0-100）。支持：B4A ProgressBar；B4J ProgressView/ProgressIndicator；B4i ProgressView。
 - `RemoveAllViews` / `RemoveViewFromParent`：移除视图。
-- `Rotation`：旋转角度。
+- `RequestFocus As Boolean`：请求焦点。
+- `Rotation As Float`：旋转角度（度）。
+- `ScrollViewContentHeight/Width`、`ScrollViewOffsetX/Y`、`ScrollViewInnerPanel`：滚动视图相关。
 - `SendToBack`：置于后面。
-- `SetLayoutAnimated`：动画设置布局。
-- `SetVisibleAnimated`：动画显示/隐藏。
-- `Text` / `TextSize` / `TextColor` / `Font`：文本相关属性。
-- `Visible`：可见性。
+- `SetBitmap(Bitmap As B4XBitmap)`：设置位图/图片。
+- `SetColorAndBorder(BackgroundColor, BorderWidth, BorderColor, BorderCornerRadius)`：设置颜色与边框。
+- `SetLayoutAnimated(Duration, Left, Top, Width, Height)` / `SetVisibleAnimated(Duration, Visible)`：动画布局/可见性。
+- `SetRotationAnimated(Duration, Degree)`：动画旋转。
+- `SetTextAlignment(Vertical As String, Horizontal As String)`：设置文本对齐（`CENTER`/`LEFT`/`RIGHT`/`TOP`/`BOTTOM`）。
+- `SetTextSizeAnimated(Duration, TextSize)`：动画文字大小。
+- `Text` / `TextColor` / `TextSize`：文本属性。
+- `Visible As Boolean`：可见性。
 
 示例：将原生视图当作 B4XView 使用。
 
@@ -127,18 +134,20 @@ bmp.WriteToStream(out, 100, "JPEG")
 
 常用方法：
 
-- `Initialize(Target As B4XView)`
-- `DrawLine(x1, y1, x2, y2, Color, StrokeWidth)`
-- `DrawRect(Rect, Color, Filled, StrokeWidth)`
-- `DrawCircle(x, y, Radius, Color, Filled, StrokeWidth)`
-- `DrawText(Text, x, y, Font, Color, Alignment)`
-- `DrawBitmap(Bitmap, SrcRect, DestRect)`
-- `DrawPath(Path, Color, Filled, StrokeWidth)`
-- `ClipPath(Path)`
-- `RemoveClip`
-- `ClearRect(Rect)`
-- `Invalidate`
-- `MeasureText(Text, Font)`
+- `Initialize(Target As B4XView)`：初始化画布目标。
+- `DrawLine(x1, y1, x2, y2, Color, StrokeWidth)`：画线。
+- `DrawRect(Rect, Color, Filled, StrokeWidth)`：画矩形。
+- `DrawCircle(x, y, Radius, Color, Filled, StrokeWidth)`：画圆。
+- `DrawText(Text, x, y, Font, Color, Alignment)`：画文本。
+- `DrawTextRotated(Text, x, y, Font, Color, Alignment, Degrees)`：画旋转文本。
+- `DrawBitmap(Bitmap, SrcRect, DestRect)`：绘制位图。
+- `DrawBitmapRotated(Bitmap, SrcRect, DestRect, Degrees)`：绘制旋转位图。
+- `DrawPath(Path, Color, Filled, StrokeWidth)` / `DrawPathRotated(...)`：绘制路径。
+- `ClipPath(Path)` / `RemoveClip`：裁剪路径。
+- `ClearRect(Rect)`：清除区域。
+- `Invalidate`：刷新显示。
+- `MeasureText(Text, Font)`：测量文本尺寸。
+- `CreateBitmap`：从画布内容创建位图。
 
 #### 3.3.1 示例
 
