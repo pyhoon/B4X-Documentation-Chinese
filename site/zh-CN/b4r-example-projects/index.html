@@ -437,9 +437,33 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <li>Vo 接电位器滑动端调对比度</li>
 </ul>
 <h3 id="sec-5-10-pulsewidthmeter"><a aria-hidden="true" class="heading-anchor" href="#sec-5-10-pulsewidthmeter">#</a>5.10 PulseWidthMeter</h3>
-<p>脉宽测量。</p>
+<p>复用 LCDDisplay 电路测量按钮按下时长（毫秒）并显示在 LCD 上。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">pinButton_StateChanged</span> (State <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-k">If</span> State = <span class="tok-k">False</span> <span class="tok-k">Then</span>
+      TimeBegin = Millis
+   <span class="tok-k">Else</span>
+      PulseWidth = Millis - TimeBegin
+      lcdDisplay.<span class="tok-f">SetCursor</span>(<span class="tok-n">0</span>, <span class="tok-n">1</span>)
+      lcdDisplay.<span class="tok-f">Write</span>(<span class="tok-s">"          "</span>)
+      lcdDisplay.<span class="tok-f">SetCursor</span>(<span class="tok-n">0</span>, <span class="tok-n">1</span>)
+      lcdDisplay.<span class="tok-f">Write</span>(PulseWidth)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-5-11-objectarrays-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-11-objectarrays-b4r">#</a>5.11 ObjectArrays.b4r</h3>
-<p>对象数组示例。</p>
+<p>使用对象数组管理多个按钮和 LED。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Public</span> NbLEDs = <span class="tok-n">4</span> <span class="tok-k">As</span> <span class="tok-t">Int</span>
+<span class="tok-k">Public</span> <span class="tok-f">pinLEDs</span>(<span class="tok-n">4</span>) <span class="tok-k">As</span> Pin
+<span class="tok-k">Public</span> NbButtons = <span class="tok-n">2</span> <span class="tok-k">As</span> <span class="tok-t">Int</span>
+<span class="tok-k">Public</span> <span class="tok-f">pinButtons</span>(<span class="tok-n">2</span>) <span class="tok-k">As</span> Pin
+
+<span class="tok-k">For</span> i = <span class="tok-n">0</span> <span class="tok-k">To</span> NbButtons - <span class="tok-n">1</span>
+   <span class="tok-f">pinButtons</span>(i).<span class="tok-f">Initialize</span>(i + <span class="tok-n">18</span>, <span class="tok-f">pinButtons</span>(i).MODE_INPUT_PULLUP) <span class="tok-c">'A4/A5</span>
+   <span class="tok-f">pinButtons</span>(i).<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButtons_StateChanged"</span>)
+<span class="tok-k">Next</span>
+<span class="tok-k">For</span> i = <span class="tok-n">0</span> <span class="tok-k">To</span> NbLEDs - <span class="tok-n">1</span>
+   <span class="tok-f">pinLEDs</span>(i).<span class="tok-f">Initialize</span>(i + <span class="tok-n">7</span>, <span class="tok-f">pinLEDs</span>(i).MODE_OUTPUT)
+<span class="tok-k">Next</span></code></pre>
+<p>注意：B4R 中数组维度必须是数字字面量，不能用变量。</p>
 <h2 id="sec-6-hc-05-蓝牙"><a aria-hidden="true" class="heading-anchor" href="#sec-6-hc-05-蓝牙">#</a>6 HC-05 蓝牙</h2>
 <p>HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。项目通常包含两部分：B4R（Arduino 端）和 B4A（Android 端）。</p>
 <h3 id="sec-6-1-hc05ledonoff-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-hc05ledonoff-b4r">#</a>6.1 HC05LedOnOff.b4r</h3>

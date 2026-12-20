@@ -523,10 +523,43 @@ End Sub
 - Vo 接电位器滑动端调对比度
 
 ### 5.10 PulseWidthMeter
-脉宽测量。
+
+复用 LCDDisplay 电路测量按钮按下时长（毫秒）并显示在 LCD 上。
+
+```b4x
+Private Sub pinButton_StateChanged (State As Boolean)
+   If State = False Then
+      TimeBegin = Millis
+   Else
+      PulseWidth = Millis - TimeBegin
+      lcdDisplay.SetCursor(0, 1)
+      lcdDisplay.Write("          ")
+      lcdDisplay.SetCursor(0, 1)
+      lcdDisplay.Write(PulseWidth)
+   End If
+End Sub
+```
 
 ### 5.11 ObjectArrays.b4r
-对象数组示例。
+
+使用对象数组管理多个按钮和 LED。
+
+```b4x
+Public NbLEDs = 4 As Int
+Public pinLEDs(4) As Pin
+Public NbButtons = 2 As Int
+Public pinButtons(2) As Pin
+
+For i = 0 To NbButtons - 1
+   pinButtons(i).Initialize(i + 18, pinButtons(i).MODE_INPUT_PULLUP) 'A4/A5
+   pinButtons(i).AddListener("pinButtons_StateChanged")
+Next
+For i = 0 To NbLEDs - 1
+   pinLEDs(i).Initialize(i + 7, pinLEDs(i).MODE_OUTPUT)
+Next
+```
+
+注意：B4R 中数组维度必须是数字字面量，不能用变量。
 
 ## 6 HC-05 蓝牙
 
