@@ -165,7 +165,15 @@
 <h4 id="sec-3-6-6-configure-paths-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-6-configure-paths-配置路径">#</a>3.6.6 Configure Paths（配置路径）</h4>
 <p>需要正确配置 javac、SDK、附加库等路径（按平台不同）。</p>
 <h4 id="sec-3-6-7-sdk-manager-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-7-sdk-manager-b4a">#</a>3.6.7 SDK Manager（B4A）</h4>
+<p>用于安装/更新 Android SDK 组件。注意：即使出现“Recommended”，也不要盲目安装，除非论坛/官方明确建议（按原文提醒）。</p>
 <h4 id="sec-3-6-8-jetifier-androidx-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-8-jetifier-androidx-b4a">#</a>3.6.8 Jetifier / AndroidX（B4A）</h4>
+<p>Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁移（库引用更新、编译时选择 androidx 库、部分引用转换）。</p>
+<p>使用步骤（原文）：</p>
+<ol>
+<li><code>Tools - B4A Sdk manager</code>：安装推荐项（切换到 AndroidX）。</li>
+<li><code>Tools - Jetifier</code>：点击 Jetify 处理需要转换的附加库（生成 <code>*.androidx.jar</code>/<code>.androidx.aar</code>）。</li>
+<li>重新编译项目，编译日志中会显示 <code>(AndroidX SDK)</code>。</li>
+</ol>
 <h3 id="sec-3-7-windows-窗口-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-7-windows-窗口-菜单">#</a>3.7 Windows（窗口）菜单</h3>
 <p>显示/隐藏日志、库管理器、文件管理器等窗口。</p>
 <h3 id="sec-3-8-help-帮助-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-8-help-帮助-菜单">#</a>3.8 Help（帮助）菜单</h3>

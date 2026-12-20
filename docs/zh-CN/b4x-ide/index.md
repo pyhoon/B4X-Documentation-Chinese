@@ -136,7 +136,17 @@ B4J 可通过 Build Standalone Package 生成可分发包（配合 Java/JDK/打�
 需要正确配置 javac、SDK、附加库等路径（按平台不同）。
 
 #### 3.6.7 SDK Manager（B4A）
+
+用于安装/更新 Android SDK 组件。注意：即使出现“Recommended”，也不要盲目安装，除非论坛/官方明确建议（按原文提醒）。
+
 #### 3.6.8 Jetifier / AndroidX（B4A）
+
+Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁移（库引用更新、编译时选择 androidx 库、部分引用转换）。
+
+使用步骤（原文）：
+1. `Tools - B4A Sdk manager`：安装推荐项（切换到 AndroidX）。
+2. `Tools - Jetifier`：点击 Jetify 处理需要转换的附加库（生成 `*.androidx.jar`/`.androidx.aar`）。
+3. 重新编译项目，编译日志中会显示 `(AndroidX SDK)`。
 
 ### 3.7 Windows（窗口）菜单
 
