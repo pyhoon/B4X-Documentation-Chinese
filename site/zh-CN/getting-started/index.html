@@ -374,16 +374,23 @@
 <h4 id="sec-8-5-3-输入模式"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-3-输入模式">#</a>8.5.3 输入模式</h4>
 <p>常用：<code>INPUT</code>、<code>INPUT_PULLUP</code>。</p>
 <h4 id="sec-8-5-4-基本-pin-函数"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-4-基本-pin-函数">#</a>8.5.4 基本 Pin 函数</h4>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
-   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
-   <span class="tok-k">Private</span> led <span class="tok-k">As</span> Pin
-<span class="tok-k">End Sub</span>
+<h5 id="initialize"><a aria-hidden="true" class="heading-anchor" href="#initialize">#</a>Initialize</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 数字引脚</span>
+<span class="tok-k">Private</span> pinTest1 <span class="tok-k">As</span> Pin
+pinTest1.<span class="tok-f">Initialize</span>(<span class="tok-n">3</span>, pinTest1.MODE_INPUT)
 
-<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
-   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
-   led.<span class="tok-f">Initialize</span>(<span class="tok-n">13</span>, led.MODE_OUTPUT)
-   led.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)
-<span class="tok-k">End Sub</span></code></pre>
+<span class="tok-c">' 输入上拉</span>
+<span class="tok-k">Private</span> pinTest2 <span class="tok-k">As</span> Pin
+pinTest2.<span class="tok-f">Initialize</span>(<span class="tok-n">3</span>, pinTest2.MODE_INPUT_PULLUP)
+
+<span class="tok-c">' 输出</span>
+<span class="tok-k">Private</span> pinTest3 <span class="tok-k">As</span> Pin
+pinTest3.<span class="tok-f">Initialize</span>(<span class="tok-n">3</span>, pinTest3.MODE_OUTPUT)
+
+<span class="tok-c">' 模拟引脚</span>
+<span class="tok-k">Private</span> pinTest4 <span class="tok-k">As</span> Pin
+pinTest4.<span class="tok-f">Initialize</span>(pinTest4.A4, pinTest4.MODE_INPUT)</code></pre>
+<p>模式：<code>MODE_INPUT</code> / <code>MODE_INPUT_PULLUP</code> / <code>MODE_OUTPUT</code>。UNO 上 <code>A0..A5</code> 也可对应 14..19。</p>
 <h3 id="sec-8-6-第一个示例程序"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-第一个示例程序">#</a>8.6 第一个示例程序</h3>
 <h4 id="sec-8-6-1-button-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-1-button-b4r">#</a>8.6.1 Button.b4r</h4>
 <h4 id="sec-8-6-2-ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-2-ledgreen-b4r">#</a>8.6.2 LedGreen.b4r</h4>

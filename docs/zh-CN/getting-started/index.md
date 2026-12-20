@@ -448,18 +448,27 @@ B4R 需要 Arduino IDE（原文要求 2.2.1+，以官方最新说明为准）。
 
 #### 8.5.4 基本 Pin 函数
 
-```b4x
-Sub Process_Globals
-   Public Serial1 As Serial
-   Private led As Pin
-End Sub
+##### Initialize
 
-Private Sub AppStart
-   Serial1.Initialize(115200)
-   led.Initialize(13, led.MODE_OUTPUT)
-   led.DigitalWrite(True)
-End Sub
+```b4x
+' 数字引脚
+Private pinTest1 As Pin
+pinTest1.Initialize(3, pinTest1.MODE_INPUT)
+
+' 输入上拉
+Private pinTest2 As Pin
+pinTest2.Initialize(3, pinTest2.MODE_INPUT_PULLUP)
+
+' 输出
+Private pinTest3 As Pin
+pinTest3.Initialize(3, pinTest3.MODE_OUTPUT)
+
+' 模拟引脚
+Private pinTest4 As Pin
+pinTest4.Initialize(pinTest4.A4, pinTest4.MODE_INPUT)
 ```
+
+模式：`MODE_INPUT` / `MODE_INPUT_PULLUP` / `MODE_OUTPUT`。UNO 上 `A0..A5` 也可对应 14..19。
 
 ### 8.6 第一个示例程序
 
