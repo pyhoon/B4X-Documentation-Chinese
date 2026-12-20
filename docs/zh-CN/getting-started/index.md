@@ -298,25 +298,65 @@ End Sub
 ### 6.1 安装 B4i
 
 #### 6.1.1 安装 B4i
+安装 B4i IDE（Windows）并准备 Apple 开发者账号（$99/年）。
+
 #### 6.1.2 安装 Mac Builder
+
+iOS 编译需要 Mac。两种方式：
+- **本地 Mac**：局域网连接本地 Mac Builder。
+- **托管 Builder 服务**：无需本地 Mac（但上传 App Store 最终仍需 Mac 或 MacInCloud 等服务）。
+
+本地 Mac Builder 安装要点（原文）：
+1. 安装 Java JDK 8/11。
+2. 安装 Xcode。
+3. 下载并解压 B4i-Builder。
+4. 在终端进入 B4i-Builder 目录并运行：`java -jar B4iBuildServer.jar`
+5. 在 IDE 中设置 `Tools > Build Server > Server Settings`。
+
+默认端口：`51041`（http）/`51042`（https）。可用 `http://<server ip>:51041/test` 测试，`/kill` 停止。
+
 #### 6.1.3 托管 Mac Builder 服务（可选）
+
+若使用托管服务，在 IDE 中填入服务提供的用户 ID，并勾选 Hosted Builder Service。
 
 ### 6.2 配置路径
 
+在 IDE 中配置 `javac.exe`、Keys 文件夹等路径（`Tools > Configure Paths`）。
+
 #### 6.2.1 配置附加库文件夹
+
+建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并在 IDE 中设置 Additional Libraries 路径。
 
 ### 6.3 创建证书与 Provisioning Profile
 
+在 Windows 上完成（需 Apple 开发者账号）：
+
+1. 在 IDE 中设置新的 keys 文件夹。
+2. `Tools > Private Sign Key` 创建密钥（生成 CSR）。
+3. 在 Apple 开发者网站创建并下载证书（上传 CSR）。
+4. 创建 App ID（建议 wildcard）并添加设备 UDID。
+5. 创建并下载 Provisioning Profile。
+
 #### 6.3.1 UDID
+可通过 iTunes 或在线服务获取设备 UDID。
+
 #### 6.3.2 证书与配置文件
+证书用于签名；Provisioning Profile 绑定证书与可安装设备列表。
 
 ### 6.4 安装 B4i-Bridge 并调试第一个应用
 
+使用 B4i-Bridge 可在开发阶段将应用安装到设备进行调试（按原书步骤）。
+
 ### 6.5 安装 B4i 证书
+按 Apple/原书流程安装所需证书。
+
 ### 6.6 构建/安装 B4i-Bridge
 
 #### 6.6.1 加载 B4i-Bridge
+在 B4i 中打开/构建 B4i-Bridge 项目。
+
 #### 6.6.2 安装并运行 B4i-Bridge
+将 B4i-Bridge 安装到 iOS 设备并运行，然后在 IDE 中连接。
 
 ### 6.7 我的第一个 B4i 程序（MyFirstProgram.b4i）
 

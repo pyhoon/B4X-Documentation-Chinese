@@ -274,18 +274,50 @@
 <h2 id="sec-6-b4i-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-6-b4i-入门">#</a>6 B4i 入门</h2>
 <h3 id="sec-6-1-安装-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-安装-b4i">#</a>6.1 安装 B4i</h3>
 <h4 id="sec-6-1-1-安装-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-1-安装-b4i">#</a>6.1.1 安装 B4i</h4>
+<p>安装 B4i IDE（Windows）并准备 Apple 开发者账号（$99/年）。</p>
 <h4 id="sec-6-1-2-安装-mac-builder"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-2-安装-mac-builder">#</a>6.1.2 安装 Mac Builder</h4>
+<p>iOS 编译需要 Mac。两种方式：</p>
+<ul>
+<li><strong>本地 Mac</strong>：局域网连接本地 Mac Builder。</li>
+<li><strong>托管 Builder 服务</strong>：无需本地 Mac（但上传 App Store 最终仍需 Mac 或 MacInCloud 等服务）。</li>
+</ul>
+<p>本地 Mac Builder 安装要点（原文）：</p>
+<ol>
+<li>安装 Java JDK 8/11。</li>
+<li>安装 Xcode。</li>
+<li>下载并解压 B4i-Builder。</li>
+<li>在终端进入 B4i-Builder 目录并运行：<code>java -jar B4iBuildServer.jar</code></li>
+<li>在 IDE 中设置 <code>Tools &gt; Build Server &gt; Server Settings</code>。</li>
+</ol>
+<p>默认端口：<code>51041</code>（http）/<code>51042</code>（https）。可用 <code>http://&lt;server ip&gt;:51041/test</code> 测试，<code>/kill</code> 停止。</p>
 <h4 id="sec-6-1-3-托管-mac-builder-服务-可选"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-3-托管-mac-builder-服务-可选">#</a>6.1.3 托管 Mac Builder 服务（可选）</h4>
+<p>若使用托管服务，在 IDE 中填入服务提供的用户 ID，并勾选 Hosted Builder Service。</p>
 <h3 id="sec-6-2-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-配置路径">#</a>6.2 配置路径</h3>
+<p>在 IDE 中配置 <code>javac.exe</code>、Keys 文件夹等路径（<code>Tools &gt; Configure Paths</code>）。</p>
 <h4 id="sec-6-2-1-配置附加库文件夹"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-1-配置附加库文件夹">#</a>6.2.1 配置附加库文件夹</h4>
+<p>建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并在 IDE 中设置 Additional Libraries 路径。</p>
 <h3 id="sec-6-3-创建证书与-provisioning-profile"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-创建证书与-provisioning-profile">#</a>6.3 创建证书与 Provisioning Profile</h3>
+<p>在 Windows 上完成（需 Apple 开发者账号）：</p>
+<ol>
+<li>在 IDE 中设置新的 keys 文件夹。</li>
+<li><code>Tools &gt; Private Sign Key</code> 创建密钥（生成 CSR）。</li>
+<li>在 Apple 开发者网站创建并下载证书（上传 CSR）。</li>
+<li>创建 App ID（建议 wildcard）并添加设备 UDID。</li>
+<li>创建并下载 Provisioning Profile。</li>
+</ol>
 <h4 id="sec-6-3-1-udid"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-1-udid">#</a>6.3.1 UDID</h4>
+<p>可通过 iTunes 或在线服务获取设备 UDID。</p>
 <h4 id="sec-6-3-2-证书与配置文件"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-2-证书与配置文件">#</a>6.3.2 证书与配置文件</h4>
+<p>证书用于签名；Provisioning Profile 绑定证书与可安装设备列表。</p>
 <h3 id="sec-6-4-安装-b4i-bridge-并调试第一个应用"><a aria-hidden="true" class="heading-anchor" href="#sec-6-4-安装-b4i-bridge-并调试第一个应用">#</a>6.4 安装 B4i-Bridge 并调试第一个应用</h3>
+<p>使用 B4i-Bridge 可在开发阶段将应用安装到设备进行调试（按原书步骤）。</p>
 <h3 id="sec-6-5-安装-b4i-证书"><a aria-hidden="true" class="heading-anchor" href="#sec-6-5-安装-b4i-证书">#</a>6.5 安装 B4i 证书</h3>
+<p>按 Apple/原书流程安装所需证书。</p>
 <h3 id="sec-6-6-构建-安装-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-构建-安装-b4i-bridge">#</a>6.6 构建/安装 B4i-Bridge</h3>
 <h4 id="sec-6-6-1-加载-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-1-加载-b4i-bridge">#</a>6.6.1 加载 B4i-Bridge</h4>
+<p>在 B4i 中打开/构建 B4i-Bridge 项目。</p>
 <h4 id="sec-6-6-2-安装并运行-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-2-安装并运行-b4i-bridge">#</a>6.6.2 安装并运行 B4i-Bridge</h4>
+<p>将 B4i-Bridge 安装到 iOS 设备并运行，然后在 IDE 中连接。</p>
 <h3 id="sec-6-7-我的第一个-b4i-程序-myfirstprogram-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-7-我的第一个-b4i-程序-myfirstprogram-b4i">#</a>6.7 我的第一个 B4i 程序（MyFirstProgram.b4i）</h3>
 <p>步骤要点：创建 B4XPages 项目、设置 ApplicationLabel/包名、在 Designer 设计布局、用 B4i-Bridge/构建服务编译部署。页面逻辑可复用 B4XMainPage 的 B4X 代码。</p>
 <h3 id="sec-6-8-第二个-b4i-程序-secondprogram-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-8-第二个-b4i-程序-secondprogram-b4i">#</a>6.8 第二个 B4i 程序（SecondProgram.b4i）</h3>
