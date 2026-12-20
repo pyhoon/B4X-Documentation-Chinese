@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B4X 帮助工具 · B4X 手册简体中文</title>
+  <meta name="description" content="B4X 帮助工具（B4X 手册简体中文版）">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="page-guide" data-root="../../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../../glossary/index.html">术语表</a>
+    <a class="header-link" href="../../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item active" href="../../zh-CN/help-tools/index.html"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-planned">计划中</span></span></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item" href="../../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item" href="../../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 2 / 12 本，约 191 / 1,155 页。</p><div class="mini-bar"><span style="width:17%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="sep">/</span><span aria-current="page">B4X 帮助工具</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">B4X 手册 · 简体中文</p>
+  <h1>B4X 帮助工具</h1>
+  <p class="lead">B4X 帮助工具（B4X 手册简体中文版）</p>
+  <div class="meta-chips">
+    <span class="chip chip-strong">已发布</span>
+    <span class="chip">Edition 2.5</span>
+    <span class="chip">更新 2024-01-05</span>
+    <span class="chip">32 页</span>
+    <span class="chip"><a href="https://www.b4x.com/guides/B4XHelpTools.html" target="_blank" rel="noopener">官方英文版 ↗</a></span>
+  </div>
+</header>
+
+      <article class="doc-content">
+        <blockquote class="source-note">
+<p><strong>B4X 手册 · 简体中文版</strong></p>
+<p>原文版本：Edition 2.5 · 最后更新：2024-01-05<br/>
+适用版本：B4A 12.80 · B4i 8.50 · B4J 10.00 · B4R 4.00<br/>
+主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）<br/>
+版权：© 2024 Anywhere Software<br/>
+英文原版：<a href="https://www.b4x.com/android/files/Booklets.zip" rel="noopener" target="_blank">B4X Help tools (Booklets.zip)</a></p>
+</blockquote>
+<p>本中文版基于官方英文原版整理，保留原文截图与代码。代码、关键字和 API 名称保持英文；界面标签首次出现时附英文原文。</p>
+<h2 id="sec-1-b4x-平台"><a aria-hidden="true" class="heading-anchor" href="#sec-1-b4x-平台">#</a>1 B4X 平台</h2>
+<p>B4X 是一套适用于不同平台的编程语言。</p>
+<p>B4X 套件支持的平台比任何其他工具都多：</p>
+<p>ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 | 以及更多……</p>
+<p><img alt="B4X 平台" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<ul>
+<li>
+<p><strong>B4A</strong> — Android</p>
+<p>B4A 是一款 100% 免费的 Android 应用开发工具，包含快速开发任何类型 Android 应用所需的全部功能。</p>
+</li>
+<li>
+<p><strong>B4i</strong> — iOS</p>
+<p>B4i 是用于开发原生 iOS 应用的工具。
+B4i 遵循与 B4A 相同的理念，让你可以复用大部分代码，为 Android 和 iOS 构建应用。</p>
+</li>
+<li>
+<p><strong>B4J</strong> — Java / Windows / Mac / Linux / Raspberry PI</p>
+<p>B4J 是一款 100% 免费的桌面、服务器和物联网（IoT）解决方案开发工具。
+使用 B4J，你可以轻松创建桌面应用（UI）、控制台程序（非 UI）和服务器解决方案。
+编译后的应用可以在 Windows、Mac、Linux 和 ARM 板卡（如 Raspberry Pi）上运行。</p>
+</li>
+<li>
+<p><strong>B4R</strong> — Arduino / ESP8266</p>
+<p>B4R 是一款 100% 免费的原生 Arduino 和 ESP8266 程序开发工具。
+B4R 遵循其他 B4X 工具相同的理念，提供简单而强大的开发工具。
+B4R、B4A、B4J 和 B4i 共同构成物联网（IoT）的最佳开发解决方案。</p>
+</li>
+<li>
+<p><strong>B4XPages</strong></p>
+<p>B4XPages 是 B4A、B4i 和 B4J 的内部库，用于轻松开发跨平台程序。
+B4XPages 在《B4XPages 跨平台项目》手册中有详细说明。
+即使你只想在一个平台上开发，使用 B4XPages 库也很有价值，因为它能让程序流程更简单，尤其对 B4A 而言。</p>
+</li>
+</ul>
+<h2 id="sec-2-帮助工具"><a aria-hidden="true" class="heading-anchor" href="#sec-2-帮助工具">#</a>2 帮助工具</h2>
+<p>要查找有关 B4X 的许多问题的答案，以下工具非常有用。</p>
+<h3 id="sec-2-1-erel-的编程教学"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-erel-的编程教学">#</a>2.1 Erel 的编程教学</h3>
+<p>Erel 制作了涵盖不同主题的视频教程。</p>
+<p>这些教程可以在论坛的以下链接中找到：<a href="https://www.b4x.com/etp.html" rel="noopener" target="_blank">https://www.b4x.com/etp.html</a></p>
+<h3 id="sec-2-2-论坛中的搜索功能"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-论坛中的搜索功能">#</a>2.2 论坛中的搜索功能</h3>
+<p><img alt="论坛搜索框" decoding="async" loading="lazy" src="images/img-005-012.png"/></p>
+<p>在左上角可以找到论坛的搜索框 (Search)。根据窗口大小，它也可能出现在右上角。</p>
+<p>输入问题或任意关键词，然后按回车 (Return)。</p>
+<p>该功能会显示与你的请求匹配的帖子。</p>
+<p>示例：输入关键词 <code>ScrollView</code>。</p>
+<p><img alt="输入关键词 ScrollView" decoding="async" loading="lazy" src="images/img-005-015.png"/></p>
+<p>菜单下方会显示结果列表。</p>
+<p>点击某一项即可打开对应主题。</p>
+<p><img alt="搜索结果列表" decoding="async" loading="lazy" src="images/img-006-016.png"/></p>
+<p>然后会显示结果：</p>
+<p><img alt="搜索结果页面" decoding="async" loading="lazy" src="images/img-007-018.png"/></p>
+<p>点击标题即可打开所选帖子。</p>
+<p>在左侧可以看到论坛列表，并可按产品进行筛选。</p>
+<p><img alt="按产品筛选" decoding="async" loading="lazy" src="images/img-007-017.png"/></p>
+<p>以 B4i 为例：</p>
+<p><img alt="B4i 筛选示例" decoding="async" loading="lazy" src="images/img-009-019.png"/></p>
+<h3 id="sec-2-3-使用-google-搜索论坛"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-使用-google-搜索论坛">#</a>2.3 使用 Google 搜索论坛</h3>
+<p>有时使用 Google 搜索引擎在论坛中搜索会很方便。</p>
+<p>示例：</p>
+<pre class="code-pre"><code class="language-text">site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions</code></pre>
+<ul>
+<li><code>-"Search Results"</code>：搜索结果页面。</li>
+<li><code>"[B4X] B4XPages"</code>：搜索文本过滤条件。</li>
+<li><code>"Android Tutorial"</code>：子论坛。</li>
+</ul>
+<p>可用的子论坛包括：</p>
+<ul>
+<li><code>"Android Question"</code></li>
+<li><code>"Android Tutorial"</code></li>
+<li><code>"Android Example"</code></li>
+<li><code>"Android Library"</code></li>
+<li><code>"iOS Question"</code></li>
+<li><code>"iOS Tutorial"</code></li>
+<li><code>"iOS Example"</code></li>
+<li><code>"iOS Library"</code></li>
+<li><code>"B4J Question"</code></li>
+<li><code>"B4J Tutorial"</code></li>
+<li><code>"B4J Example"</code></li>
+<li><code>"B4J Library"</code></li>
+<li>等等</li>
+</ul>
+<h3 id="sec-2-4-论坛中的最新库小组件"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-论坛中的最新库小组件">#</a>2.4 论坛中的最新库小组件</h3>
+<p>在右上角可以找到“最新库” (Latest libraries) 小组件，它列出了最近更新的库版本。</p>
+<p><img alt="最新库小组件" decoding="async" loading="lazy" src="images/img-010-020.png"/></p>
+<h3 id="sec-2-5-库的-google-表格"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-库的-google-表格">#</a>2.5 库的 Google 表格</h3>
+<p>该站点展示了论坛中所有可用的库。</p>
+<p><img alt="库的 Google 表格" decoding="async" loading="lazy" src="images/img-010-021.png"/></p>
+<p>列说明：</p>
+<ul>
+<li>Library name：库名称。</li>
+<li>Short description：简短描述。</li>
+<li>Files Names (without extension) for each platform：各平台的文件名（不含扩展名）。</li>
+<li>Last update：最后更新时间。</li>
+<li>Author：作者。</li>
+<li>IDE Comment：IDE 注释，在 IDE 的库管理器 (Libraries Manager) 选项卡中显示。</li>
+<li>Forum link：论坛链接（图中未显示）。</li>
+</ul>
+<h3 id="sec-2-6-在论坛中提问"><a aria-hidden="true" class="heading-anchor" href="#sec-2-6-在论坛中提问">#</a>2.6 在论坛中提问</h3>
+<p>如果你已经使用论坛搜索功能查找过问题的答案，但没有找到解决方案，可以在论坛中提问。</p>
+<p>下面列出了提问时需要注意的几个要点。
+这是快速获得具体解决方案的最佳方式。
+该列表总结自论坛中的这个主题：
+<a href="https://www.b4x.com/android/forum/threads/for-new-er-members-how-to-post-a-question-issue.139120/" rel="noopener" target="_blank">For new(er) members: How to post a question / issue</a>。
+编号与论坛帖子中的编号略有不同。</p>
+<h4 id="sec-2-6-1-在论坛提问之前"><a aria-hidden="true" class="heading-anchor" href="#sec-2-6-1-在论坛提问之前">#</a>2.6.1 在论坛提问之前</h4>
+<p>请先假设你不是第一个遇到这个问题的人。</p>
+<ol>
+<li>你是否已经在论坛中查找过解决方案？</li>
+<li>你是否已按照说明安装 B4X？</li>
+<li>你是否已阅读相关教程和/或文档？
+<ul>
+<li>[B4X] Erel Teaches Programming - video tutorials。</li>
+<li>B4X 手册（B4X Booklets）。</li>
+</ul>
+</li>
+</ol>
+<h4 id="sec-2-6-2-如何在论坛中提问"><a aria-hidden="true" class="heading-anchor" href="#sec-2-6-2-如何在论坛中提问">#</a>2.6.2 如何在论坛中提问</h4>
+<p>在提问之前，请为正确的平台和问题类型选择正确的子论坛。</p>
+<p>点击 Forums（论坛）选项卡以显示所有论坛。
+选择正确的论坛。</p>
+<p><img alt="论坛选项卡" decoding="async" loading="lazy" src="images/img-011-023.png"/></p>
+<p>点击 <code>Post New Thread</code>（发布新主题）按钮开始。</p>
+<p><img alt="发布新主题按钮" decoding="async" loading="lazy" src="images/img-011-024.png"/></p>
+<p>然后：</p>
+<ol>
+<li>
+<p>始终为你的问题新建一个主题。</p>
+</li>
+<li>
+<p>为标题写一个有意义的句子。</p>
+</li>
+<li>
+<p>描述问题是什么（完整的句子，不要只写 3 个词，也不要写“我的车坏了——猜猜是什么问题”）。</p>
+</li>
+<li>
+<p>请将代码放在代码标签（CODE TAGS）中，并将日志 (Logs) 中的错误信息以文本形式发布。
+给帮助者一个起点：一段代码示例，或一个精简后的项目，让我们可以查看、分析，并为你指出正确的方向……
+帮助者甚至可能基于你正在进行的工作提供一个完整可用的解决方案！</p>
+<p>要添加代码示例，请使用代码插入功能：</p>
+<p><img alt="代码插入功能" decoding="async" loading="lazy" src="images/img-012-025.png"/></p>
+<p>可以直接在工具箱 (ToolBox) 中使用：</p>
+<p><img alt="工具箱中的代码按钮" decoding="async" loading="lazy" src="images/img-012-028.png"/></p>
+<p>也可以在插入 (Insert) 功能中使用：</p>
+<p><img alt="插入菜单中的代码功能" decoding="async" loading="lazy" src="images/img-012-029.png"/></p>
+<p>会显示如下窗口，你可以将 IDE 中的代码直接复制进去。</p>
+<p><img alt="代码插入窗口" decoding="async" loading="lazy" src="images/img-013-030.png"/></p>
+<p>添加一些代码后，结果如下。</p>
+<p><img alt="插入代码后的效果" decoding="async" loading="lazy" src="images/img-013-032.png"/></p>
+</li>
+<li>
+<p>请不要发布屏幕截图！
+为了帮助你，我们需要能够复制代码进行测试。
+要从 IDE 复制代码，只需将其选中并复制即可。
+要从 IDE 复制错误信息：右键单击日志 (Logs) 选项卡，然后选择“复制” (Copy)。</p>
+<p><img alt="复制日志" decoding="async" loading="lazy" src="images/img-014-035.png"/></p>
+</li>
+<li>
+<p>如果无法发布代码或错误信息，请发布一个小型项目。</p>
+<p>B4A：</p>
+<p><img alt="B4A 导出为 zip" decoding="async" loading="lazy" src="images/img-014-033.png"/></p>
+<p>B4i：</p>
+<p><img alt="B4i 导出为 zip" decoding="async" loading="lazy" src="images/img-015-037.png"/></p>
+<p>B4J：</p>
+<p><img alt="B4J 导出为 zip" decoding="async" loading="lazy" src="images/img-015-040.png"/></p>
+</li>
+<li>
+<p>请使用搜索功能。你的问题以前很可能已经被回答过。</p>
+</li>
+<li>
+<p>如果你要发布来自 B4A 日志 (Logs) 的错误信息（B4J 和 B4i 也是如此），请发布整个错误信息，而不是只发布一部分。</p>
+<p>只发布部分日志是没有用的，例如下面这样的内容：</p>
+<pre class="code-pre"><code class="language-text">** Activity (main) Create, isFirst = true **
+Error occurred on line: 109 (Main)
+java.lang.RuntimeException: Object should first be initialized (Label).</code></pre>
+</li>
+<li>
+<p>如果你希望快速得到答案：
+不要让人费劲去帮你。
+不要在代码里放很多不相关的内容。
+<strong>应该</strong>发布一个能复现问题的小项目。</p>
+</li>
+<li>
+<p>在 Windows 上，文件资源管理器默认不显示已知文件类型的扩展名。你必须更改这一点，因为显示这些文件扩展名非常重要。</p>
+<p>打开文件资源管理器 (File Explorer)（不是 Internet Explorer）。
+点击“视图” (View)。
+勾选“文件扩展名” (File name extensions)。</p>
+<p><img alt="显示文件扩展名" decoding="async" loading="lazy" src="images/img-016-041.png"/></p>
+</li>
+<li>
+<p>如果你在项目中使用了附加库或其他文件，请将它们添加到帖子中。否则，我们无法测试你的项目。</p>
+</li>
+<li>
+<p>你可以将小图片添加到帖子中。
+点击工具栏上的此图标：</p>
+<p><img alt="上传图片图标" decoding="async" loading="lazy" src="images/img-017-042.png"/></p>
+<p>会打开一个对话框：</p>
+<p><img alt="上传图片对话框" decoding="async" loading="lazy" src="images/img-017-044.png"/></p>
+<p>点击“选择文件” (Choose File) 并选择要添加的图片。</p>
+<p>如果是大图片，请使用论坛的“附件” (Attach files) 功能。</p>
+<p><img alt="附件功能" decoding="async" loading="lazy" src="images/img-017-045.png"/></p>
+</li>
+<li>
+<p>如果你从某个网站下载了库，请在帖子中提供链接。</p>
+</li>
+<li>
+<p>如果你已经得到答案，请在标题前加上 <code>[SOLVED]</code>（已解决）标签。</p>
+<p>点击“Thread Tools” / “编辑主题” (Edit Thread)。</p>
+<p><img alt="Thread Tools" decoding="async" loading="lazy" src="images/img-017-046.png"/></p>
+<p><img alt="编辑主题" decoding="async" loading="lazy" src="images/img-018-049.png"/></p>
+<p>在标题前添加 <code>[SOLVED]</code>（已解决），然后点击“保存” (Save)。</p>
+<p><img alt="添加 SOLVED 标签" decoding="async" loading="lazy" src="images/img-018-050.png"/></p>
+</li>
+<li>
+<p>在发布问题之前，请检查拼写（在 Word 等文本编辑器中）！
+错误的单词可能导致意思完全不同。</p>
+</li>
+</ol>
+<h3 id="sec-2-7-在论坛中回答问题"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-在论坛中回答问题">#</a>2.7 在论坛中回答问题</h3>
+<p>如果你想回答某个问题：</p>
+<ol>
+<li>
+<p>请使用代码标签来包裹代码。</p>
+<p>可以直接在工具箱 (ToolBox) 中使用：</p>
+<p><img alt="代码标签按钮" decoding="async" loading="lazy" src="images/img-014-034.png"/></p>
+<p>或者在插入 (Insert) 功能中使用：</p>
+<p><img alt="插入代码功能" decoding="async" loading="lazy" src="images/img-014-036.png"/></p>
+</li>
+<li>
+<p>请不要以截图形式发布代码。
+我们需要能够复制代码进行测试。</p>
+</li>
+<li>
+<p>如果可能，请在 IDE 中测试你提供的代码。</p>
+</li>
+<li>
+<p>如果你发布的是完整项目：</p>
+<ul>
+<li>使用“文件” (File) &gt; “导出为 zip” (Export As Zip)。</li>
+<li>不要包含 bin 或 objects 文件夹，也不要包含 .meta 文件。</li>
+</ul>
+</li>
+<li>
+<p>如果你想修改某个帖子，请不要引用整段代码。
+那样会让阅读变得困难，因为同一段代码会出现两次。只需说明，例如“在第 56 行，我把……改成了……”。</p>
+</li>
+<li>
+<p>不要引用前一条帖子，除非确实有必要。
+当你引用前一条帖子时，你回答的是谁？是原始问题，还是前一个回复？</p>
+</li>
+<li>
+<p>使用“赞” (Like) 按钮。</p>
+<p>不要为了说“谢谢”而专门发一条新帖子！</p>
+<p><img alt="Like 按钮" decoding="async" loading="lazy" src="images/img-019-051.png"/></p>
+</li>
+<li>
+<p>如果你已经得到答案，请在标题前加上 <code>[SOLVED]</code>（已解决）标签。</p>
+</li>
+</ol>
+<h3 id="sec-2-8-b4x-帮助查看器"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-b4x-帮助查看器">#</a>2.8 B4X 帮助查看器</h3>
+<p>这个程序用于显示 XML 帮助文件。它最初由 Andrew Graham（agrham）为 B4A 编写。
+我在获得 Andrew 同意后对其进行了修改，使其可以显示 B4A、B4J、B4i、B4R 和 b4xlib 的 XML 帮助文件。</p>
+<p>该程序可以从论坛下载。</p>
+<p><img alt="B4X Help Viewer" decoding="async" loading="lazy" src="images/img-018-047.png"/></p>
+<p>在左上角可以选择平台。</p>
+<ul>
+<li><code>B4XXMLhelp</code>：用于 b4xlib 库的 XML 文件。</li>
+</ul>
+<p><img alt="平台与库类型选择" decoding="async" loading="lazy" src="images/img-018-049.png"/></p>
+<p>在这里可以选择“标准” (Standard) 或“附加” (Additional) 库。</p>
+<p><img alt="标准或附加库" decoding="async" loading="lazy" src="images/img-018-050.png"/></p>
+<p>这里会显示所选平台和库类型下可用库的列表。</p>
+<p><img alt="库列表" decoding="async" loading="lazy" src="images/img-019-054.png"/></p>
+<p>然后会显示所选库的对象列表。</p>
+<p><img alt="对象列表" decoding="async" loading="lazy" src="images/img-020-064.png"/></p>
+<p>在对象列表下方，会显示所有字段 (F)、方法 (M)、事件 (E) 和属性 (P) 的列表。</p>
+<p>右侧显示所选项目的详细信息。</p>
+<p>左上角标题包含程序名称、版本以及当前所选库的完整路径。</p>
+<h4 id="sec-2-8-1-工具栏"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-1-工具栏">#</a>2.8.1 工具栏</h4>
+<p>右上角有一个工具栏：</p>
+<p><img alt="工具栏" decoding="async" loading="lazy" src="images/img-020-065.png"/></p>
+<p>包含以下按钮：</p>
+<ul>
+<li><img alt="Setup paths" decoding="async" loading="lazy" src="images/img-020-056.png"/> <code>Setup paths</code>：显示路径设置窗体，可在其中定义不同库的路径，并选择要使用的平台。</li>
+<li><img alt="搜索" decoding="async" loading="lazy" src="images/img-020-057.png"/> 搜索引擎：用于搜索当前选中的库。</li>
+<li><img alt="在线帮助" decoding="async" loading="lazy" src="images/img-020-058.png"/> 在线帮助链接：链接到论坛中的在线帮助，也链接到本手册。</li>
+<li><img alt="B4X 论坛" decoding="async" loading="lazy" src="images/img-021-070.png"/> 链接到 B4X 论坛。</li>
+<li><img alt="Android 开发者" decoding="async" loading="lazy" src="images/img-021-071.png"/> 链接到 Android 开发者网站。</li>
+<li><img alt="iOS 开发者" decoding="async" loading="lazy" src="images/img-022-073.png"/> 链接到 iOS 开发者网站。</li>
+<li><img alt="Java 开发者" decoding="async" loading="lazy" src="images/img-023-076.png"/> 链接到 Java 开发者网站。</li>
+<li><img alt="B4X 文档" decoding="async" loading="lazy" src="images/img-023-076.png"/> 链接到 B4X 文档页面。这与在 B4X IDE 中点击 <code>Online Help</code>（在线帮助）效果相同。</li>
+</ul>
+<p>当你点击某个方形按钮时，会看到工具提示 (tooltip)。</p>
+<p>如果在按钮表面之外释放鼠标，则不会触发任何操作。</p>
+<h4 id="sec-2-8-2-setup-paths"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-2-setup-paths">#</a>2.8.2 Setup paths</h4>
+<p>首次运行程序时，或者点击 <img alt="Setup paths" decoding="async" loading="lazy" src="images/img-020-056.png"/> 时，会显示如下窗体。</p>
+<p>它已经预设了一些默认路径。
+你可以取消勾选不使用的平台，以后需要时再启用。</p>
+<p><img alt="Setup paths 窗体" decoding="async" loading="lazy" src="images/img-023-078.png"/></p>
+<p>如果你的路径不同，请直接输入，或使用文件夹按钮选择目录。</p>
+<p>B4A 的目录通常类似如下（其他平台类似）：</p>
+<ul>
+<li><code>C:\Program Files (x86)\Anywhere Software\B4A\Libraries\</code>（32 位）</li>
+<li><code>C:\Program Files\Anywhere Software\B4A\Libraries\</code>（64 位）</li>
+</ul>
+<p>附加库 (Additional Libraries) 文件夹应具有如下结构：</p>
+<p><img alt="附加库文件夹结构" decoding="async" loading="lazy" src="images/img-023-081.png"/></p>
+<ul>
+<li><code>B4A</code>、<code>B4i</code>、<code>B4J</code> 和 <code>B4R</code>：每个平台一个文件夹。</li>
+<li><code>B4X</code>：用于 b4xlib 库的文件夹。</li>
+<li><code>B4XlibXMLFiles</code>：用于 b4xlib XML 帮助文件的文件夹。</li>
+</ul>
+<h4 id="sec-2-8-3-b4xlib-xml-帮助文件"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-3-b4xlib-xml-帮助文件">#</a>2.8.3 b4xlib XML 帮助文件</h4>
+<p>标准库和附加库由两个文件组成：一个库文件和一个扩展名为 <code>xml</code> 的帮助文件。
+b4xlib 默认没有 XML 文件。
+为了能够显示这些库的帮助，Erel 编写了 <code>b4xlib2XML</code> 程序，用于为 b4xlib 生成 XML 文件。</p>
+<p><code>b4xlib2XML</code> 程序可从以下地址下载：
+<a href="https://www.b4x.com/android/forum/threads/tool-b4xlib-xml-generation.101450/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/tool-b4xlib-xml-generation.101450/#content</a></p>
+<p>b4xlib 库在《B4X XUI》手册中有详细说明。</p>
+<p>如果你看到以下消息：</p>
+<p><img alt="找不到 B4A 路径" decoding="async" loading="lazy" src="images/img-023-082.png"/></p>
+<p>这表示 B4A 未安装在默认文件夹中。</p>
+<p>点击文件夹按钮，选择你保存 B4A 程序的文件夹，打开 <code>Libraries</code> 文件夹并选择 <code>Core.xml</code>。</p>
+<h4 id="sec-2-8-4-search-engine"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-4-search-engine">#</a>2.8.4 Search engine</h4>
+<p>用于搜索当前选中的库。</p>
+<p><img alt="Search engine" decoding="async" loading="lazy" src="images/img-024-084.png"/></p>
+<p>示例：</p>
+<ul>
+<li>选中的库：<code>Core</code></li>
+<li>输入：<code>DrawRect</code></li>
+</ul>
+<p>结果如下：</p>
+<p><img alt="搜索结果" decoding="async" loading="lazy" src="images/img-025-086.png"/></p>
+<p>会得到 <code>Canvas</code> 对象和两个方法。</p>
+<p>点击列表中的项目即可显示其帮助。</p>
+<p>点击关闭按钮可离开搜索结果列表。</p>
+<h3 id="sec-2-9-帮助文档-b4a-对象浏览器"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-帮助文档-b4a-对象浏览器">#</a>2.9 帮助文档 - B4A 对象浏览器</h3>
+<p>这也是一个独立的 Windows 程序，用于显示库的帮助文件。</p>
+<p>它由 Vader 编写，可在此处下载。</p>
+<p>下载包中包含一份关于如何使用该程序的 PDF 文档。</p>
+<p><img alt="B4A Object Browser" decoding="async" loading="lazy" src="images/img-025-087.png"/></p>
+<h3 id="sec-2-10-b4x-在线手册"><a aria-hidden="true" class="heading-anchor" href="#sec-2-10-b4x-在线手册">#</a>2.10 B4X 在线手册</h3>
+<p>B4X 文档手册（B4X Documentation Booklets）现已提供在线版本！</p>
+<h4 id="sec-2-10-1-从-ide-打开"><a aria-hidden="true" class="heading-anchor" href="#sec-2-10-1-从-ide-打开">#</a>2.10.1 从 IDE 打开</h4>
+<p>在 IDE 的 <code>Help</code>（帮助）菜单中选择 <code>Online Help</code>（在线帮助），可以直接打开 B4X 文档主页。</p>
+<p><img alt="IDE 在线帮助" decoding="async" loading="lazy" src="images/img-026-088.png"/></p>
+<p>下面的链接可以让你在浏览器中直接打开所选手册。
+这些页面唯一的缺点是外部链接无法工作，这是 PDF 转换工具的限制。</p>
+<h4 id="sec-2-10-2-从互联网浏览器打开"><a aria-hidden="true" class="heading-anchor" href="#sec-2-10-2-从互联网浏览器打开">#</a>2.10.2 从互联网浏览器打开</h4>
+<p>通过这个链接，你可以在论坛中打开 B4X 文档手册页面。
+向下滚动一点即可看到：</p>
+<p><img alt="论坛中的手册页面" decoding="async" loading="lazy" src="images/img-027-092.png"/></p>
+<p>蓝色的手册名称是链接，可以在浏览器中直接打开所选手册。
+这些页面唯一的缺点是外部链接无法工作，这是 PDF 转换工具的限制。</p>
+<h3 id="sec-2-11-常用链接"><a aria-hidden="true" class="heading-anchor" href="#sec-2-11-常用链接">#</a>2.11 常用链接</h3>
+<h4 id="sec-2-11-1-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-2-11-1-b4a">#</a>2.11.1 B4A</h4>
+<p>Android Developers（安卓开发者）：设计 (Design) / 开发 (Develop) / 分发 (Distribute)</p>
+<p>Android Developers 网站可用于搜索任何请求。</p>
+<p><img alt="Android Developers 搜索" decoding="async" loading="lazy" src="images/img-027-094.png"/></p>
+<p>在右上角可以找到搜索框。</p>
+<p>在搜索框中输入 <code>View</code>：</p>
+<p><img alt="搜索 View" decoding="async" loading="lazy" src="images/img-028-095.png"/></p>
+<p>点击 <code>View | Android Developers</code> 链接。</p>
+<p><img alt="View 文档" decoding="async" loading="lazy" src="images/img-029-096.png"/></p>
+<p>即可获得有关 View 的全部信息。</p>
+<h4 id="sec-2-11-2-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-2-11-2-b4i">#</a>2.11.2 B4i</h4>
+<p>iOS developers：</p>
+<p><a href="https://developer.apple.com/ios/human-interface-guidelines/overview/themes/" rel="noopener" target="_blank">https://developer.apple.com/ios/human-interface-guidelines/overview/themes/</a></p>
+<p>这是 Apple 网站，包含有关 iOS 的全部信息。</p>
+<p><img alt="iOS Human Interface Guidelines" decoding="async" loading="lazy" src="images/img-030-097.png"/></p>
+<h4 id="sec-2-11-3-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-2-11-3-b4j">#</a>2.11.3 B4J</h4>
+<p>Oracle JavaFX API 概览：</p>
+<p><a href="http://docs.oracle.com/javase/8/javafx/api/toc.htm" rel="noopener" target="_blank">http://docs.oracle.com/javase/8/javafx/api/toc.htm</a></p>
+<p><img alt="JavaFX API" decoding="async" loading="lazy" src="images/img-031-099.png"/></p>
+<h4 id="sec-2-11-4-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-2-11-4-b4r">#</a>2.11.4 B4R</h4>
+<p>Arduino 主页：</p>
+<p><a href="https://www.arduino.cc/en/Guide/HomePage" rel="noopener" target="_blank">https://www.arduino.cc/en/Guide/HomePage</a></p>
+<p><img alt="Arduino HomePage" decoding="async" loading="lazy" src="images/img-031-100.png"/></p>
+<h3 id="sec-2-12-图书"><a aria-hidden="true" class="heading-anchor" href="#sec-2-12-图书">#</a>2.12 图书</h3>
+<p><strong>B4A book</strong></p>
+<p>作者：Philip Brown（笔名 Wyken Seagrave）。</p>
+<p><img alt="B4A book" decoding="async" loading="lazy" src="images/img-032-101.png"/></p>
+<p><a href="http://pennypress.co.uk/b4a-book/" rel="noopener" target="_blank">http://pennypress.co.uk/b4a-book/</a></p>
+<p><strong>MagBook Build your own Android App</strong></p>
+<p>作者：Nigel Whitfield。</p>
+<p>（见原文链接与封面。）</p>
+<p><a href="http://www.magbooks.com/product/build-your-own-android-app/" rel="noopener" target="_blank">http://www.magbooks.com/product/build-your-own-android-app/</a></p>
+<p><strong>Elektor Android App development for electronics designers</strong></p>
+<p><img alt="Elektor book" decoding="async" loading="lazy" src="images/img-027-089.png"/></p>
+<p><a href="https://www.elektormagazine.com/news/book-review-android-apps-development-with-basic-for-android-b4a" rel="noopener" target="_blank">https://www.elektormagazine.com/news/book-review-android-apps-development-with-basic-for-android-b4a</a></p>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>来源与版本</h2>
+  <p>英文原文：<a href="https://www.b4x.com/guides/B4XHelpTools.html" target="_blank" rel="noopener">B4X Help Tools</a> · Edition 2.5 · 更新 2024-01-05</p>
+  <p>官方手册与源码压缩包：<a href="https://www.b4x.com/android/files/Booklets.zip" target="_blank" rel="noopener">Booklets.zip</a> · 元数据见 <a href="../../sources.yml">sources.yml</a></p>
+  <p>版权：© 2024 Anywhere Software。主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）。中文译文基于现有译稿整理，保留原文截图与代码；完整来源与许可说明见 <a href="../../index.html">首页</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../../zh-CN/b4x-language/index.html"><span class="dir">← 上一本</span>B4X 语言</a>
+  <a class="next" href="../../glossary/index.html"><span class="dir">继续阅读 →</span>术语表</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-帮助工具">2 帮助工具</a><ul><li class="toc-l3"><a href="#sec-2-1-erel-的编程教学">2.1 Erel 的编程教学</a></li><li class="toc-l3"><a href="#sec-2-2-论坛中的搜索功能">2.2 论坛中的搜索功能</a></li><li class="toc-l3"><a href="#sec-2-3-使用-google-搜索论坛">2.3 使用 Google 搜索论坛</a></li><li class="toc-l3"><a href="#sec-2-4-论坛中的最新库小组件">2.4 论坛中的最新库小组件</a></li><li class="toc-l3"><a href="#sec-2-5-库的-google-表格">2.5 库的 Google 表格</a></li><li class="toc-l3"><a href="#sec-2-6-在论坛中提问">2.6 在论坛中提问</a></li><li class="toc-l3"><a href="#sec-2-7-在论坛中回答问题">2.7 在论坛中回答问题</a></li><li class="toc-l3"><a href="#sec-2-8-b4x-帮助查看器">2.8 B4X 帮助查看器</a></li><li class="toc-l3"><a href="#sec-2-9-帮助文档-b4a-对象浏览器">2.9 帮助文档 - B4A 对象浏览器</a></li><li class="toc-l3"><a href="#sec-2-10-b4x-在线手册">2.10 B4X 在线手册</a></li><li class="toc-l3"><a href="#sec-2-11-常用链接">2.11 常用链接</a></li><li class="toc-l3"><a href="#sec-2-12-图书">2.12 图书</a></li></ul></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

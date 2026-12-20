@@ -4,7 +4,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 
 > 原始仓库说明（保留）：所有页面现已翻译。
 >
-> **当前状态：第 0 阶段（基础与试点）已完成。** 《B4X 语言》已由现有完整译稿整理为 Markdown 并接入静态站点；其余 11 本手册按阶段继续翻译。详细进度见下方[手册进度](#手册进度)与 [docs/sources.yml](docs/sources.yml)。
+ > **当前状态：第 0 阶段已完成，第 1 阶段进行中。** 《B4X 语言》《B4X 帮助工具》已发布；其余 10 本手册按阶段继续翻译。详细进度见下方[手册进度](#手册进度)与 [docs/sources.yml](docs/sources.yml)。
 
 ## 项目目标
 
@@ -39,7 +39,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 | 07 | B4X 图形 | B4X Graphics | 75 | 2.5 | 第 2 阶段 | 计划中 |
 | 08 | B4X XUI | B4X XUI | 53 | 2.5 | 第 1 阶段 | 计划中 |
 | 09 | B4R 示例项目 | B4R Example Projects | 110 | 2.5 | 第 2 阶段 | 计划中 |
-| 10 | B4X 帮助工具 | B4X Help Tools | 32 | 2.5 | 第 1 阶段 | 计划中 |
+| 10 | [B4X 帮助工具](docs/zh-CN/help-tools/index.md) | B4X Help Tools | 32 | 2.5 | 第 1 阶段 | **已发布** |
 | 11 | B4X SQLite 数据库 | B4X SQLite Database | 66 | 2.5 | 第 1 阶段 | 计划中 |
 | 12 | B4X JavaObject 与 NativeObject | B4X JavaObject-NativeObject | 41 | 2.5 | 第 1 阶段 | 计划中 |
 
@@ -48,7 +48,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 | 阶段 | 手册 | 页数（约） | 状态 |
 | --- | --- | ---: | --- |
 | 第 0 阶段 | B4X 语言 | 159 | 已完成（试点） |
-| 第 1 阶段 | 帮助工具、JavaObject–NativeObject、B4XPages、XUI、SQLite 数据库 | 239 | 计划中 |
+| 第 1 阶段 | 帮助工具、JavaObject–NativeObject、B4XPages、XUI、SQLite 数据库 | 239 | 进行中（1/5） |
 | 第 2 阶段 | 图形、自定义视图、可视化设计器、B4R 示例项目 | 371 | 计划中 |
 | 第 3 阶段 | 集成开发环境、入门 | 386 | 计划中 |
 

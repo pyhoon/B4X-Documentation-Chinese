@@ -140,7 +140,8 @@ guides:
     edition: "2.5"
     updated: "2024-01"
     source_url: https://www.b4x.com/guides/B4XHelpTools.html
-    status: planned
+    status: published
+    path: zh-CN/help-tools/index.md
 
   - slug: sqlite-database
     order: 11
