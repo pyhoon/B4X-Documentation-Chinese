@@ -393,6 +393,11 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 典型思路：Trig 发脉冲，测 Echo 高电平时间，再换算距离</span></code></pre>
 <h2 id="sec-8-esp8266-wemos-d1-r2"><a aria-hidden="true" class="heading-anchor" href="#sec-8-esp8266-wemos-d1-r2">#</a>8 ESP8266 / WeMos D1 R2</h2>
 <p>ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目。WeMos D1 R2 采用 Arduino UNO 外形，很多 UNO 接线思路可复用，但<strong>引脚映射不同</strong>。</p>
+<p>相关库/类型（按原文）：</p>
+<ul>
+<li><code>rESP8266</code>：包含 <code>ESP8266</code>（如重启板卡）和 <code>D1Pins</code>（WeMos 引脚映射）。</li>
+<li><code>rESP8266WiFi</code>：<code>ESP8266WiFi</code>、<code>WiFiSocket</code>、<code>WiFiServerSocket</code>、<code>WiFiUDP</code>（用法与 Ethernet 类似）。</li>
+</ul>
 <h3 id="sec-8-1-引脚分配差异-arduino-uno-wemos"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-引脚分配差异-arduino-uno-wemos">#</a>8.1 引脚分配差异（Arduino Uno -&gt; WeMos）</h3>
 <p>使用 WeMos/ESP8266 时必须按实际板卡引脚映射接线与配置（不要直接套用 UNO 的 Dn 编号假设）。</p>
 <h3 id="sec-8-2-配置"><a aria-hidden="true" class="heading-anchor" href="#sec-8-2-配置">#</a>8.2 配置</h3>
@@ -402,9 +407,30 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <li>连接 USB 后编译下载。</li>
 </ul>
 <h3 id="sec-8-3-esd_ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-3-esd_ledgreen-b4r">#</a>8.3 ESD_LEDGreen.b4r</h3>
-<p>ESP8266 板上的 LED 控制示例（验证板卡、引脚与下载配置）。</p>
+<p>ESP8266 板上的 LED 控制示例（验证板卡、引脚与下载配置）。注意 WeMos 为 3.3V，LED 限流电阻取值与 UNO 示例不同（原书示例使用 150Ω）。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> pinLEDGreen <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> LightOn = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> ESPins <span class="tok-k">As</span> D1Pins
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   pinButton.<span class="tok-f">Initialize</span>(ESPins.D4, pinButton.MODE_INPUT_PULLUP)
+   pinButton.<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButton_StateChanged"</span>)
+   pinLEDGreen.<span class="tok-f">Initialize</span>(ESPins.D5, pinLEDGreen.MODE_OUTPUT)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">pinButton_StateChanged</span> (State <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-k">If</span> State = <span class="tok-k">False</span> <span class="tok-k">Then</span>
+      LightOn = <span class="tok-k">Not</span>(LightOn)
+      pinLEDGreen.<span class="tok-f">DigitalWrite</span>(LightOn)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-8-4-wifi-远程配置"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-wifi-远程配置">#</a>8.4 WiFi 远程配置</h3>
-<p>可通过 WiFi 进行远程控制/配置（例如 Web/网络请求方式，按示例项目实现）。</p>
+<p>原书该小节在当前版本中为空（<code>Empty.</code>），可结合 <code>rESP8266WiFi</code> 示例实现远程配置。</p>
 <h2 id="sec-9-faq"><a aria-hidden="true" class="heading-anchor" href="#sec-9-faq">#</a>9 FAQ</h2>
 <h3 id="sec-9-1-please-save-project-first-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-1-please-save-project-first-消息">#</a>9.1 “Please save project first” 消息</h3>
 <p>先保存项目再编译/运行。</p>

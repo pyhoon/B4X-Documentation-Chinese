@@ -484,6 +484,10 @@ Android 端使用 Serial/AsyncStreams 与 HC-05 配对连接（首次配对常�
 
 ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目。WeMos D1 R2 采用 Arduino UNO 外形，很多 UNO 接线思路可复用，但**引脚映射不同**。
 
+相关库/类型（按原文）：
+- `rESP8266`：包含 `ESP8266`（如重启板卡）和 `D1Pins`（WeMos 引脚映射）。
+- `rESP8266WiFi`：`ESP8266WiFi`、`WiFiSocket`、`WiFiServerSocket`、`WiFiUDP`（用法与 Ethernet 类似）。
+
 ### 8.1 引脚分配差异（Arduino Uno -> WeMos）
 
 使用 WeMos/ESP8266 时必须按实际板卡引脚映射接线与配置（不要直接套用 UNO 的 Dn 编号假设）。
@@ -496,11 +500,35 @@ ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目�
 
 ### 8.3 ESD_LEDGreen.b4r
 
-ESP8266 板上的 LED 控制示例（验证板卡、引脚与下载配置）。
+ESP8266 板上的 LED 控制示例（验证板卡、引脚与下载配置）。注意 WeMos 为 3.3V，LED 限流电阻取值与 UNO 示例不同（原书示例使用 150Ω）。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton As Pin
+   Private pinLEDGreen As Pin
+   Private LightOn = False As Boolean
+   Private ESPins As D1Pins
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   pinButton.Initialize(ESPins.D4, pinButton.MODE_INPUT_PULLUP)
+   pinButton.AddListener("pinButton_StateChanged")
+   pinLEDGreen.Initialize(ESPins.D5, pinLEDGreen.MODE_OUTPUT)
+End Sub
+
+Private Sub pinButton_StateChanged (State As Boolean)
+   If State = False Then
+      LightOn = Not(LightOn)
+      pinLEDGreen.DigitalWrite(LightOn)
+   End If
+End Sub
+```
 
 ### 8.4 WiFi 远程配置
 
-可通过 WiFi 进行远程控制/配置（例如 Web/网络请求方式，按示例项目实现）。
+原书该小节在当前版本中为空（`Empty.`），可结合 `rESP8266WiFi` 示例实现远程配置。
 
 ## 9 FAQ
 
