@@ -430,10 +430,65 @@ End Sub
 说明：原书指出不同舵机有效范围可能不同，示例中 40..225 比 0..180/0..255 更稳定。
 
 ### 5.6 PulseWidthModulation.b4r
-PWM 脉宽调制示例。
+
+脉宽调制（PWM 原理演示）：周期固定，脉宽随电位器变化。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton, pinPot, pinLED As Pin
+   Private StateON_OFF = False As Boolean
+   Private TimerPulsePeriod As Timer
+   Private PulseWidth As ULong
+   Private PulsePeriod = 500 As ULong
+   Private BounceTime As ULong
+   Private BounceDelay = 10 As ULong
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.AddListener("pinButton_StateChanged")
+   pinLED.Initialize(10, pinLED.MODE_OUTPUT)
+   pinPot.Initialize(pinPot.A2, pinPot.MODE_INPUT)
+   TimerPulsePeriod.Initialize("TimerPulsePeriod_Tick", PulsePeriod)
+End Sub
+
+Private Sub TimerPulsePeriod_Tick
+   PulseWidth = MapRange(pinPot.AnalogRead, 0, 1023, 0, PulsePeriod)
+   If PulseWidth = PulsePeriod Then
+      pinLED.DigitalWrite(True)
+   Else If PulseWidth = 0 Then
+      pinLED.DigitalWrite(False)
+   Else
+      pinLED.DigitalWrite(True)
+      CallSubPlus("EndPulse", PulseWidth, 0)
+   End If
+End Sub
+
+Private Sub EndPulse(Tag As Byte)
+   pinLED.DigitalWrite(False)
+End Sub
+```
 
 ### 5.7 PulsePeriodModulation.b4r
-脉冲周期调制示例。
+
+脉冲周期调制：脉宽固定，周期随电位器变化（可用于低速电机控制）。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton, pinPot, pinLED As Pin
+   Private StateON_OFF = False As Boolean
+   Private MaxPulsePeriod = 2000 As ULong
+   Private PulseWidth = 200 As ULong
+   Private PulsePeriod As ULong
+   Private BounceTime As ULong
+   Private BounceDelay = 10 As ULong
+End Sub
+```
+
+核心思路：在 `NextPulse` 中用 `MapRange` 计算 `PulsePeriod`，点亮 LED 后用 `CallSubPlus("EndPulse", PulseWidth, 0)` 关灯，并用 `CallSubPlus("NextPulse", PulsePeriod, 0)` 安排下一次脉冲。
 
 ### 5.8 DCMotor slow motion
 电机慢动作/细步控制。

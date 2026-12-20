@@ -361,9 +361,55 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <span class="tok-k">End Sub</span></code></pre>
 <p>说明：原书指出不同舵机有效范围可能不同，示例中 40..225 比 0..180/0..255 更稳定。</p>
 <h3 id="sec-5-6-pulsewidthmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-pulsewidthmodulation-b4r">#</a>5.6 PulseWidthModulation.b4r</h3>
-<p>PWM 脉宽调制示例。</p>
+<p>脉宽调制（PWM 原理演示）：周期固定，脉宽随电位器变化。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton, pinPot, pinLED <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> StateON_OFF = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> TimerPulsePeriod <span class="tok-k">As</span> <span class="tok-t">Timer</span>
+   <span class="tok-k">Private</span> PulseWidth <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> PulsePeriod = <span class="tok-n">500</span> <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceTime <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButton_StateChanged"</span>)
+   pinLED.<span class="tok-f">Initialize</span>(<span class="tok-n">10</span>, pinLED.MODE_OUTPUT)
+   pinPot.<span class="tok-f">Initialize</span>(pinPot.A2, pinPot.MODE_INPUT)
+   TimerPulsePeriod.<span class="tok-f">Initialize</span>(<span class="tok-s">"TimerPulsePeriod_Tick"</span>, PulsePeriod)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> TimerPulsePeriod_Tick
+   PulseWidth = <span class="tok-f">MapRange</span>(pinPot.AnalogRead, <span class="tok-n">0</span>, <span class="tok-n">1023</span>, <span class="tok-n">0</span>, PulsePeriod)
+   <span class="tok-k">If</span> PulseWidth = PulsePeriod <span class="tok-k">Then</span>
+      pinLED.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)
+   <span class="tok-k">Else If</span> PulseWidth = <span class="tok-n">0</span> <span class="tok-k">Then</span>
+      pinLED.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">False</span>)
+   <span class="tok-k">Else</span>
+      pinLED.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)
+      <span class="tok-f">CallSubPlus</span>(<span class="tok-s">"EndPulse"</span>, PulseWidth, <span class="tok-n">0</span>)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">EndPulse</span>(Tag <span class="tok-k">As</span> <span class="tok-t">Byte</span>)
+   pinLED.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">False</span>)
+<span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-5-7-pulseperiodmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-pulseperiodmodulation-b4r">#</a>5.7 PulsePeriodModulation.b4r</h3>
-<p>脉冲周期调制示例。</p>
+<p>脉冲周期调制：脉宽固定，周期随电位器变化（可用于低速电机控制）。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton, pinPot, pinLED <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> StateON_OFF = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> MaxPulsePeriod = <span class="tok-n">2000</span> <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> PulseWidth = <span class="tok-n">200</span> <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> PulsePeriod <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceTime <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
+<span class="tok-k">End Sub</span></code></pre>
+<p>核心思路：在 <code>NextPulse</code> 中用 <code>MapRange</code> 计算 <code>PulsePeriod</code>，点亮 LED 后用 <code>CallSubPlus("EndPulse", PulseWidth, 0)</code> 关灯，并用 <code>CallSubPlus("NextPulse", PulsePeriod, 0)</code> 安排下一次脉冲。</p>
 <h3 id="sec-5-8-dcmotor-slow-motion"><a aria-hidden="true" class="heading-anchor" href="#sec-5-8-dcmotor-slow-motion">#</a>5.8 DCMotor slow motion</h3>
 <p>电机慢动作/细步控制。</p>
 <h3 id="sec-5-9-lcddisplay-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-9-lcddisplay-b4r">#</a>5.9 LCDDisplay.b4r</h3>
