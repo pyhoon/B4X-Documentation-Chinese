@@ -167,4 +167,5 @@ guides:
     edition: "2.5"
     updated: "2024-01"
     source_url: https://www.b4x.com/guides/B4XJavaObject_NativeObject.html
-    status: planned
+    status: published
+    path: zh-CN/javaobject-nativeobject/index.md

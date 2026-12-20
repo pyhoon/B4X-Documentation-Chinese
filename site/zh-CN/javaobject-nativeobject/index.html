@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B4X JavaObject 与 NativeObject · B4X 手册简体中文</title>
+  <meta name="description" content="B4X JavaObject 与 NativeObject（B4X 手册简体中文版）">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="page-guide" data-root="../../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../../glossary/index.html">术语表</a>
+    <a class="header-link" href="../../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/help-tools/index.html"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item active" href="../../zh-CN/javaobject-nativeobject/index.html"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-published">已发布</span></a></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item" href="../../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item" href="../../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 3 / 12 本，约 232 / 1,155 页。</p><div class="mini-bar"><span style="width:20%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="sep">/</span><span aria-current="page">B4X JavaObject 与 NativeObject</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">B4X 手册 · 简体中文</p>
+  <h1>B4X JavaObject 与 NativeObject</h1>
+  <p class="lead">B4X JavaObject 与 NativeObject（B4X 手册简体中文版）</p>
+  <div class="meta-chips">
+    <span class="chip chip-strong">已发布</span>
+    <span class="chip">Edition 2.5</span>
+    <span class="chip">更新 2024-01-05</span>
+    <span class="chip">41 页</span>
+    <span class="chip"><a href="https://www.b4x.com/guides/B4XJavaObject_NativeObject.html" target="_blank" rel="noopener">官方英文版 ↗</a></span>
+  </div>
+</header>
+
+      <article class="doc-content">
+        <blockquote class="source-note">
+<p><strong>B4X 手册 · 简体中文版</strong></p>
+<p>原文版本：Edition 2.5 · 最后更新：2024-01-05<br/>
+适用版本：B4A 12.80 · B4i 8.50 · B4J 10.00<br/>
+主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）<br/>
+版权：© 2024 Anywhere Software<br/>
+英文原版：<a href="https://www.b4x.com/guides/B4XJavaObject_NativeObject.html" rel="noopener" target="_blank">B4X JavaObject / NativeObject</a></p>
+</blockquote>
+<p>本中文版基于官方英文原版整理，保留原文截图与代码。代码、关键字和 API 名称保持英文；界面标签首次出现时附英文原文。</p>
+<h2 id="sec-1-b4x-平台"><a aria-hidden="true" class="heading-anchor" href="#sec-1-b4x-平台">#</a>1 B4X 平台</h2>
+<p>B4X 是一套适用于不同平台的编程语言。</p>
+<p>B4X 套件支持的平台比任何其他工具都多：</p>
+<p>ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 | 以及更多……</p>
+<p><img alt="B4X 平台" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<ul>
+<li>
+<p><strong>B4A</strong> — Android</p>
+<p>B4A 是一款 100% 免费的 Android 应用开发工具，包含快速开发任何类型 Android 应用所需的全部功能。</p>
+</li>
+<li>
+<p><strong>B4i</strong> — iOS</p>
+<p>B4i 是用于开发原生 iOS 应用的工具。
+B4i 遵循与 B4A 相同的理念，让你可以复用大部分代码，为 Android 和 iOS 构建应用。</p>
+</li>
+<li>
+<p><strong>B4J</strong> — Java / Windows / Mac / Linux / Raspberry PI</p>
+<p>B4J 是一款 100% 免费的桌面、服务器和物联网（IoT）解决方案开发工具。
+使用 B4J，你可以轻松创建桌面应用（UI）、控制台程序（非 UI）和服务器解决方案。
+编译后的应用可以在 Windows、Mac、Linux 和 ARM 板卡（如 Raspberry Pi）上运行。</p>
+</li>
+<li>
+<p><strong>B4R</strong> — Arduino / ESP8266</p>
+<p>B4R 是一款 100% 免费的原生 Arduino 和 ESP8266 程序开发工具。
+B4R 遵循其他 B4X 工具相同的理念，提供简单而强大的开发工具。
+B4R、B4A、B4J 和 B4i 共同构成物联网（IoT）的最佳开发解决方案。</p>
+</li>
+<li>
+<p><strong>B4XPages</strong></p>
+<p>B4XPages 是 B4A、B4i 和 B4J 的内部库，用于轻松开发跨平台程序。
+B4XPages 在《B4XPages 跨平台项目》手册中有详细说明。
+即使你只想在一个平台上开发，使用 B4XPages 库也很有价值，因为它能让程序流程更简单，尤其对 B4A 而言。</p>
+</li>
+</ul>
+<h2 id="sec-2-总体说明"><a aria-hidden="true" class="heading-anchor" href="#sec-2-总体说明">#</a>2 总体说明</h2>
+<p>JavaObject 可用于访问 B4A 或 B4J 中未直接暴露的 Android/Java 对象或属性。
+B4A 和 B4J 使用相同的库。</p>
+<p>NativeObject 类似于 JavaObject，但用于 B4i。</p>
+<p>要使用 JavaObject 或 NativeObject，你应当了解或学习操作系统的构成方式及其工作方式。</p>
+<p>本手册的目的不是作为例程百科全书，而是通过示例提供一个“入门点”，帮助你更好地理解如何使用它。</p>
+<h2 id="sec-3-b4a-javaobject"><a aria-hidden="true" class="heading-anchor" href="#sec-3-b4a-javaobject">#</a>3 B4A JavaObject</h2>
+<p>JavaObject 库的目的与 Reflection（反射）库类似。两个库都允许你基于 Java 反射特性直接调用 Java API。</p>
+<p>JavaObject 的设计与 Reflection 库不同，在大多数情况下更易于使用。但是 JavaObject 并不能完全取代 Reflection 库，因为它不支持其所有功能。在很多情况下，你可以同时使用两个库（两者都是轻量级库）。</p>
+<p>JavaObject 的方式更“面向对象”。你声明一个 JavaObject 对象，然后用它“包装”其他对象，并提供三个方法：<code>SetField</code>、<code>GetField</code> 和 <code>RunMethod</code>。</p>
+<p>JavaObject 变量类似于 Object 变量，但额外提供了反射方法。</p>
+<p>注意：</p>
+<ul>
+<li>JavaObject 只能访问公共 (public) 方法和字段（不像 Reflection 库）。</li>
+<li>JavaObject 不包含 Reflection 库中用于访问 Context 等字段的辅助方法。需要这些字段时，可以同时使用两个库。</li>
+<li>JavaObject 实例几乎没有开销。最好创建多个 JavaObject，而不是重复使用单个实例。</li>
+</ul>
+<h3 id="sec-3-1-b4a-javaobject-方法"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-b4a-javaobject-方法">#</a>3.1 B4A JavaObject 方法</h3>
+<h4 id="sec-3-1-1-createevent"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-1-createevent">#</a>3.1.1 CreateEvent</h4>
+<p><code>CreateEvent (Interface As String, EventName As String, DefaultReturnValue As Object)</code></p>
+<p>创建接口实例并将其绑定到对象。</p>
+<ul>
+<li><code>Interface</code>：完整接口名称。</li>
+<li><code>EventName</code>：事件子程序的前缀。</li>
+<li><code>DefaultReturnValue</code>：如果事件子程序未返回值（例如 Activity 已暂停），则返回该默认值。</li>
+</ul>
+<p>B4A 示例：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">Activity_Create</span>(FirstTime <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+
+   <span class="tok-k">Dim</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span>
+   btn.<span class="tok-f">Initialize</span>(<span class="tok-s">""</span>)
+   <span class="tok-t">Activity</span>.<span class="tok-f">AddView</span>(btn, <span class="tok-n">0</span>, <span class="tok-n">0</span>, 200dip, 200dip)
+   <span class="tok-k">Dim</span> jo <span class="tok-k">As</span> JavaObject = btn
+   <span class="tok-k">Dim</span> e <span class="tok-k">As</span> <span class="tok-t">Object</span> = jo.<span class="tok-f">CreateEvent</span>(<span class="tok-s">"android.view.View.OnTouchListener"</span>, <span class="tok-s">"btnTouch"</span>,
+<span class="tok-k">False</span>)
+   jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setOnTouchListener"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(e))
+<span class="tok-k">End Sub</span></code></pre>
+<p>事件例程：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">btnTouch_Event</span> (MethodName <span class="tok-k">As</span> <span class="tok-t">String</span>, <span class="tok-f">Args</span>() <span class="tok-k">As</span> <span class="tok-t">Object</span>) <span class="tok-k">As</span> <span class="tok-t">Object</span>
+   <span class="tok-k">Dim</span> MotionEvent <span class="tok-k">As</span> JavaObject = <span class="tok-f">Args</span>(<span class="tok-n">1</span>) <span class="tok-c">'args(0) is View</span>
+   <span class="tok-k">Dim</span> x <span class="tok-k">As</span> <span class="tok-t">Float</span> = MotionEvent.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getX"</span>, <span class="tok-k">Null</span>)
+   <span class="tok-k">Dim</span> y <span class="tok-k">As</span> <span class="tok-t">Float</span> = MotionEvent.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getY"</span>, <span class="tok-k">Null</span>)
+   <span class="tok-f">Log</span>(x &amp; <span class="tok-s">", "</span> &amp; y)
+   <span class="tok-k">Dim</span> Action <span class="tok-k">As</span> <span class="tok-t">Int</span> = MotionEvent.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getAction"</span>, <span class="tok-k">Null</span>)
+   <span class="tok-f">Log</span>(<span class="tok-s">"Action = "</span> &amp; Action)
+   <span class="tok-k">Return</span> <span class="tok-k">True</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p>Android 文档：View.OnTouchListener、MotionEvent。</p>
+<h4 id="sec-3-1-2-createeventfromui"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-2-createeventfromui">#</a>3.1.2 CreateEventFromUI</h4>
+<p><code>CreateEventFromUI (Interface As String, EventName As String, ReturnValue As Object)</code></p>
+<p>与 <code>CreateEvent</code> 类似。事件将被发送到消息队列，然后再处理（类似于 <code>CallSubDelayed</code>）。</p>
+<h4 id="sec-3-1-3-getfield"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-3-getfield">#</a>3.1.3 GetField</h4>
+<p><code>GetField (Field As String)</code></p>
+<p>获取指定字段的值。</p>
+<h4 id="sec-3-1-4-getfieldjo"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-4-getfieldjo">#</a>3.1.4 GetFieldJO</h4>
+<p><code>GetFieldJO (Field As String)</code></p>
+<p>与 <code>GetField</code> 类似，但返回 <code>JavaObject</code> 而不是 <code>Object</code>。</p>
+<h4 id="sec-3-1-5-initializearray"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-5-initializearray">#</a>3.1.5 InitializeArray</h4>
+<p><code>InitializeArray (ClassName As String, Values As Object())</code></p>
+<p>创建具有指定类和数值的数组。</p>
+<p>返回 <code>JavaObject</code>。</p>
+<h4 id="sec-3-1-6-initializecontext"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-6-initializecontext">#</a>3.1.6 InitializeContext</h4>
+<p>仅 B4A 可用。
+使用当前上下文（当前 Activity 或 Service）初始化对象。</p>
+<p>返回 <code>JavaObject</code>。</p>
+<h4 id="sec-3-1-7-initializenewinstance"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-7-initializenewinstance">#</a>3.1.7 InitializeNewInstance</h4>
+<p><code>InitializeNewInstance (ClassName As String, Params As Object())</code></p>
+<p>创建指定类的新实例。</p>
+<ul>
+<li><code>ClassName</code>：完整类名。</li>
+<li><code>Params</code>：传递给构造函数的对象数组（或 <code>Null</code>）。</li>
+</ul>
+<p>返回 <code>JavaObject</code>。</p>
+<h4 id="sec-3-1-8-initializestatic"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-8-initializestatic">#</a>3.1.8 InitializeStatic</h4>
+<p><code>InitializeStatic (ClassName As String)</code></p>
+<p>初始化对象。该对象将包装指定类（用于静态访问）。</p>
+<ul>
+<li><code>ClassName</code>：完整类名。</li>
+</ul>
+<p>返回 <code>JavaObject</code>。</p>
+<h4 id="sec-3-1-9-isinitialized"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-9-isinitialized">#</a>3.1.9 IsInitialized</h4>
+<p>返回 <code>Boolean</code>。</p>
+<h4 id="sec-3-1-10-runmethod"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-10-runmethod">#</a>3.1.10 RunMethod</h4>
+<p><code>RunMethod (MethodName As String, Params As Object())</code></p>
+<p>运行指定方法并返回方法返回值。</p>
+<ul>
+<li><code>MethodName</code>：区分大小写的方法名。</li>
+<li><code>Params</code>：方法参数（或 <code>Null</code>）。</li>
+</ul>
+<p>返回 <code>Object</code>。</p>
+<p>B4A 示例：获取并设置 Label 的内边距 (padding)。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> joLabel1 <span class="tok-k">As</span> JavaObject = Label1      <span class="tok-c">'wrap the Label object</span>
+<span class="tok-f">Log</span>(<span class="tok-s">"Label1 Left padding = "</span> &amp; joLabel1.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPaddingLeft"</span>, <span class="tok-k">Null</span>))
+<span class="tok-f">Log</span>(<span class="tok-s">"Label1 Top padding = "</span> &amp; joLabel1.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPaddingTop"</span>, <span class="tok-k">Null</span>))
+<span class="tok-f">Log</span>(<span class="tok-s">"Label1 Right padding = "</span> &amp; joLabel1.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPaddingRight"</span>, <span class="tok-k">Null</span>))
+<span class="tok-f">Log</span>(<span class="tok-s">"Label1 Bottom padding = "</span> &amp; joLabel1.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPaddingBottom"</span>, <span class="tok-k">Null</span>))
+
+joLabel1.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setPadding"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(10dip, 10dip, 10dip, 10dip))</code></pre>
+<p>Android 文档：View。
+不要害怕！这是一个很大的章节！要查看 padding 方法，需要向下滚动很深。</p>
+<h4 id="sec-3-1-11-runmethodjo"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-11-runmethodjo">#</a>3.1.11 RunMethodJO</h4>
+<p><code>RunMethodJO (MethodName As String, Params As Object())</code></p>
+<p>与 <code>RunMethod</code> 类似，但返回 <code>JavaObject</code> 而不是 <code>Object</code>。</p>
+<h4 id="sec-3-1-12-setfield"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-12-setfield">#</a>3.1.12 SetField</h4>
+<p><code>SetField (FieldName As String, Value As Object)</code></p>
+<p>设置指定字段的值。</p>
+<h3 id="sec-3-2-如何使用"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-如何使用">#</a>3.2 如何使用</h3>
+<p>下面以给 View 添加 <code>Ellipsize</code> 属性为例。该属性在 B4A 中已实现，但 <code>MARQUEE</code> 模式（允许在 TextView 中滚动文本）未直接暴露。</p>
+<p>首先，需要查看 Android 文档。</p>
+<p><img alt="Android 文档搜索" decoding="async" loading="lazy" src="images/img-008-008.png"/></p>
+<p>在右上角的搜索框中输入 <code>ellipsize</code>。</p>
+<p><img alt="搜索 ellipsize" decoding="async" loading="lazy" src="images/img-008-009.png"/></p>
+<p>第一个搜索结果：</p>
+<p>点击 <code>TextView</code> 链接。</p>
+<p>在 <code>Public methods</code>（公共方法）下可以找到该类的所有公共方法。</p>
+<p>这是一个很大的章节！</p>
+<p>向下滚动，直到找到 <code>setEllipsize</code>。</p>
+<p><img alt="setEllipsize 文档" decoding="async" loading="lazy" src="images/img-011-010.png"/></p>
+<p>从文档中可以看到，需要设置 <code>setSingleLine</code>，并且必须添加一个参数。点击 <code>TextUtils.TruncateAt</code> 可以看到可用参数。</p>
+<p>示例代码（ellipsize MARQUEE）：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> lblTest <span class="tok-k">As</span> <span class="tok-t">Label</span>
+
+<span class="tok-k">Private</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSingleLine"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>))
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setEllipsize"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-s">"MARQUEE"</span>))
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSelected"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>)) <span class="tok-c">' needed for MARQUEE</span></code></pre>
+<p>通用例程：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the Ellipsizing of a TextView (Label, EditText)</span>
+<span class="tok-c">'original text 'This is a test text'</span>
+<span class="tok-c">'Mode can be</span>
+<span class="tok-c">'"START"     ... This is a te</span>
+<span class="tok-c">'"MIDDLE"    This is ... text</span>
+<span class="tok-c">'"END"       This is a tes...</span>
+<span class="tok-c">'"MARQUEE"   This is a test t   scrolling text</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setEllipsize</span>(<span class="tok-t">TextView</span> <span class="tok-k">As</span> <span class="tok-t">Label</span>, Mode <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   <span class="tok-k">Dim</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
+   jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSingleLine"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>))
+   jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setEllipsize"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Mode))
+   jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSelected"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>)) <span class="tok-c">' needed for MARQUEE</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p>要禁用 Ellipsize 属性，请使用：</p>
+<pre class="code-pre"><code class="language-b4x">jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setEllipsize"</span>, <span class="tok-k">Null</span>)</code></pre>
+<p>你也可以限制滚动次数：</p>
+<pre class="code-pre"><code class="language-b4x">jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setMarqueeRepeatLimit"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Limit))</code></pre>
+<p>要熟练掌握这些用法，需要大量探索和测试。</p>
+<h3 id="sec-3-3-b4a-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-b4a-示例">#</a>3.3 B4A 示例</h3>
+<p>以下部分示例来自论坛中的 View Utils 等线程。</p>
+<h4 id="sec-3-3-1-获取-b4a-context"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-1-获取-b4a-context">#</a>3.3.1 获取 B4A Context</h4>
+<p>这两个例程配合使用。</p>
+<h5 id="sec-3-3-1-1-getba"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-1-1-getba">#</a>3.3.1.1 GetBA</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> GetBA <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Dim</span> jo <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Dim</span> cls <span class="tok-k">As</span> <span class="tok-t">String</span> = Me
+    cls = cls.<span class="tok-f">SubString</span>(<span class="tok-s">"class "</span>.Length)
+    jo.<span class="tok-f">InitializeStatic</span>(cls)
+    <span class="tok-k">Return</span> jo.<span class="tok-f">GetFieldJO</span>(<span class="tok-s">"processBA"</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-1-2-getcontext"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-1-2-getcontext">#</a>3.3.1.2 GetContext</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> GetContext <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Return</span> GetBA.<span class="tok-f">GetField</span>(<span class="tok-s">"context"</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-3-3-2-屏幕英寸密度"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-2-屏幕英寸密度">#</a>3.3.2 屏幕英寸密度</h4>
+<p>获取两个方向上每英寸的像素数。
+要得到每毫米的像素数，请将 <code>xdpi</code> 和 <code>ydpi</code> 除以 25.4。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> jo <span class="tok-k">As</span> JavaObject
+<span class="tok-k">Private</span> xdpi, ydpi <span class="tok-k">As</span> <span class="tok-t">Double</span>
+jo = Root
+jo = jo.<span class="tok-f">RunMethodJO</span>(<span class="tok-s">"getResources"</span>, <span class="tok-k">Null</span>)
+jo = jo.<span class="tok-f">RunMethodJO</span>(<span class="tok-s">"getDisplayMetrics"</span>, <span class="tok-k">Null</span>)
+xdpi = jo.<span class="tok-f">GetField</span>(<span class="tok-s">"xdpi"</span>)
+ydpi = jo.<span class="tok-f">GetField</span>(<span class="tok-s">"ydpi"</span>)</code></pre>
+<p>简写形式：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> jo <span class="tok-k">As</span> JavaObject
+<span class="tok-k">Private</span> xdpi, ydpi <span class="tok-k">As</span> <span class="tok-t">Double</span>
+jo = Root
+jo = jo.<span class="tok-f">RunMethodJO</span>(<span class="tok-s">"getResources"</span>, <span class="tok-k">Null</span>).<span class="tok-f">RunMethodJO</span>(<span class="tok-s">"getDisplayMetrics"</span>, <span class="tok-k">Null</span>)
+xdpi = jo.<span class="tok-f">GetField</span>(<span class="tok-s">"xdpi"</span>)
+ydpi = jo.<span class="tok-f">GetField</span>(<span class="tok-s">"ydpi"</span>)</code></pre>
+<h4 id="sec-3-3-3-viewutils"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-viewutils">#</a>3.3.3 ViewUtils</h4>
+<p>这些方法与 View 有关，已发布在论坛。</p>
+<h5 id="sec-3-3-3-1-getparent"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-1-getparent">#</a>3.3.3.1 getParent</h5>
+<p>此属性已在 B4A 中加入。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Returns the parent view of the given view</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getParent</span>(v <span class="tok-k">As</span> View) <span class="tok-k">As</span> View
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getParent"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-2-getrootview"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-2-getrootview">#</a>3.3.3.2 getRootView</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Returns the root view of the given view, it's mainly the Activity</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getRootView</span>(v <span class="tok-k">As</span> View) <span class="tok-k">As</span> View
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getRootView"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-3-setrotation"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-3-setrotation">#</a>3.3.3.3 setRotation</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the rotation angle of the given view</span>
+<span class="tok-c">'v = view</span>
+<span class="tok-c">'Angle = rotation angle in degrees</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setRotation</span>(v <span class="tok-k">As</span> View, Angle <span class="tok-k">As</span> <span class="tok-t">Float</span>)
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setRotation"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Angle))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-4-setrotationx"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-4-setrotationx">#</a>3.3.3.4 setRotationX</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the rotation angle around the X axis of the given view</span>
+<span class="tok-c">'v = view</span>
+<span class="tok-c">'Angle = rotation angle in degrees</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setRotationX</span>(v <span class="tok-k">As</span> View, Angle <span class="tok-k">As</span> <span class="tok-t">Float</span>)
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setRotationX"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Angle))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-5-setrotationy"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-5-setrotationy">#</a>3.3.3.5 setRotationY</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the rotation angle around the Y axis of the given view</span>
+<span class="tok-c">'v = view</span>
+<span class="tok-c">'Angle = rotation angle in degrees</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setRotationY</span>(v <span class="tok-k">As</span> View, Angle <span class="tok-k">As</span> <span class="tok-t">Float</span>)
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setRotationY"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Angle))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-6-setpivotx"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-6-setpivotx">#</a>3.3.3.6 setPivotX</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the X pivot point of the given view</span>
+<span class="tok-c">'v = view</span>
+<span class="tok-c">'X = X coordinate of the pivot in pixels</span>
+<span class="tok-c">'reference upper left corner, default pivot middle of the view</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setPivotX</span>(v <span class="tok-k">As</span> View, X <span class="tok-k">As</span> <span class="tok-t">Float</span>)
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setPivotX"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(X))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-7-getpivotx"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-7-getpivotx">#</a>3.3.3.7 getPivotX</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Gets the X pivot point of the given view</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getPivotX</span>(v <span class="tok-k">As</span> View) <span class="tok-k">As</span> <span class="tok-t">Float</span>
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPivotX"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-8-setpivoty"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-8-setpivoty">#</a>3.3.3.8 setPivotY</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the Y pivot point of the given view</span>
+<span class="tok-c">'v = view</span>
+<span class="tok-c">'Y = Y coordinate of the pivot in pixels</span>
+<span class="tok-c">'reference upper left corner, default pivot middle of the view</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setPivotY</span>(v <span class="tok-k">As</span> View, Y <span class="tok-k">As</span> <span class="tok-t">Float</span>)
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setPivotY"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Y))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-3-9-getpivoty"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-9-getpivoty">#</a>3.3.3.9 getPivotY</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Gets the Y pivot point of the given view</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getPivotY</span>(v <span class="tok-k">As</span> View) <span class="tok-k">As</span> <span class="tok-t">Float</span>
+    <span class="tok-k">Dim</span> jo = v <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPivotY"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-3-3-4-edittext-utils"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-edittext-utils">#</a>3.3.4 EditText Utils</h4>
+<p>这些方法与 EditText 视图有关，来自论坛 EditText Utils。
+下面的方法也可以不封装成子程序，直接使用，例如：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTextIsSelectable"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>))
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setCursorVisible"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>))
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSelection"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-n">5</span>, <span class="tok-n">10</span>))</code></pre>
+<h5 id="sec-3-3-4-1-setcursorvisible"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-1-setcursorvisible">#</a>3.3.4.1 setCursorVisible</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the cursor visible or hides it</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setCursorVisible</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>, Visible <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+    <span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setCursorVisible"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Visible))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-2-settextisselectable"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-2-settextisselectable">#</a>3.3.4.2 setTextIsSelectable</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the text selectable or not selectable</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setTextIsSelectable</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>, Selectable <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+    <span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTextIsSelectable"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Selectable))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-3-setselection"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-3-setselection">#</a>3.3.4.3 setSelection</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Selects the text between the two indexes.</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setSelection</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>, StartIndex <span class="tok-k">As</span> <span class="tok-t">Int</span>, EndIndex <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+    <span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSelection"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(StartIndex, EndIndex))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-4-getselectionstart"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-4-getselectionstart">#</a>3.3.4.4 getSelectionStart</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Gets the selection start index</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getSelectionStart</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>) <span class="tok-k">As</span> <span class="tok-t">Int</span>
+    <span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getSelectionStart"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-5-getselectionend"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-5-getselectionend">#</a>3.3.4.5 getSelectionEnd</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Gets the selection end index</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getSelectionEnd</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>) <span class="tok-k">As</span> <span class="tok-t">Int</span>
+    <span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+    <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getSelectionEnd"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-6-getlineheight"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-6-getlineheight">#</a>3.3.4.6 getLineHeight</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Gets the line height</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getLineHeight</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>) <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+   <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getLineHeight"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-7-getlinecount"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-7-getlinecount">#</a>3.3.4.7 getLineCount</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Gets the line count</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getLineCount</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>) <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Dim</span> jo = edt <span class="tok-k">As</span> JavaObject
+   <span class="tok-k">Return</span> jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getLineCount"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-8-gethighlightcolor-sethighlightcolor"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-8-gethighlightcolor-sethighlightcolor">#</a>3.3.4.8 getHighLightColor / setHighLightColor</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the highlight color</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setHighLightColor</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>, Color <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+   <span class="tok-k">Private</span> joEdt = edt <span class="tok-k">As</span> JavaObject
+   joEdt.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setHighlightColor"</span>, <span class="tok-t">Array</span>(Color))
+<span class="tok-k">End Sub</span>
+
+<span class="tok-c">'Gets the highlight color</span>
+<span class="tok-k">Sub</span> <span class="tok-f">getHighLightColor</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>) <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Private</span> joEdt = edt <span class="tok-k">As</span> JavaObject
+   <span class="tok-k">Return</span> joEdt.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getHighlightColor"</span>, <span class="tok-k">Null</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-4-9-getxycursor"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-4-9-getxycursor">#</a>3.3.4.9 GetXYCursor</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'gets the x and y coordinates, in pixels, of the cursor in an EditText view</span>
+<span class="tok-c">'the Y coordinate is at the base line, on top or on bottom of the line</span>
+<span class="tok-c">'retuens an array of Ints</span>
+<span class="tok-c">'X = xy(0) and Y = xy(1)</span>
+<span class="tok-c">'the reference is the top left corner of the EditText</span>
+<span class="tok-c">'YPosition can be "BaseLine", "TopOfLine", "BottomOfLine"</span>
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">GetXYCursor</span>(edt <span class="tok-k">As</span> <span class="tok-t">EditText</span>, YPosition <span class="tok-k">As</span> <span class="tok-t">String</span>) <span class="tok-k">As</span> <span class="tok-t">Int</span>()
+   <span class="tok-k">Private</span> joEditText, joLayout <span class="tok-k">As</span> JavaObject
+   <span class="tok-k">Private</span> PaddingLeft, PaddingTop, ScrollY, Pos, Line, LineBaseline, LineTop,
+LineBottom <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Private</span> <span class="tok-f">xy</span>(<span class="tok-n">2</span>) <span class="tok-k">As</span> <span class="tok-t">Int</span>
+
+  joEditText = edt
+  PaddingLeft = joEditText.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPaddingLeft"</span>, <span class="tok-k">Null</span>)
+  PaddingTop = joEditText.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPaddingTop"</span>, <span class="tok-k">Null</span>)
+  ScrollY = joEditText.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getScrollY"</span>, <span class="tok-k">Null</span>)
+<span class="tok-c">' pos = edt.SelectionStart</span>
+  Pos = joEditText.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getSelectionStart"</span>, <span class="tok-k">Null</span>)
+  joLayout = joEditText.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getLayout"</span>, <span class="tok-k">Null</span>)
+  Line = joLayout.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getLineForOffset"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Pos)) <span class="tok-c">'line numbsr</span>
+  LineBaseline = joLayout.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getLineBaseline"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Line))
+  LineTop = joLayout.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getLineTop"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Line))
+  LineBottom = joLayout.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getLineBottom"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Line))
+
+   <span class="tok-f">xy</span>(<span class="tok-n">0</span>) = joLayout.<span class="tok-f">RunMethod</span>(<span class="tok-s">"getPrimaryHorizontal"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Pos)) +
+PaddingLeft <span class="tok-c">' X coordinate</span>
+   <span class="tok-k">Select</span> <span class="tok-k">Case</span> YPosition
+      <span class="tok-k">Case</span> <span class="tok-s">"BaseLine"</span>
+         <span class="tok-f">xy</span>(<span class="tok-n">1</span>) = LineBaseline + PaddingTop - ScrollY <span class="tok-c">'base line   Y coordinate</span>
+      <span class="tok-k">Case</span> <span class="tok-s">"TopOfLine"</span>
+         <span class="tok-f">xy</span>(<span class="tok-n">1</span>) = LineTop + PaddingTop - ScrollY      <span class="tok-c">'top of the line   Y coordinate</span>
+      <span class="tok-k">Case</span> <span class="tok-s">"BottomOfLine"</span>
+         <span class="tok-f">xy</span>(<span class="tok-n">1</span>) = LineBottom + PaddingTop - ScrollY <span class="tok-c">'text bottom line</span>
+   <span class="tok-k">End Select</span>
+   <span class="tok-k">Return</span> xy
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-3-3-5-label-utils"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-label-utils">#</a>3.3.5 Label Utils</h4>
+<p>论坛中的 LabelUtils 示例。</p>
+<p>以下方法也可以不封装为子程序，直接使用：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> jobj <span class="tok-k">As</span> JavaObject
+<span class="tok-k">Private</span> lblTest <span class="tok-k">As</span> <span class="tok-t">Label</span>
+<span class="tok-c">'</span>
+<span class="tok-c">'</span>
+jobj = lblTest
+jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setLines"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-n">2</span>))
+jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setEllipsize"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-s">"END"</span>))</code></pre>
+<h5 id="sec-3-3-5-1-setellipsize"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-1-setellipsize">#</a>3.3.5.1 setEllipsize</h5>
+<p>此属性已在 B4A 中加入。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the Ellipsizing of a TextView (Label, EditText)</span>
+<span class="tok-c">' Mode can be</span>
+<span class="tok-c">'    original text 'This is a test text'</span>
+<span class="tok-c">'"START"          ... This is a te</span>
+<span class="tok-c">'"MIDDLE"        This is ... text</span>
+<span class="tok-c">'"END"             This is a tes...</span>
+<span class="tok-c">'"MARQUEE      This is a test t</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setEllipsize</span>(<span class="tok-t">TextView</span> <span class="tok-k">As</span> <span class="tok-t">Label</span>, Mode <span class="tok-k">As</span> <span class="tok-t">String</span>)
+    <span class="tok-k">Dim</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSingleLine"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>))
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setEllipsize"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Mode))
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSelected"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>)) <span class="tok-c">' needed for MARQUEE</span>
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-5-2-resetellipsize"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-2-resetellipsize">#</a>3.3.5.2 resetEllipsize</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Removes the Ellipsizing of a TextView (Label, EditText)</span>
+<span class="tok-k">Sub</span> <span class="tok-f">resetEllipsize</span>(<span class="tok-t">TextView</span> <span class="tok-k">As</span> <span class="tok-t">Label</span>)
+    <span class="tok-k">Dim</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSingleLine"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">False</span>))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-5-3-setsingleline"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-3-setsingleline">#</a>3.3.5.3 setSingleLIne</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the TextView to single line</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setSingleLine</span>(<span class="tok-t">TextView</span> <span class="tok-k">As</span> <span class="tok-t">Label</span>, SingleLine <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+    <span class="tok-k">Dim</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSingleLine"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(SingleLine))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-5-4-setlines"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-4-setlines">#</a>3.3.5.4 setLines</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Limits the line number to the given value</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setLines</span>(<span class="tok-t">TextView</span> <span class="tok-k">As</span> <span class="tok-t">Label</span>, LineNumber <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+    <span class="tok-k">Dim</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setLines"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(LineNumber))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-5-5-setmarqueerepeat"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-5-setmarqueerepeat">#</a>3.3.5.5 setMarqueeRepeat</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Sets the Marquee repeat limit</span>
+<span class="tok-c">' default is three times</span>
+<span class="tok-c">' set -1 for repeat indefinitely</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setMarqueeRepeatLimit</span>(<span class="tok-t">TextView</span> <span class="tok-k">As</span> <span class="tok-t">Label</span>, Limit <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+    <span class="tok-k">Dim</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setMarqueeRepeatLimit"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Limit))
+<span class="tok-k">End Sub</span></code></pre>
+<h5 id="sec-3-3-5-6-停止或启用水平滚动"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-6-停止或启用水平滚动">#</a>3.3.5.6 停止或启用水平滚动</h5>
+<pre class="code-pre"><code class="language-b4x">jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setHorizontallyScrolling"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">False</span>))
+<span class="tok-c">'or</span>
+jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setHorizontallyScrolling"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>))</code></pre>
+<h5 id="sec-3-3-5-7-setshadowlayer"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-7-setshadowlayer">#</a>3.3.5.7 setShadowLayer</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Adds a shadow to a text</span>
+<span class="tok-c">'lbl = the view to add a shadow, can be and EditText or a Label</span>
+<span class="tok-c">'Radius = parameter for blur, radius = 1 no blur, the bigger radius the more blur</span>
+<span class="tok-c">'dx = horizontal offset of the shadow in pixels</span>
+<span class="tok-c">'dy = vertical offset of the shadow in pixels</span>
+<span class="tok-c">'Color = shadow color</span>
+<span class="tok-k">Sub</span> <span class="tok-f">setShadowLayer</span>(lbl <span class="tok-k">As</span> View, Radius <span class="tok-k">As</span> <span class="tok-t">Float</span>, dx <span class="tok-k">As</span> <span class="tok-t">Float</span>, dy <span class="tok-k">As</span> <span class="tok-t">Float</span>, Color <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+    <span class="tok-k">Dim</span> jo = lbl <span class="tok-k">As</span> JavaObject
+    jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setShadowLayer"</span>, <span class="tok-t">Array</span>(Radius, dx, dy , Color))
+<span class="tok-k">End Sub</span></code></pre>
+<h2 id="sec-4-b4j-javaobject"><a aria-hidden="true" class="heading-anchor" href="#sec-4-b4j-javaobject">#</a>4 B4J JavaObject</h2>
+<h3 id="sec-4-1-b4j-javaobject-方法"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-b4j-javaobject-方法">#</a>4.1 B4J JavaObject 方法</h3>
+<h4 id="sec-4-1-1-createevent"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-1-createevent">#</a>4.1.1 CreateEvent</h4>
+<p><code>CreateEvent (Interface As String, EventName As String, DefaultReturnValue As Object)</code></p>
+<p>创建接口实例并将其绑定到对象。</p>
+<ul>
+<li><code>Interface</code>：完整接口名称。</li>
+<li><code>EventName</code>：事件子程序的前缀。</li>
+<li><code>DefaultReturnValue</code>：如果事件子程序未返回值，则返回该默认值。</li>
+</ul>
+<p>（用法与 B4A 类似；请参考对应平台的 Java/Android 文档与事件签名。）</p>
+<h4 id="sec-4-1-2-createeventfromui"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-2-createeventfromui">#</a>4.1.2 CreateEventFromUI</h4>
+<p><code>CreateEventFromUI (Interface As String, EventName As String, ReturnValue As Object)</code></p>
+<p>与 <code>CreateEvent</code> 类似。事件将被发送到消息队列，然后再处理（类似于 <code>CallSubDelayed</code>）。</p>
+<h4 id="sec-4-1-3-getfield"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-3-getfield">#</a>4.1.3 GetField</h4>
+<p><code>GetField (Field As String)</code> — 获取指定字段的值。</p>
+<h4 id="sec-4-1-4-getfieldjo"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-4-getfieldjo">#</a>4.1.4 GetFieldJO</h4>
+<p><code>GetFieldJO (Field As String)</code> — 与 <code>GetField</code> 类似，但返回 <code>JavaObject</code>。</p>
+<h4 id="sec-4-1-5-initializearray"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-5-initializearray">#</a>4.1.5 InitializeArray</h4>
+<p><code>InitializeArray (ClassName As String, Values As Object())</code> — 创建具有指定类和数值的数组，返回 <code>JavaObject</code>。</p>
+<h4 id="sec-4-1-6-initializecontext"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-6-initializecontext">#</a>4.1.6 InitializeContext</h4>
+<p>仅 B4A 可用（在 B4A 中使用当前 Activity 或 Service 上下文初始化对象）。</p>
+<h4 id="sec-4-1-7-initializenewinstance"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-7-initializenewinstance">#</a>4.1.7 InitializeNewInstance</h4>
+<p><code>InitializeNewInstance (ClassName As String, Params As Object())</code> — 创建指定类的新实例。返回 <code>JavaObject</code>。</p>
+<h4 id="sec-4-1-8-initializestatic"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-8-initializestatic">#</a>4.1.8 InitializeStatic</h4>
+<p><code>InitializeStatic (ClassName As String)</code> — 包装指定类以进行静态访问。返回 <code>JavaObject</code>。</p>
+<h4 id="sec-4-1-9-isinitialized"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-9-isinitialized">#</a>4.1.9 IsInitialized</h4>
+<p>返回 <code>Boolean</code>。</p>
+<h4 id="sec-4-1-10-runmethod"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-10-runmethod">#</a>4.1.10 RunMethod</h4>
+<p><code>RunMethod (MethodName As String, Params As Object())</code> — 运行指定方法并返回结果。</p>
+<h4 id="sec-4-1-11-runmethodjo"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-11-runmethodjo">#</a>4.1.11 RunMethodJO</h4>
+<p><code>RunMethodJO (MethodName As String, Params As Object())</code> — 与 <code>RunMethod</code> 类似，但返回 <code>JavaObject</code>。</p>
+<h4 id="sec-4-1-12-setfield"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-12-setfield">#</a>4.1.12 SetField</h4>
+<p><code>SetField (FieldName As String, Value As Object)</code> — 设置指定字段的值。</p>
+<h3 id="sec-4-2-如何使用"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-如何使用">#</a>4.2 如何使用</h3>
+<p>你需要查看 Java 文档。</p>
+<p>在左上角可以找到所有包 (Packages)，其下方是所有类 (Classes)。</p>
+<h3 id="sec-4-3-b4j-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-b4j-示例">#</a>4.3 B4J 示例</h3>
+<p>相关论坛示例：</p>
+<ul>
+<li><a href="https://www.b4x.com/android/forum/threads/google-map-with-custom-style.84894/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/google-map-with-custom-style.84894/#content</a></li>
+<li><a href="https://www.b4x.com/android/forum/threads/jgauges.70538/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/jgauges.70538/#content</a></li>
+<li><a href="https://www.b4x.com/android/forum/threads/excel-charts-and-templates-with-jpoi-library.57689/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/excel-charts-and-templates-with-jpoi-library.57689/#content</a></li>
+<li><a href="https://www.b4x.com/android/forum/threads/class-textflow-similar-to-b4a-b4i-richstring.61237/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/class-textflow-similar-to-b4a-b4i-richstring.61237/#content</a></li>
+<li><a href="https://www.b4x.com/android/forum/threads/jcanvasext-extends-canvas-methods.86407/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/jcanvasext-extends-canvas-methods.86407/#content</a></li>
+<li><a href="https://www.b4x.com/android/forum/threads/using-javaobject-and-javafx-linechart.34777/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/using-javaobject-and-javafx-linechart.34777/#content</a></li>
+</ul>
+<h4 id="sec-4-3-1-setmousetransparent"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-1-setmousetransparent">#</a>4.3.1 setMouseTransparent</h4>
+<p>允许鼠标事件传递到下层节点。</p>
+<p>在 B4J 中，当一个节点（例如 Pane）覆盖其他节点时，鼠标事件不会传递给下层节点。
+这与 B4i 相同，在 B4A 中则相反。
+在 B4i 中可以使用 <code>UserInteractionEnabled</code> 属性。
+在 B4J 中可以使用以下代码允许鼠标事件传递到下层节点：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> jo = MyNode <span class="tok-k">As</span> JavaObject
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setMouseTransparent"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(<span class="tok-k">True</span>))</code></pre>
+<p>默认值为 <code>False</code>。</p>
+<h4 id="sec-4-3-2-settextalignment"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-2-settextalignment">#</a>4.3.2 setTextAlignment</h4>
+<p>标准的 <code>Alignment</code> 属性在多行标签中不能正确工作，它会基于第一行对齐内容。
+可以改用以下代码：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> jo <span class="tok-k">As</span> JavaObject = Label1
+jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTextAlignment"</span>, <span class="tok-t">Array</span>(<span class="tok-s">"CENTER"</span>))</code></pre>
+<h4 id="sec-4-3-3-graphics-jcanvasext"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-3-graphics-jcanvasext">#</a>4.3.3 Graphics jCanvasExt</h4>
+<p>jCanvasExt 类可在论坛中找到：
+<a href="https://www.b4x.com/android/forum/threads/jcanvasext-extends-canvas-methods.86407/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/jcanvasext-extends-canvas-methods.86407/#content</a></p>
+<p>Java 文档：</p>
+<p><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/canvas/GraphicsContext.html" rel="noopener" target="_blank">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/canvas/GraphicsContext.html</a></p>
+<h4 id="sec-4-3-4-googlemaps"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-4-googlemaps">#</a>4.3.4 GoogleMaps</h4>
+<p>GoogleMaps 库基于开源项目 GMapsFX。
+其底层使用带有 Google Maps JavaScript API V3 的 JavaFX WebView。</p>
+<p>库文档：</p>
+<ul>
+<li><a href="https://www.b4x.com/android/forum/threads/googlemapsdemo.91906/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/googlemapsdemo.91906/#content</a></li>
+<li><a href="https://www.b4x.com/android/forum/threads/class-googlemapsextra.56871/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/class-googlemapsextra.56871/#content</a></li>
+</ul>
+<h2 id="sec-5-b4i-nativeobject"><a aria-hidden="true" class="heading-anchor" href="#sec-5-b4i-nativeobject">#</a>5 B4i NativeObject</h2>
+<h3 id="sec-5-1-b4i-nativeobject-方法"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-b4i-nativeobject-方法">#</a>5.1 B4i NativeObject 方法</h3>
+<h4 id="sec-5-1-1-arrayfromedgeinsets"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-1-arrayfromedgeinsets">#</a>5.1.1 ArrayFromEdgeInsets</h4>
+<p><code>ArrayFromEdgeInsets (EdgeInsets As NSData*)</code> — 将 <code>UIEdgeInsets</code> 转换为包含 Left、Top、Right、Bottom 值的数组。返回 <code>Float()</code>。</p>
+<h4 id="sec-5-1-2-arrayfrompoint"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-2-arrayfrompoint">#</a>5.1.2 ArrayFromPoint</h4>
+<p><code>ArrayFromPoint(Point As NSData*)</code> — 将 <code>CGPoint</code> 转换为包含 X、Y 值的数组。返回 <code>Float()</code>。</p>
+<h4 id="sec-5-1-3-arrayfromrange"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-3-arrayfromrange">#</a>5.1.3 ArrayFromRange</h4>
+<p><code>ArrayFromRange (Range As NSData*)</code> — 将 <code>NSRange</code> 转换为包含 location 和 length 的数组。返回 <code>Int()</code>。</p>
+<h4 id="sec-5-1-4-arrayfromrect"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-4-arrayfromrect">#</a>5.1.4 ArrayFromRect</h4>
+<p><code>ArrayFromRect (Rect As NSData*)</code> — 将 <code>CGRect</code> 转换为数组（X、Y、Width、Height）。返回 <code>Float()</code>。</p>
+<h4 id="sec-5-1-5-arrayfromsize"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-5-arrayfromsize">#</a>5.1.5 ArrayFromSize</h4>
+<p><code>ArrayFromSize (Size As NSData*)</code> — 将 <code>CGSize</code> 转换为数组（Width、Height）。返回 <code>Float()</code>。</p>
+<h4 id="sec-5-1-6-arraytonsdata"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-6-arraytonsdata">#</a>5.1.6 ArrayToNSData</h4>
+<p><code>ArrayToNSData (Values() As Object)</code> — 将 B4X 数组转换为 <code>NSData</code>（用于传递原生结构/数组）。返回 <code>NSData*</code>。</p>
+<h4 id="sec-5-1-7-asboolean"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-7-asboolean">#</a>5.1.7 AsBoolean</h4>
+<p><code>AsBoolean</code> — 将当前对象作为布尔值返回。</p>
+<h4 id="sec-5-1-8-asnumber"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-8-asnumber">#</a>5.1.8 AsNumber</h4>
+<p><code>AsNumber</code> — 将当前对象作为数字返回。</p>
+<h4 id="sec-5-1-9-asstring"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-9-asstring">#</a>5.1.9 AsString</h4>
+<p><code>AsString</code> — 将当前对象作为字符串返回。</p>
+<h4 id="sec-5-1-10-colortouicolor"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-10-colortouicolor">#</a>5.1.10 ColorToUIColor</h4>
+<p><code>ColorToUIColor (Color As Int)</code> — 将 B4i 颜色转换为 <code>UIColor</code>。返回 <code>Object</code>。</p>
+<h4 id="sec-5-1-11-createblock"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-11-createblock">#</a>5.1.11 CreateBlock</h4>
+<p><code>CreateBlock (SubName As String, NumberOfParameters As Int, Delayed As Boolean)</code> — 创建一个可传递给原生 API 的 block。返回 <code>Object</code>。</p>
+<h4 id="sec-5-1-12-getfield"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-12-getfield">#</a>5.1.12 GetField</h4>
+<p><code>GetField (Field As String)</code> — 获取字段值。</p>
+<h4 id="sec-5-1-13-initialize"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-13-initialize">#</a>5.1.13 Initialize</h4>
+<p><code>Initialize (ClassName As String)</code> — 初始化并包装指定类/对象。</p>
+<h4 id="sec-5-1-14-isinitialized"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-14-isinitialized">#</a>5.1.14 IsInitialized</h4>
+<p>返回 <code>Boolean</code>。</p>
+<h4 id="sec-5-1-15-makeedgeinsets"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-15-makeedgeinsets">#</a>5.1.15 MakeEdgeInsets</h4>
+<p><code>MakeEdgeInsets (Left As Float, Top As Float, Right As Float, Bottom As Float)</code> — 创建 <code>UIEdgeInsets</code>。返回 <code>Object</code>。</p>
+<h4 id="sec-5-1-16-makepoint"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-16-makepoint">#</a>5.1.16 MakePoint</h4>
+<p><code>MakePoint (X As Float, Y As Float)</code> — 创建 <code>CGPoint</code>。返回 <code>Object</code>。</p>
+<h4 id="sec-5-1-17-makerange"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-17-makerange">#</a>5.1.17 MakeRange</h4>
+<p><code>MakeRange (Location As Int, Length As Int)</code> — 创建 <code>NSRange</code>。返回 <code>Object</code>。</p>
+<h4 id="sec-5-1-18-makerect"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-18-makerect">#</a>5.1.18 MakeRect</h4>
+<p><code>MakeRect (X As Float, Y As Float, Width As Float, Height As Float)</code> — 创建 <code>CGRect</code>。返回 <code>Object</code>。</p>
+<h4 id="sec-5-1-19-makesize"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-19-makesize">#</a>5.1.19 MakeSize</h4>
+<p><code>MakeSize (Width As Float, Height As Float)</code> — 创建 <code>CGSize</code>。返回 <code>Object</code>。</p>
+<h4 id="sec-5-1-20-nsdatatoarray"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-20-nsdatatoarray">#</a>5.1.20 NSDataToArray</h4>
+<p><code>NSDataToArray (Data As NSData*)</code> — 将 <code>NSData</code> 转换为 B4X 数组。</p>
+<h4 id="sec-5-1-21-runmethod"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-21-runmethod">#</a>5.1.21 RunMethod</h4>
+<p><code>RunMethod (Method As String, Params() As Object)</code> — 运行方法。</p>
+<h4 id="sec-5-1-22-runmethodwithblocks"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-22-runmethodwithblocks">#</a>5.1.22 RunMethodWithBlocks</h4>
+<p><code>RunMethodWithBlocks (Method As String, Params() As Object)</code> — 运行带 block 参数的方法。</p>
+<h4 id="sec-5-1-23-setfield"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-23-setfield">#</a>5.1.23 SetField</h4>
+<p><code>SetField (Field As String, Value As Object)</code> — 设置字段值。</p>
+<h4 id="sec-5-1-24-tag"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-24-tag">#</a>5.1.24 Tag</h4>
+<p><code>Tag As Object</code> — 用于存储附加数据的标签属性。</p>
+<h4 id="sec-5-1-25-uicolortocolor"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-25-uicolortocolor">#</a>5.1.25 UIColorToColor</h4>
+<p><code>UIColorToColor (UIColor As Object)</code> — 将 <code>UIColor</code> 转换为 B4i 颜色。返回 <code>Int</code>。</p>
+<h3 id="sec-5-2-如何使用"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-如何使用">#</a>5.2 如何使用</h3>
+<p>与 JavaObject 类似，NativeObject 用于访问 B4i 中未直接暴露的 iOS 原生 API。你需要查阅 Apple/iOS 文档，了解目标类、方法和属性名称，然后通过 <code>RunMethod</code>、<code>GetField</code>、<code>SetField</code> 等进行调用。</p>
+<h3 id="sec-5-3-b4i-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-b4i-示例">#</a>5.3 B4i 示例</h3>
+<h4 id="sec-5-3-1-设置按钮文本颜色"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-1-设置按钮文本颜色">#</a>5.3.1 设置按钮文本颜色</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">SetButtonTextColor</span>(btn <span class="tok-k">As</span> <span class="tok-t">Button</span>, State <span class="tok-k">As</span> <span class="tok-t">Int</span>, Color <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+   <span class="tok-k">Dim</span> no <span class="tok-k">As</span> NativeObject = btn
+   <span class="tok-k">Dim</span> col <span class="tok-k">As</span> <span class="tok-t">Int</span> = no.<span class="tok-f">ColorToUIColor</span>(Color)
+   no.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTitleColor:forState:"</span>, <span class="tok-t">Array</span>(col, State))
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-5-3-2-隐藏状态栏"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-2-隐藏状态栏">#</a>5.3.2 隐藏状态栏</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> HideStatusBar
+   <span class="tok-k">Dim</span> no <span class="tok-k">As</span> NativeObject = Main
+   no.<span class="tok-f">GetField</span>(<span class="tok-s">"application"</span>).<span class="tok-f">RunMethod</span>(<span class="tok-s">"setStatusBarHidden:animated:"</span>, <span class="tok-t">Array</span>(<span class="tok-k">True</span>, <span class="tok-k">True</span>))
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-5-3-3-将状态栏设置为浅色主题"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-3-将状态栏设置为浅色主题">#</a>5.3.3 将状态栏设置为浅色主题</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> SetStatusBarLight
+   <span class="tok-k">Dim</span> no <span class="tok-k">As</span> NativeObject = Main
+   no.<span class="tok-f">GetField</span>(<span class="tok-s">"application"</span>).<span class="tok-f">RunMethod</span>(<span class="tok-s">"setStatusBarStyle:"</span>, <span class="tok-t">Array</span>(<span class="tok-n">1</span>))
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-5-3-4-检查状态栏状态"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-4-检查状态栏状态">#</a>5.3.4 检查状态栏状态</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> IsStatusBarHidden <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Dim</span> no <span class="tok-k">As</span> NativeObject = Main
+   <span class="tok-k">Return</span> no.<span class="tok-f">GetField</span>(<span class="tok-s">"application"</span>).<span class="tok-f">RunMethod</span>(<span class="tok-s">"isStatusBarHidden"</span>, <span class="tok-k">Null</span>).AsBoolean
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-5-3-5-获取边框属性"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-5-获取边框属性">#</a>5.3.5 获取边框属性</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">GetBorderWidth</span>(v <span class="tok-k">As</span> View) <span class="tok-k">As</span> <span class="tok-t">Float</span>
+   <span class="tok-k">Dim</span> no <span class="tok-k">As</span> NativeObject = v
+   <span class="tok-k">Return</span> no.<span class="tok-f">GetField</span>(<span class="tok-s">"layer"</span>).<span class="tok-f">GetField</span>(<span class="tok-s">"borderWidth"</span>).AsNumber
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-5-3-6-获取当前设备语言"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-6-获取当前设备语言">#</a>5.3.6 获取当前设备语言</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> GetCurrentLanguage <span class="tok-k">As</span> <span class="tok-t">String</span>
+   <span class="tok-k">Dim</span> no <span class="tok-k">As</span> NativeObject
+   no = no.<span class="tok-f">Initialize</span>(<span class="tok-s">"NSLocale"</span>).<span class="tok-f">RunMethod</span>(<span class="tok-s">"preferredLanguages"</span>, <span class="tok-k">Null</span>)
+   <span class="tok-k">Return</span> no.<span class="tok-f">RunMethod</span>(<span class="tok-s">"objectAtIndex:"</span>, <span class="tok-t">Array</span>(<span class="tok-n">0</span>)).AsString
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-5-3-7-设置导航栏文本颜色"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-7-设置导航栏文本颜色">#</a>5.3.7 设置导航栏文本颜色</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">SetNavigationBarTextColor</span>(Color <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+   <span class="tok-k">Dim</span> no <span class="tok-k">As</span> NativeObject = NavControl
+   <span class="tok-k">Dim</span> attr <span class="tok-k">As</span> NativeObject
+   attr = attr.<span class="tok-f">Initialize</span>(<span class="tok-s">"NSMutableDictionary"</span>)
+   attr.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setObject:forKey:"</span>, <span class="tok-t">Array</span>(no.<span class="tok-f">ColorToUIColor</span>(Color), <span class="tok-s">"NSColor"</span>))
+   no.<span class="tok-f">GetField</span>(<span class="tok-s">"navigationBar"</span>).<span class="tok-f">SetField</span>(<span class="tok-s">"titleTextAttributes"</span>, attr)
+<span class="tok-k">End Sub</span></code></pre>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>来源与版本</h2>
+  <p>英文原文：<a href="https://www.b4x.com/guides/B4XJavaObject_NativeObject.html" target="_blank" rel="noopener">B4X JavaObject-NativeObject</a> · Edition 2.5 · 更新 2024-01-05</p>
+  <p>官方手册与源码压缩包：<a href="https://www.b4x.com/android/files/Booklets.zip" target="_blank" rel="noopener">Booklets.zip</a> · 元数据见 <a href="../../sources.yml">sources.yml</a></p>
+  <p>版权：© 2024 Anywhere Software。主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）。中文译文基于现有译稿整理，保留原文截图与代码；完整来源与许可说明见 <a href="../../index.html">首页</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../../zh-CN/help-tools/index.html"><span class="dir">← 上一本</span>B4X 帮助工具</a>
+  <a class="next" href="../../glossary/index.html"><span class="dir">继续阅读 →</span>术语表</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-总体说明">2 总体说明</a></li><li class="toc-l2"><a href="#sec-3-b4a-javaobject">3 B4A JavaObject</a><ul><li class="toc-l3"><a href="#sec-3-1-b4a-javaobject-方法">3.1 B4A JavaObject 方法</a></li><li class="toc-l3"><a href="#sec-3-2-如何使用">3.2 如何使用</a></li><li class="toc-l3"><a href="#sec-3-3-b4a-示例">3.3 B4A 示例</a></li></ul></li><li class="toc-l2"><a href="#sec-4-b4j-javaobject">4 B4J JavaObject</a><ul><li class="toc-l3"><a href="#sec-4-1-b4j-javaobject-方法">4.1 B4J JavaObject 方法</a></li><li class="toc-l3"><a href="#sec-4-2-如何使用">4.2 如何使用</a></li><li class="toc-l3"><a href="#sec-4-3-b4j-示例">4.3 B4J 示例</a></li></ul></li><li class="toc-l2"><a href="#sec-5-b4i-nativeobject">5 B4i NativeObject</a><ul><li class="toc-l3"><a href="#sec-5-1-b4i-nativeobject-方法">5.1 B4i NativeObject 方法</a></li><li class="toc-l3"><a href="#sec-5-2-如何使用">5.2 如何使用</a></li><li class="toc-l3"><a href="#sec-5-3-b4i-示例">5.3 B4i 示例</a></li></ul></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
