@@ -230,9 +230,29 @@
 <h3 id="sec-5-3-选择语言"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-选择语言">#</a>5.3 选择语言</h3>
 <h3 id="sec-5-4-连接真实设备"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-连接真实设备">#</a>5.4 连接真实设备</h3>
 <h4 id="sec-5-4-1-通过-usb-连接"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-1-通过-usb-连接">#</a>5.4.1 通过 USB 连接</h4>
-<p>启用开发者选项和 USB 调试。</p>
+<ol>
+<li>在设备上启用开发者选项（Developer options）和 USB 调试（USB debugging）。</li>
+<li>安装/确认 Google USB 驱动（若不兼容需使用设备厂商驱动）。</li>
+<li>连接后 IDE 会识别设备。</li>
+</ol>
+<p>注意：某些旧设备在开启 USB 调试时可能无法从 PC 访问 SD 卡。</p>
 <h4 id="sec-5-4-2-通过-b4a-bridge-连接"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-2-通过-b4a-bridge-连接">#</a>5.4.2 通过 B4A-Bridge 连接</h4>
-<p>安装并运行 B4A-Bridge，在 IDE 中连接设备（可无线）。</p>
+<p>当 ADB 调试不可用或不方便时，可使用 B4A-Bridge（通过局域网连接）。</p>
+<h5 id="sec-5-4-2-1-安装-b4a-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-2-1-安装-b4a-bridge">#</a>5.4.2.1 安装 B4A-Bridge</h5>
+<ul>
+<li>下载地址：<code>http://www.b4x.com/android/files/b4a_bridge.apk</code>（也可在 Play Store 搜索 <code>B4A Bridge</code>）</li>
+<li>设备需允许“未知来源”（Unknown sources）安装</li>
+<li>设备需要可写存储</li>
+</ul>
+<h5 id="sec-5-4-2-2-在设备上运行-b4a-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-2-2-在设备上运行-b4a-bridge">#</a>5.4.2.2 在设备上运行 B4A-Bridge</h5>
+<p>在设备上启动 B4A-Bridge，按界面提示进入连接状态。</p>
+<h5 id="sec-5-4-2-3-无线连接-ide-端"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-2-3-无线连接-ide-端">#</a>5.4.2.3 无线连接（IDE 端）</h5>
+<ol>
+<li>在 IDE 菜单 <code>Tools</code>（工具）中选择 B4A Bridge 连接。</li>
+<li>输入设备上显示的 IP 地址（或从已有地址中选择）。</li>
+<li>连接成功后，设备与 IDE 左下角都会显示已连接状态。</li>
+</ol>
+<p>B4A-Bridge 作为服务运行，可从通知栏再次打开；按 Stop 可停止。</p>
 <h3 id="sec-5-5-我的第一个-b4a-程序-myfirstprogram-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-我的第一个-b4a-程序-myfirstprogram-b4a">#</a>5.5 我的第一个 B4A 程序（MyFirstProgram.b4a）</h3>
 <p>步骤要点：</p>
 <ul>

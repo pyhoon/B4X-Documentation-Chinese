@@ -243,10 +243,31 @@ End Sub
 ### 5.4 连接真实设备
 
 #### 5.4.1 通过 USB 连接
-启用开发者选项和 USB 调试。
+
+1. 在设备上启用开发者选项（Developer options）和 USB 调试（USB debugging）。
+2. 安装/确认 Google USB 驱动（若不兼容需使用设备厂商驱动）。
+3. 连接后 IDE 会识别设备。
+
+注意：某些旧设备在开启 USB 调试时可能无法从 PC 访问 SD 卡。
 
 #### 5.4.2 通过 B4A-Bridge 连接
-安装并运行 B4A-Bridge，在 IDE 中连接设备（可无线）。
+
+当 ADB 调试不可用或不方便时，可使用 B4A-Bridge（通过局域网连接）。
+
+##### 5.4.2.1 安装 B4A-Bridge
+- 下载地址：`http://www.b4x.com/android/files/b4a_bridge.apk`（也可在 Play Store 搜索 `B4A Bridge`）
+- 设备需允许“未知来源”（Unknown sources）安装
+- 设备需要可写存储
+
+##### 5.4.2.2 在设备上运行 B4A-Bridge
+在设备上启动 B4A-Bridge，按界面提示进入连接状态。
+
+##### 5.4.2.3 无线连接（IDE 端）
+1. 在 IDE 菜单 `Tools`（工具）中选择 B4A Bridge 连接。
+2. 输入设备上显示的 IP 地址（或从已有地址中选择）。
+3. 连接成功后，设备与 IDE 左下角都会显示已连接状态。
+
+B4A-Bridge 作为服务运行，可从通知栏再次打开；按 Stop 可停止。
 
 ### 5.5 我的第一个 B4A 程序（MyFirstProgram.b4a）
 
