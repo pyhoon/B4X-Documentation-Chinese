@@ -398,23 +398,68 @@ LCD 显示示例。
 
 ## 6 HC-05 蓝牙
 
-HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。
+HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。项目通常包含两部分：B4R（Arduino 端）和 B4A（Android 端）。
 
 ### 6.1 HC05LedOnOff.b4r
-通过蓝牙控制 LED 开关。
 
-#### 6.1.2 代码
-- B4R（Arduino）端：接收命令并控制引脚
-- B4A（Android）端：发送命令
+通过 Android 设备经 HC-05 控制 LED 开关；Arduino 端每秒回传运行时间消息。
+
+#### 6.1.1 接线要点
+
+- UNO 5V -> HC-05 VIN，UNO GND -> HC-05 GND
+- UNO D11 -> HC-05 TXD（直连）
+- UNO D12 -> HC-05 RXD（需分压到 3.3V）
+- D5/D9 等数字引脚控制 LED（按原书接线）
+
+> 注意：HC-05 RX 侧是 3.3V 逻辑，Arduino TX 的 5V 需分压。
+
+#### 6.1.2 B4R 代码（Arduino UNO）
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private SoftwareSerial1 As SoftwareSerial
+   Private astream As AsyncStreams
+   Private YellowLED As Pin
+   Private Timer1 As Timer
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   YellowLED.Initialize(5, YellowLED.MODE_OUTPUT)
+   SoftwareSerial1.Initialize(9600, 11, 12) 'RX, TX
+   astream.Initialize(SoftwareSerial1.Stream, "astream_NewData", Null)
+   Timer1.Initialize("timer1_Tick", 1000)
+   Timer1.Enabled = True
+End Sub
+
+Sub Timer1_Tick
+   astream.Write("Millis here: ".GetBytes)
+   astream.Write(NumberFormat(Millis, 0, 0).GetBytes)
+   astream.Write(Array As Byte(10)) 'end of line
+End Sub
+
+Sub AStream_NewData (Buffer() As Byte)
+   Dim value As Boolean = Buffer(0) = 1
+   YellowLED.DigitalWrite(value)
+End Sub
+```
+
+#### 6.1.3 B4A 代码（Android）
+
+Android 端使用 Serial/AsyncStreams 与 HC-05 配对连接（首次配对常用 PIN `1234`），发送开关命令并显示 Arduino 回传消息。
 
 ### 6.2 HC05LightDimmer
-通过蓝牙调节亮度（PWM）。
+
+在 LED 开关基础上增加 PWM 调光控制（通过蓝牙发送亮度值）。
 
 ### 6.3 HC05DataLogger.b4r
-通过蓝牙传输/记录数据。
+
+通过蓝牙传输/记录传感器数据到 Android 端。
 
 ### 6.4 HC-05 DCMotor
-通过蓝牙控制直流电机。
+
+通过蓝牙控制直流电机启停/速度/方向（按示例项目）。
 
 ## 7 HC-SR04 超声波测距传感器
 
@@ -437,21 +482,25 @@ HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。
 
 ## 8 ESP8266 / WeMos D1 R2
 
+ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目。WeMos D1 R2 采用 Arduino UNO 外形，很多 UNO 接线思路可复用，但**引脚映射不同**。
+
 ### 8.1 引脚分配差异（Arduino Uno -> WeMos）
 
-WeMos D1 R2 的引脚编号与 Arduino UNO 不完全一致，需要按开发板映射。
+使用 WeMos/ESP8266 时必须按实际板卡引脚映射接线与配置（不要直接套用 UNO 的 Dn 编号假设）。
 
 ### 8.2 配置
 
-在 B4R 中选择正确的开发板与端口，安装 ESP8266 支持包。
+- 在 Arduino/B4R 环境中安装 ESP8266 板卡支持包。
+- 在 B4R 中选择正确的开发板（WeMos D1 R2 / ESP8266 对应项）与串口。
+- 连接 USB 后编译下载。
 
 ### 8.3 ESD_LEDGreen.b4r
 
-ESP8266 板上的 LED 控制示例。
+ESP8266 板上的 LED 控制示例（验证板卡、引脚与下载配置）。
 
 ### 8.4 WiFi 远程配置
 
-可通过 WiFi 进行远程控制/配置（按示例项目实现）。
+可通过 WiFi 进行远程控制/配置（例如 Web/网络请求方式，按示例项目实现）。
 
 ## 9 FAQ
 
