@@ -111,10 +111,6 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 
 B4J 可通过 Build Standalone Package 生成可分发包（配合 Java/JDK/打包工具）。
 
-#### 3.5.3 B4J 构建独立包
-
-用于打包 B4J 独立发布版本。
-
 ### 3.6 Tools（工具）菜单
 
 #### 3.6.1 IDE Options（IDE 选项）
@@ -134,6 +130,10 @@ B4J 可通过 Build Standalone Package 生成可分发包（配合 Java/JDK/打�
 #### 3.6.6 Configure Paths（配置路径）
 
 需要正确配置 javac、SDK、附加库等路径（按平台不同）。
+
+- **javac.exe**（B4A/B4i/B4J）：指向 JDK 的 javac。
+- **Additional Libraries（附加库）**：建议使用独立目录（按 B4A/B4i/B4J/B4R/B4X 分子目录）。
+- **Shared Modules（共享模块）**：可选，存放跨项目共用模块。
 
 #### 3.6.7 SDK Manager（B4A）
 

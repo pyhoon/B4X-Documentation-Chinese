@@ -147,8 +147,6 @@
 <p>可导入已有 <code>.bas</code> / <code>.b4x</code> 等模块文件。</p>
 <h4 id="sec-3-5-3-b4j-build-standalone-package"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-3-b4j-build-standalone-package">#</a>3.5.3 B4J Build Standalone Package</h4>
 <p>B4J 可通过 Build Standalone Package 生成可分发包（配合 Java/JDK/打包工具）。</p>
-<h4 id="sec-3-5-3-b4j-构建独立包"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-3-b4j-构建独立包">#</a>3.5.3 B4J 构建独立包</h4>
-<p>用于打包 B4J 独立发布版本。</p>
 <h3 id="sec-3-6-tools-工具-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-tools-工具-菜单">#</a>3.6 Tools（工具）菜单</h3>
 <h4 id="sec-3-6-1-ide-options-ide-选项"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-ide-options-ide-选项">#</a>3.6.1 IDE Options（IDE 选项）</h4>
 <h5 id="sec-3-6-1-1-language-语言"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-1-language-语言">#</a>3.6.1.1 Language（语言）</h5>
@@ -164,6 +162,11 @@
 <h4 id="sec-3-6-5-clean-project"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-5-clean-project">#</a>3.6.5 Clean Project</h4>
 <h4 id="sec-3-6-6-configure-paths-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-6-configure-paths-配置路径">#</a>3.6.6 Configure Paths（配置路径）</h4>
 <p>需要正确配置 javac、SDK、附加库等路径（按平台不同）。</p>
+<ul>
+<li><strong>javac.exe</strong>（B4A/B4i/B4J）：指向 JDK 的 javac。</li>
+<li><strong>Additional Libraries（附加库）</strong>：建议使用独立目录（按 B4A/B4i/B4J/B4R/B4X 分子目录）。</li>
+<li><strong>Shared Modules（共享模块）</strong>：可选，存放跨项目共用模块。</li>
+</ul>
 <h4 id="sec-3-6-7-sdk-manager-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-7-sdk-manager-b4a">#</a>3.6.7 SDK Manager（B4A）</h4>
 <p>用于安装/更新 Android SDK 组件。注意：即使出现“Recommended”，也不要盲目安装，除非论坛/官方明确建议（按原文提醒）。</p>
 <h4 id="sec-3-6-8-jetifier-androidx-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-8-jetifier-androidx-b4a">#</a>3.6.8 Jetifier / AndroidX（B4A）</h4>
