@@ -1,0 +1,169 @@
+site:
+  title: B4X 手册简体中文
+  short_title: B4X 手册
+  description: B4X 官方手册（B4A、B4i、B4J、B4R）的简体中文 Markdown 与静态站点。
+  language: zh-CN
+  upstream: https://www.b4x.com/android/documentation.html
+  upstream_archive: https://www.b4x.com/android/files/Booklets.zip
+
+# 官方文档页的 12 本手册。order 为官方页面顺序，phase 为本仓库的翻译阶段。
+# status: published（已发布） / in-progress（进行中） / planned（计划中）
+guides:
+  - slug: getting-started
+    order: 1
+    phase: 3
+    title_zh: B4X 入门
+    title_en: B4X Getting Started
+    short_zh: 入门
+    description_zh: 介绍如何开始使用 B4A、B4i、B4J 和 B4R，包括安装、首个项目与基本工作流程。
+    pages: 241
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XGettingStarted.html
+    status: planned
+
+  - slug: b4x-language
+    order: 2
+    phase: 0
+    title_zh: B4X 语言
+    title_en: B4X Language
+    short_zh: 语言
+    description_zh: 讲解 B4X 通用语言，包括变量、类型、流程控制、子程序、事件、库、字符串、文件、集合与类模块。
+    pages: 159
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XLanguage.html
+    status: published
+    path: zh-CN/b4x-language/index.md
+    docx: B4X语言V2.5_简体.docx
+    pdf: B4X语言V2.5_简体.pdf
+
+  - slug: b4x-ide
+    order: 3
+    phase: 3
+    title_zh: B4X 集成开发环境
+    title_en: B4X IDE
+    short_zh: IDE
+    description_zh: 介绍 B4X IDE（集成开发环境）的界面、项目、模块、调试、库管理与工具。
+    pages: 145
+    edition: "2.6"
+    updated: "2025-04-22"
+    source_url: https://www.b4x.com/guides/B4XIDE.html
+    status: planned
+
+  - slug: b4x-visual-designer
+    order: 4
+    phase: 2
+    title_zh: B4X 可视化设计器
+    title_en: B4X Visual Designer
+    short_zh: 可视化设计器
+    description_zh: 介绍 B4A、B4i 和 B4J 的可视化设计器、布局、锚点、脚本与变体。
+    pages: 110
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XVisualDesigner.html
+    status: planned
+
+  - slug: b4x-custom-views
+    order: 5
+    phase: 2
+    title_zh: B4X 自定义视图
+    title_en: B4X Custom Views
+    short_zh: 自定义视图
+    description_zh: 讲解 B4A、B4i 和 B4J 中 CustomView 的创建、组合、事件与跨平台用法。
+    pages: 76
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XCustomViews.html
+    status: planned
+
+  - slug: b4xpages
+    order: 6
+    phase: 1
+    title_zh: B4XPages 跨平台项目
+    title_en: B4XPages - Cross Platform
+    short_zh: B4XPages
+    description_zh: 介绍如何使用 B4XPages 构建可在 B4A、B4i 和 B4J 之间共享代码的跨平台项目。
+    pages: 47
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XPagesCrossPlatformProjects.html
+    status: planned
+
+  - slug: b4x-graphics
+    order: 7
+    phase: 2
+    title_zh: B4X 图形
+    title_en: B4X Graphics
+    short_zh: 图形
+    description_zh: 介绍 B4A、B4i、B4J、XUI 和 BitmapCreator 中的图形绘制与图像处理。
+    pages: 75
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XGraphics.html
+    status: planned
+
+  - slug: xui
+    order: 8
+    phase: 1
+    title_zh: B4X XUI
+    title_en: B4X XUI
+    short_zh: XUI
+    description_zh: 讲解 XUI 库如何在 B4A、B4i 和 B4J 之间共享界面代码与常用视图。
+    pages: 53
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XXUI.html
+    status: planned
+
+  - slug: b4r-example-projects
+    order: 9
+    phase: 2
+    title_zh: B4R 示例项目
+    title_en: B4R Example Projects
+    short_zh: B4R 示例
+    description_zh: 通过若干完整的 B4R 示例项目介绍 Arduino 与 ESP8266 开发。
+    pages: 110
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4RExampleProjects.html
+    status: planned
+
+  - slug: help-tools
+    order: 10
+    phase: 1
+    title_zh: B4X 帮助工具
+    title_en: B4X Help Tools
+    short_zh: 帮助工具
+    description_zh: 汇总 B4X 的帮助资源、文档工具与查找 API 的方法。
+    pages: 32
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XHelpTools.html
+    status: planned
+
+  - slug: sqlite-database
+    order: 11
+    phase: 1
+    title_zh: B4X SQLite 数据库
+    title_en: B4X SQLite Database
+    short_zh: SQLite
+    description_zh: 介绍 B4X 中 SQLite 库的使用，包括查询、事务、游标与异步操作。
+    pages: 66
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XSQLiteDatabase.html
+    status: planned
+
+  - slug: javaobject-nativeobject
+    order: 12
+    phase: 1
+    title_zh: B4X JavaObject 与 NativeObject
+    title_en: B4X JavaObject-NativeObject
+    short_zh: JavaObject / NativeObject
+    description_zh: 介绍如何在 B4A、B4J 中使用 JavaObject，以及在 B4i 中使用 NativeObject 调用原生 API。
+    pages: 41
+    edition: "2.5"
+    updated: "2024-01"
+    source_url: https://www.b4x.com/guides/B4XJavaObject_NativeObject.html
+    status: planned

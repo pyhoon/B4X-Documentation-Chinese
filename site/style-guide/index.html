@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>翻译与排版风格指南 · B4X 手册简体中文</title>
+  <meta name="description" content="翻译范围、代码与界面标签格式、图片与表格处理、质量检查。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="page-doc" data-root="../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../glossary/index.html">术语表</a>
+    <a class="header-link" href="../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-planned">计划中</span></span></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item" href="../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item active" href="../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 1 / 12 本，约 159 / 1,155 页。</p><div class="mini-bar"><span style="width:14%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="sep">/</span><span aria-current="page">翻译与排版风格指南</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">项目文档</p>
+  <h1>翻译与排版风格指南</h1>
+  <p class="lead">翻译范围、代码与界面标签格式、图片与表格处理、质量检查。</p>
+</header>
+
+      <article class="doc-content">
+        <p>本指南适用于 B4X 官方手册的全部 12 本简体中文译文、Markdown 源文件以及生成的静态站点。翻译前先阅读 <a href="../glossary/index.html">术语表</a>；术语与风格冲突时，以术语表为准。</p>
+<h2 id="sec-1-翻译范围"><a aria-hidden="true" class="heading-anchor" href="#sec-1-翻译范围">#</a>1. 翻译范围</h2>
+<h3 id="sec-1-1-需要翻译"><a aria-hidden="true" class="heading-anchor" href="#sec-1-1-需要翻译">#</a>1.1 需要翻译</h3>
+<ul>
+<li>正文、标题、列表、表格内容、提示与警告。</li>
+<li>图注、图片替代文本（alt text）、示意图中的说明性文字（不修改图片本身）。</li>
+<li>代码中的说明性注释（<code>'</code> 之后的内容），前提是不改变代码结构。</li>
+<li>界面菜单路径中的界面标签，按第 3 节格式处理。</li>
+</ul>
+<h3 id="sec-1-2-保持原样"><a aria-hidden="true" class="heading-anchor" href="#sec-1-2-保持原样">#</a>1.2 保持原样</h3>
+<ul>
+<li>B4X 代码、关键字、类型、API、方法、属性、事件、库名。</li>
+<li>字符串字面量、文件名、路径、URL、版本号、版权声明。</li>
+<li>原始截图、示意图、图表。不得用重绘或机器翻译后的图片替换。</li>
+<li>论坛链接、帖子标题中的原始英文（如有中文标题可在正文中另译，但链接文字保留或附原文）。</li>
+</ul>
+<h3 id="sec-1-3-不增删内容"><a aria-hidden="true" class="heading-anchor" href="#sec-1-3-不增删内容">#</a>1.3 不增删内容</h3>
+<ul>
+<li>不省略原文段落、示例、表格行或警告。</li>
+<li>不自行补充原文没有的 API、版本结论或操作步骤。确需译者注时，使用引用块并以“译者注：”开头，且尽量少用。</li>
+<li>原文中的笔误或过时信息：先忠实翻译；明显影响理解的，可加简短译者注，不静默改写。</li>
+</ul>
+<h2 id="sec-2-标题与层级"><a aria-hidden="true" class="heading-anchor" href="#sec-2-标题与层级">#</a>2. 标题与层级</h2>
+<ul>
+<li>每本手册在 Markdown 中只使用一个一级标题（<code>#</code>），即书名，由文档头部与站点模板生成。</li>
+<li>原书章节标题从二级标题（<code>##</code>）开始，逐级对应原书层级。</li>
+<li>保留原书章节编号，例如 <code>## 2 变量与对象</code>、<code>### 2.3 声明变量</code>、<code>#### 2.3.1 简单变量</code>。</li>
+<li>标题中编号与标题文字之间保留一个空格；编号后的点号保持原样。</li>
+<li>平台限定语统一写法：<code>仅限 B4A</code>、<code>B4A / B4i / B4J</code>、<code>B4A、B4i 和 B4J</code>。不要写成 <code>仅限B4A</code>。</li>
+<li>标题中保留 API 名称原文，例如 <code>#### 4.13.4 B4A, B4J TextWriter</code>。</li>
+<li>不在标题末尾加句号（原书标题本身带句号的，如“9.4 新技术和新特点。”，可保留原标点）。</li>
+</ul>
+<h2 id="sec-3-界面标签与菜单路径"><a aria-hidden="true" class="heading-anchor" href="#sec-3-界面标签与菜单路径">#</a>3. 界面标签与菜单路径</h2>
+<ul>
+<li>中文界面标签首次出现时，在中文后括注英文原文：<code>库管理器 (Library Manager)</code>。</li>
+<li>菜单路径使用 <code>&gt;</code> 分隔，标签之间不留多余空格：<code>项目 (Project) &gt; 添加新模块 (Add New Module) &gt; 服务模块 (Service Module)</code>。</li>
+<li>同一本手册内，界面标签第二次及以后出现可只写中文，但表格、图注和独立步骤中为清晰起见可重复附英文。</li>
+<li>不在代码格式中写界面标签。菜单路径属于正文，不用反引号包裹整条路径。</li>
+<li>如果原文只给出英文标签而没有说明其所属菜单，译文首次出现时仍附英文，不臆造菜单路径。</li>
+</ul>
+<h2 id="sec-4-代码与代码块"><a aria-hidden="true" class="heading-anchor" href="#sec-4-代码与代码块">#</a>4. 代码与代码块</h2>
+<h3 id="sec-4-1-代码块"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-代码块">#</a>4.1 代码块</h3>
+<ul>
+<li>
+<p>使用围栏代码块，语言标记为 <code>b4x</code>：</p>
+<pre class="code-pre"><code class="language-markdown">```b4x
+Sub Example
+    Log("Hello")
+End Sub
+```</code></pre>
+</li>
+<li>
+<p>代码内容逐字符保留，包括大小写、缩进、空行与注释符号。</p>
+</li>
+<li>
+<p>不在代码块内翻译关键字、变量名、API 名称或字符串字面量。</p>
+</li>
+<li>
+<p>代码注释译为中文；保留 <code>'</code> 注释符号，注释与代码之间保留一个空格或原对齐方式。</p>
+</li>
+<li>
+<p>不在同一代码块中混入正文说明。原译稿中因排版原因与代码行合并的中文说明，应移到代码块外的正文，或作为 <code>'</code> 注释保留在代码块内。</p>
+</li>
+<li>
+<p>超长代码行不强制折行；站点 CSS 提供横向滚动。确需折行时使用续行符或按 B4X 语法处理，不随意在字符串中间断行。</p>
+</li>
+</ul>
+<h3 id="sec-4-2-行内代码"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-行内代码">#</a>4.2 行内代码</h3>
+<ul>
+<li>正文中的关键字、函数名、类型名、属性名、事件名、文件名、路径片段、表达式使用反引号，例如 <code>`Wait For`</code>、<code>`Process_Globals`</code>、<code>`File.DirInternal`</code>。</li>
+<li>中文标点放在反引号外，例如“使用 <code>Wait For</code> 等待事件。”，不要把句号写进反引号。</li>
+<li>产品名（B4A、B4i、B4J、B4R、B4X、B4XPages、XUI）在正文中通常不用反引号；作为代码标识符出现时使用反引号。</li>
+<li>不要用反引号包裹整句中文。</li>
+</ul>
+<h3 id="sec-4-3-代码注释与代码中的中文"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-代码注释与代码中的中文">#</a>4.3 代码注释与代码中的中文</h3>
+<ul>
+<li>注释翻译后应保持原意，不添加原文没有的技术判断。</li>
+<li>行尾注释使用 <code>' 中文注释</code> 格式；整行注释使用 <code>' 中文注释</code>。</li>
+<li>字符串字面量中的中文（例如示例消息）保持原文；如果原文是英文，不擅自改成中文，除非该示例本身就在演示本地化。</li>
+<li>代码中的变量名、过程名不翻译，即使其含义在正文中被解释。</li>
+</ul>
+<h2 id="sec-5-正文与标点"><a aria-hidden="true" class="heading-anchor" href="#sec-5-正文与标点">#</a>5. 正文与标点</h2>
+<ul>
+<li>使用简体中文、全角中文标点（，。；：！？、）和中文引号（“”‘’）。</li>
+<li>中文与英文、数字、代码标识符之间保留一个半角空格，例如“使用 <code>SQL</code> 库”“B4A 12.80”“共 159 页”。中文标点两侧不加空格。</li>
+<li>英文缩写首次出现时给出中文和英文，例如“集成开发环境 (IDE)”；后续可直接用 IDE。</li>
+<li>列表项以完整句子为主时，句末加句号；并列短语可不加，但同一列表内保持一致。</li>
+<li>不使用机器翻译式的生硬长句；在不改变技术含义的前提下按中文语序重组。</li>
+<li>保留原文的强调层级（粗体、斜体），但不滥用粗体。</li>
+<li>原文的“Note”“Important”“Warning”等提示，可译为“注意”“重要”“警告”，并使用引用块或提示块突出显示。</li>
+<li>表格单元格内的多行内容用 <code>&lt;br&gt;</code> 表示；表头保持简短。</li>
+</ul>
+<h2 id="sec-6-图片-图注与替代文本"><a aria-hidden="true" class="heading-anchor" href="#sec-6-图片-图注与替代文本">#</a>6. 图片、图注与替代文本</h2>
+<ul>
+<li>图片存放在每本手册目录下的 <code>images/</code> 中，使用相对路径引用：<code>![替代文本](images/fig-001.png)</code>。</li>
+<li>替代文本使用中文，优先写“图的主题 + 示意图/截图”，例如“B4A 附加库文件夹设置界面”。不要所有图片都只写“示意图”。</li>
+<li>原文有图注时翻译图注并放在图片下方；没有图注时不凭空添加。</li>
+<li>保留原始截图和示意图的像素内容。仅当原图为 EMF/WMF 等网页不便显示的格式时，可转换为 PNG，并裁去多余白边，不改变图内内容。</li>
+<li>不在图片上叠加翻译文字；站点提供图片放大查看即可。</li>
+<li>小尺寸装饰图标（如标题前的图标）在 Markdown 中不单独输出，避免干扰阅读。</li>
+</ul>
+<h2 id="sec-7-表格"><a aria-hidden="true" class="heading-anchor" href="#sec-7-表格">#</a>7. 表格</h2>
+<ul>
+<li>表格内容全部翻译，代码、API 名称和平台名保持原样。</li>
+<li>表头与数据行对应关系不变；合并单元格用 <code>colspan</code> / <code>rowspan</code> 保留。</li>
+<li>用绿色背景表示“支持/是”的表格，在 Markdown/HTML 中统一转换为 <code>✓</code>，并在表头或表前说明“✓ 表示支持”。</li>
+<li>表格过宽时由站点提供横向滚动，不删除列。</li>
+<li>单元格为空时保留空单元格，不擅自补“无”或“—”。</li>
+</ul>
+<h2 id="sec-8-链接与交叉引用"><a aria-hidden="true" class="heading-anchor" href="#sec-8-链接与交叉引用">#</a>8. 链接与交叉引用</h2>
+<ul>
+<li>站内链接使用相对路径，例如 <code>../xui/index.md</code> 或 <code>../xui/</code>；构建后应指向对应页面。</li>
+<li>指向其他手册的链接，若目标尚未翻译，可保留官方英文链接并在文字中标注“英文”。</li>
+<li>外部链接保留原始 URL；链接文字翻译为中文，论坛帖子标题可保留英文原名或“中文译名（英文原名）”。</li>
+<li>不修改 URL 中的参数、锚点与帖子编号。</li>
+<li>图片链接使用相对路径，不使用本机绝对路径。</li>
+</ul>
+<h2 id="sec-9-markdown-文件结构"><a aria-hidden="true" class="heading-anchor" href="#sec-9-markdown-文件结构">#</a>9. Markdown 文件结构</h2>
+<p>每本手册的 <code>index.md</code> 以 YAML 头信息开始：</p>
+<pre class="code-pre"><code class="language-yaml">---
+title: "B4X 语言"
+description: "B4X 语言（B4X 手册简体中文版）"
+source_title: "B4X Language"
+source_edition: "2.5"
+source_updated: "2024-01"
+source_url: "https://www.b4x.com/guides/B4XLanguage.html"
+source_pdf: "https://www.b4x.com/android/files/Booklets.zip"
+translation_status: "published"
+---</code></pre>
+<ul>
+<li><code>title</code>、<code>description</code> 用中文；<code>source_title</code>、版本、日期、URL 保持原文。</li>
+<li><code>translation_status</code> 取值：<code>pilot</code>（试点）、<code>in-progress</code>（翻译中）、<code>review</code>（校对中）、<code>published</code>（已发布）。</li>
+<li>头信息之后是书名一级标题、来源与版本说明块，然后进入正文。</li>
+<li>不在 Markdown 中写站点导航、侧栏或页脚；这些由 <code>scripts/build_site.py</code> 生成。</li>
+</ul>
+<h2 id="sec-10-术语一致性"><a aria-hidden="true" class="heading-anchor" href="#sec-10-术语一致性">#</a>10. 术语一致性</h2>
+<ul>
+<li>翻译前先查 <a href="../glossary/index.html">术语表</a>。</li>
+<li>同一本手册内，同一英文术语只使用一个中文主译名；首次出现附英文，后续保持一致。</li>
+<li>新术语先加入术语表，再在译文中使用；不要在多本手册中各自造词。</li>
+<li>代码标识符即使与术语表中文名相同，也不翻译；例如 <code>Map</code> 在代码中始终是 <code>Map</code>，正文可写“映射 (Map)”。</li>
+</ul>
+<h2 id="sec-11-质量检查"><a aria-hidden="true" class="heading-anchor" href="#sec-11-质量检查">#</a>11. 质量检查</h2>
+<p>提交每本手册的译文前，运行：</p>
+<pre class="code-pre"><code class="language-bash">python3 scripts/check_translation.py
+python3 scripts/check_links.py
+python3 scripts/build_site.py</code></pre>
+<p>检查项包括：</p>
+<ul>
+<li>是否保留了全部章节标题和章节编号。</li>
+<li>是否存在未翻译的大段英文正文（代码、API、URL、版本说明除外）。</li>
+<li>代码围栏是否配对，代码块语言标记是否为 <code>b4x</code>。</li>
+<li>图片引用是否存在，图片文件是否缺失。</li>
+<li>站内链接与外部链接是否可解析。</li>
+<li>术语是否与术语表一致，平台限定语和界面标签格式是否符合本指南。</li>
+<li>每本手册的 <code>sources.yml</code> 元数据是否完整。</li>
+</ul>
+<h2 id="sec-12-现有译稿的处理原则"><a aria-hidden="true" class="heading-anchor" href="#sec-12-现有译稿的处理原则">#</a>12. 现有译稿的处理原则</h2>
+<p>《B4X 语言 V2.5 简体》是现有完整译稿，作为第 0 阶段试点直接整理为 Markdown，不重新翻译整本手册。整理时：</p>
+<ul>
+<li>保留原译文字句，修正明显的转换错误（如标题层级、代码与正文混排、图标残留、表格结构）。</li>
+<li>原译稿中不一致的术语、界面标签和标点，先记录、不批量改写；待专项校订时按本指南统一。</li>
+<li>代码行中混入的中文说明，优先转为 <code>'</code> 注释或移到正文；不改变代码逻辑。</li>
+<li>原译稿缺少的章节标题编号，从目录中恢复。</li>
+<li>整理后的 Markdown 作为后续 11 本手册的结构与风格参照。</li>
+</ul>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>相关文档</h2>
+  <p>本页是 B4X 手册简体中文项目的共享规范，适用于全部 12 本手册。查看 <a href="../glossary/index.html">术语表</a>、<a href="../style-guide/index.html">翻译与排版风格指南</a> 或 <a href="../sources.yml">手册源信息</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../index.html"><span class="dir">← 返回</span>首页</a>
+  <a class="next" href="../glossary/index.html"><span class="dir">项目文档 →</span>术语表</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-翻译范围">1. 翻译范围</a><ul><li class="toc-l3"><a href="#sec-1-1-需要翻译">1.1 需要翻译</a></li><li class="toc-l3"><a href="#sec-1-2-保持原样">1.2 保持原样</a></li><li class="toc-l3"><a href="#sec-1-3-不增删内容">1.3 不增删内容</a></li></ul></li><li class="toc-l2"><a href="#sec-2-标题与层级">2. 标题与层级</a></li><li class="toc-l2"><a href="#sec-3-界面标签与菜单路径">3. 界面标签与菜单路径</a></li><li class="toc-l2"><a href="#sec-4-代码与代码块">4. 代码与代码块</a><ul><li class="toc-l3"><a href="#sec-4-1-代码块">4.1 代码块</a></li><li class="toc-l3"><a href="#sec-4-2-行内代码">4.2 行内代码</a></li><li class="toc-l3"><a href="#sec-4-3-代码注释与代码中的中文">4.3 代码注释与代码中的中文</a></li></ul></li><li class="toc-l2"><a href="#sec-5-正文与标点">5. 正文与标点</a></li><li class="toc-l2"><a href="#sec-6-图片-图注与替代文本">6. 图片、图注与替代文本</a></li><li class="toc-l2"><a href="#sec-7-表格">7. 表格</a></li><li class="toc-l2"><a href="#sec-8-链接与交叉引用">8. 链接与交叉引用</a></li><li class="toc-l2"><a href="#sec-9-markdown-文件结构">9. Markdown 文件结构</a></li><li class="toc-l2"><a href="#sec-10-术语一致性">10. 术语一致性</a></li><li class="toc-l2"><a href="#sec-11-质量检查">11. 质量检查</a></li><li class="toc-l2"><a href="#sec-12-现有译稿的处理原则">12. 现有译稿的处理原则</a></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

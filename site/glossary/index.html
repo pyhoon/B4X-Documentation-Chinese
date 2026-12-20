@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>术语表 · B4X 手册简体中文</title>
+  <meta name="description" content="12 本 B4X 手册统一使用的中英文术语与界面标签对照。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="page-doc" data-root="../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../glossary/index.html">术语表</a>
+    <a class="header-link" href="../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-planned">计划中</span></span></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item active" href="../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item" href="../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 1 / 12 本，约 159 / 1,155 页。</p><div class="mini-bar"><span style="width:14%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="sep">/</span><span aria-current="page">术语表</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">项目文档</p>
+  <h1>术语表</h1>
+  <p class="lead">12 本 B4X 手册统一使用的中英文术语与界面标签对照。</p>
+</header>
+
+      <article class="doc-content">
+        <p>本术语表是 12 本 B4X 手册简体中文版的统一用词依据。翻译时优先沿用《B4X 语言 V2.5 简体》已有译法；如确需调整，请同时更新本表和对应译文。</p>
+<h2 id="通用规则"><a aria-hidden="true" class="heading-anchor" href="#通用规则">#</a>通用规则</h2>
+<ul>
+<li><strong>B4X 产品名不翻译</strong>：B4A、B4i、B4J、B4R、B4X、B4XPages、B4Xlib、XUI、B4XView、B4XTable 等保持原样。</li>
+<li><strong>代码与 API 不翻译</strong>：关键字、类型名、方法名、属性名、事件名、库名、文件名、路径、URL、字符串字面量保持英文原样。</li>
+<li><strong>界面文字</strong>：菜单、按钮、选项卡、对话框等界面标签使用中文；首次出现时在中文后用括号附英文原文，例如 <code>项目 (Project) &gt; 新建 (New)</code>。后续重复出现可只用中文。</li>
+<li><strong>平台限定语</strong>：<code>仅限 B4A</code>、<code>B4A / B4i / B4J</code>、<code>B4A, B4i, B4J</code> 等表达中的平台名保持英文。</li>
+<li><strong>代码注释</strong>：示例代码中的说明性注释译为中文；代码本身不译。保留原有 <code>'</code> 注释符号。</li>
+<li><strong>截图与图表</strong>：保留原始截图和示意图，不重绘、不替换；仅翻译图注、正文引用与替代文本。</li>
+</ul>
+<h2 id="核心术语"><a aria-hidden="true" class="heading-anchor" href="#核心术语">#</a>核心术语</h2>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>英文</th>
+<th>推荐中文</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B4X</td>
+<td>B4X</td>
+<td>统称 B4A、B4i、B4J、B4R 及其共享语言与工具，不翻译</td>
+</tr>
+<tr>
+<td>B4A</td>
+<td>B4A</td>
+<td>Android 开发工具</td>
+</tr>
+<tr>
+<td>B4i</td>
+<td>B4i</td>
+<td>iOS 开发工具</td>
+</tr>
+<tr>
+<td>B4J</td>
+<td>B4J</td>
+<td>Java / 桌面 / 服务器开发工具</td>
+</tr>
+<tr>
+<td>B4R</td>
+<td>B4R</td>
+<td>Arduino / ESP8266 开发工具</td>
+</tr>
+<tr>
+<td>B4XPages</td>
+<td>B4XPages</td>
+<td>跨平台页面框架，不翻译</td>
+</tr>
+<tr>
+<td>XUI</td>
+<td>XUI</td>
+<td>跨平台界面库，不翻译</td>
+</tr>
+<tr>
+<td>B4XView</td>
+<td>B4XView</td>
+<td>XUI 提供的跨平台视图接口，不翻译</td>
+</tr>
+<tr>
+<td>CustomView</td>
+<td>自定义视图 (CustomView)</td>
+<td>首次出现附英文，后续可用“自定义视图”</td>
+</tr>
+<tr>
+<td>Visual Designer</td>
+<td>可视化设计器 (Visual Designer)</td>
+<td>首次出现附英文</td>
+</tr>
+<tr>
+<td>IDE</td>
+<td>集成开发环境 (IDE)</td>
+<td>首次出现附英文，后续可用 IDE</td>
+</tr>
+<tr>
+<td>project</td>
+<td>项目 (Project)</td>
+<td>界面菜单路径中首次出现附英文</td>
+</tr>
+<tr>
+<td>module</td>
+<td>模块 (Module)</td>
+<td>如活动模块、服务模块、类模块、代码模块</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>活动 (Activity)</td>
+<td>B4A 界面组件；代码中的 <code>Activity</code> 不翻译</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>服务 (Service)</td>
+<td>B4A 后台组件</td>
+</tr>
+<tr>
+<td>Starter Service</td>
+<td>启动服务 (Starter Service)</td>
+<td>B4A 程序入口服务</td>
+</tr>
+<tr>
+<td>Class module</td>
+<td>类模块 (Class module)</td>
+<td>代码模块的一种</td>
+</tr>
+<tr>
+<td>Code module</td>
+<td>代码模块 (Code module)</td>
+<td>普通代码模块</td>
+</tr>
+<tr>
+<td>view</td>
+<td>视图 (View)</td>
+<td>B4A / B4i 的界面对象；代码中的 <code>View</code> 不翻译</td>
+</tr>
+<tr>
+<td>node</td>
+<td>节点 (Node)</td>
+<td>B4J 的界面对象；代码中的 <code>Node</code> 不翻译</td>
+</tr>
+<tr>
+<td>layout</td>
+<td>布局 (Layout)</td>
+<td>可视化设计器生成的界面文件</td>
+</tr>
+<tr>
+<td>event</td>
+<td>事件 (Event)</td>
+<td>如 <code>Click</code>、<code>TextChanged</code></td>
+</tr>
+<tr>
+<td>event routine</td>
+<td>事件例程 (Event routine)</td>
+<td>响应事件的 <code>Sub</code></td>
+</tr>
+<tr>
+<td>sub / subroutine</td>
+<td>子程序 (Sub)</td>
+<td>代码中的 <code>Sub</code> 不翻译</td>
+</tr>
+<tr>
+<td>resumable sub</td>
+<td>可恢复子程序 (Resumable Sub)</td>
+<td>使用 <code>Wait For</code> 或 <code>Sleep</code> 的子程序</td>
+</tr>
+<tr>
+<td>parameter / argument</td>
+<td>参数 (Parameter / Argument)</td>
+<td>视语境使用，保持全篇一致</td>
+</tr>
+<tr>
+<td>return value</td>
+<td>返回值 (Return value)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>scope</td>
+<td>作用域 (Scope)</td>
+<td>变量的可见范围</td>
+</tr>
+<tr>
+<td>variable</td>
+<td>变量 (Variable)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>constant</td>
+<td>常量 (Constant)</td>
+<td>代码中的 <code>Const</code> 不翻译</td>
+</tr>
+<tr>
+<td>array</td>
+<td>数组 (Array)</td>
+<td>代码中的 <code>Array</code> 不翻译</td>
+</tr>
+<tr>
+<td>list</td>
+<td>列表 (List)</td>
+<td>代码中的 <code>List</code> 不翻译</td>
+</tr>
+<tr>
+<td>map</td>
+<td>映射 / 地图 (Map)</td>
+<td>现有译稿多用“地图”；正式文档建议首次写“映射 (Map)”，并保持单本手册内一致</td>
+</tr>
+<tr>
+<td>collection</td>
+<td>集合 (Collection)</td>
+<td>指 List、Map 等</td>
+</tr>
+<tr>
+<td>type</td>
+<td>类型 (Type)</td>
+<td>代码中的 <code>Type</code> 声明不翻译</td>
+</tr>
+<tr>
+<td>object</td>
+<td>对象 (Object)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>primitive type</td>
+<td>基元类型 (Primitive type)</td>
+<td>也作“原始类型”；同一手册内统一</td>
+</tr>
+<tr>
+<td>non-primitive type</td>
+<td>非基元类型 (Non-primitive type)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>library</td>
+<td>库 (Library)</td>
+<td>如 <code>SQL</code> 库、<code>XUI</code> 库</td>
+</tr>
+<tr>
+<td>additional library</td>
+<td>附加库 (Additional Library)</td>
+<td>附加库文件夹中的库</td>
+</tr>
+<tr>
+<td>b4xlib</td>
+<td>b4xlib 库</td>
+<td>B4X 库文件格式，不翻译</td>
+</tr>
+<tr>
+<td>reference</td>
+<td>引用 (Reference)</td>
+<td>如“缺少库引用”</td>
+</tr>
+<tr>
+<td>expression</td>
+<td>表达式 (Expression)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>operator</td>
+<td>运算符 (Operator)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>precedence</td>
+<td>优先级 (Precedence)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>boolean expression</td>
+<td>布尔表达式 (Boolean expression)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>short-circuit evaluation</td>
+<td>短路求值 (Short-circuit evaluation)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>inline conditional</td>
+<td>内联条件 (Inline If)</td>
+<td>指 <code>IIf</code></td>
+</tr>
+<tr>
+<td>loop</td>
+<td>循环 (Loop)</td>
+<td>如 <code>For</code>、<code>Do While</code></td>
+</tr>
+<tr>
+<td>iteration</td>
+<td>迭代 (Iteration)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>string literal</td>
+<td>字符串字面量 (String literal)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>smart string literal</td>
+<td>智能字符串字面量 (Smart String Literal)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>string interpolation</td>
+<td>字符串插值 (String interpolation)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>string builder</td>
+<td>字符串生成器 (StringBuilder)</td>
+<td>代码中的 <code>StringBuilder</code> 不翻译</td>
+</tr>
+<tr>
+<td>character sequence</td>
+<td>字符序列 (CharSequence)</td>
+<td>代码中的 <code>CharSequence</code> 不翻译</td>
+</tr>
+<tr>
+<td>regex</td>
+<td>正则表达式 (Regular Expression)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>database</td>
+<td>数据库 (Database)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>query</td>
+<td>查询 (Query)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>transaction</td>
+<td>事务 (Transaction)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>cursor</td>
+<td>游标 (Cursor)</td>
+<td>代码中的 <code>Cursor</code> 不翻译</td>
+</tr>
+<tr>
+<td>result set</td>
+<td>结果集 (ResultSet)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>prepared statement</td>
+<td>预编译语句 (Prepared Statement)</td>
+<td>参数化查询相关</td>
+</tr>
+<tr>
+<td>parameterized query</td>
+<td>参数化查询 (Parameterized Query)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>asynchronous / async</td>
+<td>异步 (Asynchronous)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>thread</td>
+<td>线程 (Thread)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>main thread</td>
+<td>主线程 (Main thread)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>用户界面 (UI)</td>
+<td>首次出现附英文</td>
+</tr>
+<tr>
+<td>background</td>
+<td>后台 (Background)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>debug / release mode</td>
+<td>调试模式 (Debug mode) / 发布模式 (Release mode)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>breakpoint</td>
+<td>断点 (Breakpoint)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>stack trace</td>
+<td>堆栈跟踪 (Stack trace)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>exception</td>
+<td>异常 (Exception)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>error message</td>
+<td>错误消息 (Error message)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>警告 (Warning)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>deprecated</td>
+<td>已弃用 (Deprecated)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>code snippet</td>
+<td>代码片段 (Code Snippet)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>code smell</td>
+<td>代码异味 (Code Smell)</td>
+<td>保留原文标题中的引号风格</td>
+</tr>
+<tr>
+<td>bitmap</td>
+<td>位图 (Bitmap)</td>
+<td>代码中的 <code>Bitmap</code> 不翻译</td>
+</tr>
+<tr>
+<td>canvas</td>
+<td>画布 (Canvas)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>image view</td>
+<td>图像视图 (ImageView)</td>
+<td>代码中的 <code>ImageView</code> 不翻译</td>
+</tr>
+<tr>
+<td>panel</td>
+<td>面板 (Panel)</td>
+<td>代码中的 <code>Panel</code> 不翻译</td>
+</tr>
+<tr>
+<td>button</td>
+<td>按钮 (Button)</td>
+<td>代码中的 <code>Button</code> 不翻译</td>
+</tr>
+<tr>
+<td>label</td>
+<td>标签 (Label)</td>
+<td>代码中的 <code>Label</code> 不翻译</td>
+</tr>
+<tr>
+<td>text field</td>
+<td>文本框 (TextField)</td>
+<td>B4J 对应 <code>TextField</code>；B4A / B4i 常见 <code>EditText</code></td>
+</tr>
+<tr>
+<td>dialog</td>
+<td>对话框 (Dialog)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>layout variant</td>
+<td>布局变体 (Layout Variant)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>anchor</td>
+<td>锚点 (Anchor)</td>
+<td>可视化设计器中的布局机制</td>
+</tr>
+<tr>
+<td>designer script</td>
+<td>设计器脚本 (Designer Script)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>JSON / XML</td>
+<td>JSON / XML</td>
+<td>不翻译</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>SQL</td>
+<td>不翻译</td>
+</tr>
+<tr>
+<td>JavaObject / NativeObject</td>
+<td>JavaObject / NativeObject</td>
+<td>不翻译</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="界面标签常用对照"><a aria-hidden="true" class="heading-anchor" href="#界面标签常用对照">#</a>界面标签常用对照</h2>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td>文件 (File)</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>编辑 (Edit)</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>项目 (Project)</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>工具 (Tools)</td>
+</tr>
+<tr>
+<td>Window</td>
+<td>窗口 (Window)</td>
+</tr>
+<tr>
+<td>Help</td>
+<td>帮助 (Help)</td>
+</tr>
+<tr>
+<td>New</td>
+<td>新建 (New)</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>打开 (Open)</td>
+</tr>
+<tr>
+<td>Save</td>
+<td>保存 (Save)</td>
+</tr>
+<tr>
+<td>Save As</td>
+<td>另存为 (Save As)</td>
+</tr>
+<tr>
+<td>Add New Module</td>
+<td>添加新模块 (Add New Module)</td>
+</tr>
+<tr>
+<td>Add Existing Modules</td>
+<td>添加现有模块 (Add Existing Modules)</td>
+</tr>
+<tr>
+<td>Libraries</td>
+<td>库 (Libraries)</td>
+</tr>
+<tr>
+<td>Library Manager</td>
+<td>库管理器 (Library Manager)</td>
+</tr>
+<tr>
+<td>Compile &amp; Run</td>
+<td>编译并运行 (Compile &amp; Run)</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>调试 (Debug)</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>发布 (Release)</td>
+</tr>
+<tr>
+<td>Designer</td>
+<td>设计器 (Designer)</td>
+</tr>
+<tr>
+<td>Generate Members</td>
+<td>生成成员 (Generate Members)</td>
+</tr>
+<tr>
+<td>Find All References</td>
+<td>查找所有引用 (Find All References)</td>
+</tr>
+<tr>
+<td>Quick Search</td>
+<td>快速搜索 (Quick Search)</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>日志 (Logs)</td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td>选项卡 (Tabs)</td>
+</tr>
+<tr>
+<td>OK</td>
+<td>确定 (OK)</td>
+</tr>
+<tr>
+<td>Cancel</td>
+<td>取消 (Cancel)</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>是 (Yes)</td>
+</tr>
+<tr>
+<td>No</td>
+<td>否 (No)</td>
+</tr>
+<tr>
+<td>Close</td>
+<td>关闭 (Close)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="source-note">
+<p>说明：现有《B4X 语言 V2.5 简体》译稿中的界面标签译法并不完全统一。新译稿和后续校订统一采用上表；旧译稿在整理为 Markdown 时尽量保留原译，待专项校对时按本表统一。</p>
+</blockquote>
+<h2 id="不作为术语翻译的内容"><a aria-hidden="true" class="heading-anchor" href="#不作为术语翻译的内容">#</a>不作为术语翻译的内容</h2>
+<p>以下内容一律保持原样，不放入代码格式之外做“意译”：</p>
+<ul>
+<li>B4X 代码、关键字、内置函数、类型名、事件名、库名。</li>
+<li>文件名、文件夹名、路径、注册表项、命令行参数。</li>
+<li>URL、论坛链接、帖子编号。</li>
+<li>截图中的原始界面文字（截图本身不修改）。</li>
+<li>版本号、日期、版权声明与作者署名。</li>
+</ul>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>相关文档</h2>
+  <p>本页是 B4X 手册简体中文项目的共享规范，适用于全部 12 本手册。查看 <a href="../glossary/index.html">术语表</a>、<a href="../style-guide/index.html">翻译与排版风格指南</a> 或 <a href="../sources.yml">手册源信息</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../index.html"><span class="dir">← 返回</span>首页</a>
+  <a class="next" href="../glossary/index.html"><span class="dir">项目文档 →</span>术语表</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#通用规则">通用规则</a></li><li class="toc-l2"><a href="#核心术语">核心术语</a></li><li class="toc-l2"><a href="#界面标签常用对照">界面标签常用对照</a></li><li class="toc-l2"><a href="#不作为术语翻译的内容">不作为术语翻译的内容</a></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
