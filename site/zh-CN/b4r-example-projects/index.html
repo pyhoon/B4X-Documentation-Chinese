@@ -267,7 +267,25 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    pinLEDYellow.<span class="tok-f">Initialize</span>(<span class="tok-n">8</span>, pinLEDYellow.MODE_OUTPUT)
    pinLEDRed.<span class="tok-f">Initialize</span>(<span class="tok-n">9</span>, pinLEDRed.MODE_OUTPUT)
 <span class="tok-k">End Sub</span></code></pre>
-<p>按钮按下后启停交通灯定时器；<code>TimerGreenRed_Tick</code>/<code>TimerYellow_Tick</code> 负责切换灯色（详见原书源码）。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> TimerGreenRed_Tick
+   <span class="tok-k">If</span> LightGreen = <span class="tok-k">True</span> <span class="tok-k">Then</span>
+      TimerYellow.Enabled = <span class="tok-k">True</span>
+      pinLEDGreen.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">False</span>)
+      pinLEDYellow.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)
+      LightGreen = <span class="tok-k">False</span>
+   <span class="tok-k">Else</span>
+      pinLEDRed.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">False</span>)
+      pinLEDGreen.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)
+      LightGreen = <span class="tok-k">True</span>
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> TimerYellow_Tick
+   pinLEDYellow.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">False</span>)
+   pinLEDRed.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)
+   TimerYellow.Enabled = <span class="tok-k">False</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p>按钮按下后启停交通灯定时器；黄灯由 <code>TimerYellow</code> 控制短暂亮起后切换到红灯。</p>
 <h3 id="sec-5-2-lightdimmer-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-lightdimmer-b4r">#</a>5.2 LightDimmer.b4r</h3>
 <p>用按钮开关调光状态，用电位器读取模拟值并通过 PWM 调节 LED 亮度。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals

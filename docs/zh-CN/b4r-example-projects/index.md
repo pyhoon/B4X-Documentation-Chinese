@@ -314,7 +314,28 @@ Private Sub AppStart
 End Sub
 ```
 
-按钮按下后启停交通灯定时器；`TimerGreenRed_Tick`/`TimerYellow_Tick` 负责切换灯色（详见原书源码）。
+```b4x
+Private Sub TimerGreenRed_Tick
+   If LightGreen = True Then
+      TimerYellow.Enabled = True
+      pinLEDGreen.DigitalWrite(False)
+      pinLEDYellow.DigitalWrite(True)
+      LightGreen = False
+   Else
+      pinLEDRed.DigitalWrite(False)
+      pinLEDGreen.DigitalWrite(True)
+      LightGreen = True
+   End If
+End Sub
+
+Private Sub TimerYellow_Tick
+   pinLEDYellow.DigitalWrite(False)
+   pinLEDRed.DigitalWrite(True)
+   TimerYellow.Enabled = False
+End Sub
+```
+
+按钮按下后启停交通灯定时器；黄灯由 `TimerYellow` 控制短暂亮起后切换到红灯。
 
 ### 5.2 LightDimmer.b4r
 
