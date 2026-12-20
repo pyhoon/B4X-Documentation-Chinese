@@ -154,9 +154,10 @@ guides:
     description_zh: 介绍 B4X 中 SQLite 库的使用，包括查询、事务、游标与异步操作。
     pages: 66
     edition: "2.5"
-    updated: "2024-01"
+    updated: "2024-05"
     source_url: https://www.b4x.com/guides/B4XSQLiteDatabase.html
-    status: planned
+    status: published
+    path: zh-CN/sqlite-database/index.md
 
   - slug: javaobject-nativeobject
     order: 12
