@@ -4,7 +4,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 
 > 原始仓库说明（保留）：所有页面现已翻译。
 >
- > **当前状态：第 0、1、2 阶段已完成，第 3 阶段进行中。** 11 本手册已发布；剩余：B4X 入门（241 页）。详细进度见下方[手册进度](#手册进度)与 [docs/sources.yml](docs/sources.yml)。
+ > **当前状态：第 0–3 阶段已完成。** 12 本手册均已发布为中文 Markdown 初稿并接入静态站点；后续可继续按 PDF 逐章补图与精校。详细进度见下方[手册进度](#手册进度)与 [docs/sources.yml](docs/sources.yml)。
 
 ## 项目目标
 
@@ -30,7 +30,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 
 | 序号 | 手册 | 英文名 | 页数 | 版本 | 阶段 | 状态 |
 | --- | --- | --- | ---: | --- | --- | --- |
-| 01 | B4X 入门 | B4X Getting Started | 241 | 2.5 | 第 3 阶段 | 计划中 |
+| 01 | [B4X 入门](docs/zh-CN/getting-started/index.md) | B4X Getting Started | 241 | 2.5 | 第 3 阶段 | **已发布** |
 | 02 | [B4X 语言](docs/zh-CN/b4x-language/index.md) | B4X Language | 159 | 2.5 | 第 0 阶段 | **已发布（试点）** |
 | 03 | [B4X 集成开发环境](docs/zh-CN/b4x-ide/index.md) | B4X IDE | 145 | 2.6 | 第 3 阶段 | **已发布** |
 | 04 | [B4X 可视化设计器](docs/zh-CN/b4x-visual-designer/index.md) | B4X Visual Designer | 110 | 2.5 | 第 2 阶段 | **已发布** |

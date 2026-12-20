@@ -18,9 +18,10 @@ guides:
     description_zh: 介绍如何开始使用 B4A、B4i、B4J 和 B4R，包括安装、首个项目与基本工作流程。
     pages: 241
     edition: "2.5"
-    updated: "2024-01"
+    updated: "2024-10"
     source_url: https://www.b4x.com/guides/B4XGettingStarted.html
-    status: planned
+    status: published
+    path: zh-CN/getting-started/index.md
 
   - slug: b4x-language
     order: 2

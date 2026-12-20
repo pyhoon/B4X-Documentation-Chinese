@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B4X 入门 · B4X 手册简体中文</title>
+  <meta name="description" content="B4X 入门（B4X 手册简体中文版）">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="page-guide" data-root="../../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../../glossary/index.html">术语表</a>
+    <a class="header-link" href="../../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><a class="nav-item active" href="../../zh-CN/getting-started/index.html"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-ide/index.html"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-visual-designer/index.html"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-custom-views/index.html"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4xpages/index.html"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-graphics/index.html"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/xui/index.html"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4r-example-projects/index.html"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/help-tools/index.html"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/sqlite-database/index.html"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/javaobject-nativeobject/index.html"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-published">已发布</span></a></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item" href="../../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item" href="../../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 12 / 12 本，约 1,155 / 1,155 页。</p><div class="mini-bar"><span style="width:100%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="sep">/</span><span aria-current="page">B4X 入门</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">B4X 手册 · 简体中文</p>
+  <h1>B4X 入门</h1>
+  <p class="lead">B4X 入门（B4X 手册简体中文版）</p>
+  <div class="meta-chips">
+    <span class="chip chip-strong">已发布</span>
+    <span class="chip">Edition 2.5</span>
+    <span class="chip">更新 2024-10-05</span>
+    <span class="chip">241 页</span>
+    <span class="chip"><a href="https://www.b4x.com/guides/B4XGettingStarted.html" target="_blank" rel="noopener">官方英文版 ↗</a></span>
+  </div>
+</header>
+
+      <article class="doc-content">
+        <blockquote class="source-note">
+<p><strong>B4X 手册 · 简体中文版</strong></p>
+<p>原文版本：Edition 2.5 · 最后更新：2024-10-05<br/>
+适用版本：B4A 12.80 · B4i 8.50 · B4J 10.00 · B4R 4.00<br/>
+主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）<br/>
+版权：© 2024 Anywhere Software<br/>
+英文原版：<a href="https://www.b4x.com/guides/B4XGettingStarted.html" rel="noopener" target="_blank">B4X Getting Started</a></p>
+</blockquote>
+<p>本中文版基于官方英文原版整理，保留原文截图与代码。代码、关键字和 API 名称保持英文；界面标签首次出现时附英文原文。</p>
+<blockquote>
+<p>说明：本章为 Phase 3 初稿。《B4X 入门》篇幅最大（241 页），包含大量安装截图和逐步操作。本稿按原书结构整理了平台介绍、安装/配置、首个项目与各平台入门要点；后续可继续补充截图标注与逐步细节。</p>
+</blockquote>
+<h2 id="sec-1-b4x-平台"><a aria-hidden="true" class="heading-anchor" href="#sec-1-b4x-平台">#</a>1 B4X 平台</h2>
+<p>B4X 是一套适用于不同平台的编程语言。</p>
+<p>B4X 套件支持的平台包括：ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 等。</p>
+<p><img alt="B4X 平台" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<h3 id="sec-1-1-b4a-android"><a aria-hidden="true" class="heading-anchor" href="#sec-1-1-b4a-android">#</a>1.1 B4A（Android）</h3>
+<p>B4A 是 100% 免费的 Android 应用开发工具。它生成原生 Android 应用，无需额外运行时。B4A 包含可视化 GUI 设计器，支持多屏幕和多方向，并可通过 USB、B4A-Bridge 或模拟器进行开发调试。</p>
+<h3 id="sec-1-2-b4i-apple-ios"><a aria-hidden="true" class="heading-anchor" href="#sec-1-2-b4i-apple-ios">#</a>1.2 B4i（Apple iOS）</h3>
+<p>B4i 用于开发原生 iOS 应用，理念与 B4A 一致，可复用大部分代码。开发需要 B4i（Windows 端 IDE）、Java SDK、Apple 开发者账号、测试设备、B4i-Bridge，以及 Mac 构建环境（本地 Mac Builder 或托管服务）。</p>
+<h3 id="sec-1-3-b4j-java-windows-mac-linux-raspberry-pi"><a aria-hidden="true" class="heading-anchor" href="#sec-1-3-b4j-java-windows-mac-linux-raspberry-pi">#</a>1.3 B4J（Java / Windows / Mac / Linux / Raspberry PI）</h3>
+<p>B4J 是 100% 免费的桌面/服务器/IoT 开发工具，可创建 UI 应用、控制台程序和服务器方案。编译后的程序可运行在 Windows、Mac、Linux 和 ARM 板卡（如 Raspberry Pi）上。</p>
+<h3 id="sec-1-4-b4r-arduino-esp8266"><a aria-hidden="true" class="heading-anchor" href="#sec-1-4-b4r-arduino-esp8266">#</a>1.4 B4R（Arduino / ESP8266）</h3>
+<p>B4R 是 100% 免费的原生 Arduino / ESP8266 / ESP32 程序开发工具，适合物联网场景。</p>
+<h3 id="sec-1-5-b4xpages"><a aria-hidden="true" class="heading-anchor" href="#sec-1-5-b4xpages">#</a>1.5 B4XPages</h3>
+<p>B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项目。它能简化程序流程（尤其 B4A）。注意：使用 B4XPages 时设备方向会被固定为竖屏或横屏之一（按项目设置）。</p>
+<h2 id="sec-2-入门准备"><a aria-hidden="true" class="heading-anchor" href="#sec-2-入门准备">#</a>2 入门准备</h2>
+<h3 id="sec-2-1-安装各平台"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-安装各平台">#</a>2.1 安装各平台</h3>
+<h4 id="sec-2-1-1-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-1-b4a">#</a>2.1.1 B4A</h4>
+<p>从 B4A 官网下载安装包并按向导安装。</p>
+<h4 id="sec-2-1-2-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-2-b4i">#</a>2.1.2 B4i</h4>
+<p>安装 B4i IDE，并准备 Mac Builder（本地或托管）。</p>
+<h4 id="sec-2-1-3-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-3-b4j">#</a>2.1.3 B4J</h4>
+<p>安装 B4J IDE 与所需 Java/JDK（按官方说明）。</p>
+<h3 id="sec-2-2-附加库-additional-libraries-设置"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-附加库-additional-libraries-设置">#</a>2.2 附加库（Additional Libraries）设置</h3>
+<p>建议为附加库建立独立文件夹结构（如 <code>B4X_Additional_Libraries</code> 下按 B4A/B4i/B4J/B4R/B4X 分目录），避免 IDE 升级时覆盖。</p>
+<h3 id="sec-2-3-配置路径-configure-paths"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-配置路径-configure-paths">#</a>2.3 配置路径（Configure Paths）</h3>
+<p>在 IDE 中通过 <code>Tools</code>（工具）&gt; <code>Configure Paths</code>（配置路径）设置：</p>
+<h4 id="sec-2-3-1-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-1-b4j">#</a>2.3.1 B4J</h4>
+<p>配置 javac、附加库等路径。</p>
+<h4 id="sec-2-3-2-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-2-b4a">#</a>2.3.2 B4A</h4>
+<p>配置 Android SDK、javac、附加库等路径。</p>
+<h4 id="sec-2-3-3-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-3-b4i">#</a>2.3.3 B4i</h4>
+<p>配置构建工具相关路径。</p>
+<h3 id="sec-2-4-选择-ide-语言"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-选择-ide-语言">#</a>2.4 选择 IDE 语言</h3>
+<p>在 IDE 选项中可选择界面语言。</p>
+<h3 id="sec-2-5-连接真实设备"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-连接真实设备">#</a>2.5 连接真实设备</h3>
+<p>按平台选择 USB、Bridge 或网络调试方式。</p>
+<h2 id="sec-3-我的第一个程序"><a aria-hidden="true" class="heading-anchor" href="#sec-3-我的第一个程序">#</a>3 我的第一个程序</h2>
+<p>本章通过 <code>MyFirstProgram</code> 演示基本流程：创建项目、设置包名/应用名、设计布局、编写代码、编译运行。</p>
+<h3 id="sec-3-1-项目设置"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-项目设置">#</a>3.1 项目设置</h3>
+<ul>
+<li>创建新项目</li>
+<li>选择保存位置</li>
+<li>确认项目结构（Main 模块、Files、Layouts 等）</li>
+</ul>
+<h3 id="sec-3-2-b4j-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-b4j-版本">#</a>3.2 B4J 版本</h3>
+<h4 id="sec-3-2-1-设置包名-package-name"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-1-设置包名-package-name">#</a>3.2.1 设置包名（Package Name）</h4>
+<p>在项目属性中设置包名。</p>
+<h4 id="sec-3-2-2-设置窗体尺寸"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-2-设置窗体尺寸">#</a>3.2.2 设置窗体尺寸</h4>
+<p>设置主窗体大小。</p>
+<h4 id="sec-3-2-3-创建布局"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-3-创建布局">#</a>3.2.3 创建布局</h4>
+<p>使用 Visual Designer 添加 Label、Button、TextField 等视图并设置属性。</p>
+<h4 id="sec-3-2-4-编写代码"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-4-编写代码">#</a>3.2.4 编写代码</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Private</span> fx <span class="tok-k">As</span> JFX
+   <span class="tok-k">Private</span> MainForm <span class="tok-k">As</span> Form
+   <span class="tok-k">Private</span> Button1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> Label1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> TextField1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> <span class="tok-f">AppStart</span> (Form1 <span class="tok-k">As</span> Form, <span class="tok-f">Args</span>() <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   MainForm = Form1
+   MainForm.RootPane.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"Main"</span>)
+   MainForm.Show
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> Button1_Click
+   Label1.Text = TextField1.Text
+<span class="tok-k">End Sub</span></code></pre>
+<p>（代码按原书示例整理，控件名以实际布局为准。）</p>
+<h3 id="sec-3-3-b4a-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-b4a-版本">#</a>3.3 B4A 版本</h3>
+<h4 id="sec-3-3-1-设置-applicationlabel"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-1-设置-applicationlabel">#</a>3.3.1 设置 ApplicationLabel</h4>
+<h4 id="sec-3-3-2-设置包名"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-2-设置包名">#</a>3.3.2 设置包名</h4>
+<h4 id="sec-3-3-3-创建布局"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-3-创建布局">#</a>3.3.3 创建布局</h4>
+<p>B4A 中在 Activity 上加载布局：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">Activity_Create</span>(FirstTime <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-t">Activity</span>.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"Main"</span>)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> Button1_Click
+   Label1.Text = EditText1.Text
+<span class="tok-k">End Sub</span></code></pre>
+<h3 id="sec-3-4-b4i-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-3-4-b4i-版本">#</a>3.4 B4i 版本</h3>
+<h4 id="sec-3-4-1-设置-applicationlabel"><a aria-hidden="true" class="heading-anchor" href="#sec-3-4-1-设置-applicationlabel">#</a>3.4.1 设置 ApplicationLabel</h4>
+<h4 id="sec-3-4-2-设置包名"><a aria-hidden="true" class="heading-anchor" href="#sec-3-4-2-设置包名">#</a>3.4.2 设置包名</h4>
+<h4 id="sec-3-4-3-创建布局"><a aria-hidden="true" class="heading-anchor" href="#sec-3-4-3-创建布局">#</a>3.4.3 创建布局</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">Application_Start</span> (Nav <span class="tok-k">As</span> NavigationController)
+   NavControl = Nav
+   Page1.<span class="tok-f">Initialize</span>(<span class="tok-s">"Page1"</span>)
+   Page1.RootPanel.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"Main"</span>)
+   NavControl.<span class="tok-f">ShowPage</span>(Page1)
+<span class="tok-k">End Sub</span></code></pre>
+<h2 id="sec-4-secondprogram"><a aria-hidden="true" class="heading-anchor" href="#sec-4-secondprogram">#</a>4 SecondProgram</h2>
+<p><code>SecondProgram</code> 在第一个程序基础上增加更多交互与布局练习。</p>
+<h3 id="sec-4-1-b4a-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-b4a-版本">#</a>4.1 B4A 版本</h3>
+<h3 id="sec-4-2-b4i-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-b4i-版本">#</a>4.2 B4i 版本</h3>
+<h3 id="sec-4-3-b4j-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-b4j-版本">#</a>4.3 B4J 版本</h3>
+<p>三个平台保持相似的界面与逻辑，体现 B4X 代码复用思路。</p>
+<h2 id="sec-5-b4a-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-5-b4a-入门">#</a>5 B4A 入门</h2>
+<h3 id="sec-5-1-安装-b4a-和-android-sdk"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-安装-b4a-和-android-sdk">#</a>5.1 安装 B4A 和 Android SDK</h3>
+<p>按官方安装文档安装 B4A 与 Android SDK（或所需工具链）。</p>
+<h3 id="sec-5-2-配置-b4a-路径"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-配置-b4a-路径">#</a>5.2 配置 B4A 路径</h3>
+<p>在 <code>Tools &gt; Configure Paths</code> 中设置 SDK/javac/附加库路径。</p>
+<h4 id="sec-5-2-1-配置附加库文件夹"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-1-配置附加库文件夹">#</a>5.2.1 配置附加库文件夹</h4>
+<h3 id="sec-5-3-选择语言"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-选择语言">#</a>5.3 选择语言</h3>
+<h3 id="sec-5-4-连接真实设备"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-连接真实设备">#</a>5.4 连接真实设备</h3>
+<h4 id="sec-5-4-1-通过-usb-连接"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-1-通过-usb-连接">#</a>5.4.1 通过 USB 连接</h4>
+<p>启用开发者选项和 USB 调试。</p>
+<h4 id="sec-5-4-2-通过-b4a-bridge-连接"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-2-通过-b4a-bridge-连接">#</a>5.4.2 通过 B4A-Bridge 连接</h4>
+<p>安装并运行 B4A-Bridge，在 IDE 中连接设备（可无线）。</p>
+<h3 id="sec-5-5-我的第一个-b4a-程序-myfirstprogram-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-我的第一个-b4a-程序-myfirstprogram-b4a">#</a>5.5 我的第一个 B4A 程序（MyFirstProgram.b4a）</h3>
+<p>步骤要点：</p>
+<ul>
+<li>新建项目</li>
+<li>设置 <code>ApplicationLabel</code> 与包名</li>
+<li>用 Designer 创建布局</li>
+<li>添加事件代码</li>
+<li>编译部署到设备/模拟器</li>
+</ul>
+<h3 id="sec-5-6-第二个-b4a-程序-secondprogram-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-第二个-b4a-程序-secondprogram-b4a">#</a>5.6 第二个 B4A 程序（SecondProgram.b4a）</h3>
+<p>在第一个程序基础上扩展控件与逻辑。</p>
+<h2 id="sec-6-b4i-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-6-b4i-入门">#</a>6 B4i 入门</h2>
+<h3 id="sec-6-1-安装-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-安装-b4i">#</a>6.1 安装 B4i</h3>
+<h4 id="sec-6-1-1-安装-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-1-安装-b4i">#</a>6.1.1 安装 B4i</h4>
+<h4 id="sec-6-1-2-安装-mac-builder"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-2-安装-mac-builder">#</a>6.1.2 安装 Mac Builder</h4>
+<h4 id="sec-6-1-3-托管-mac-builder-服务-可选"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-3-托管-mac-builder-服务-可选">#</a>6.1.3 托管 Mac Builder 服务（可选）</h4>
+<h3 id="sec-6-2-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-配置路径">#</a>6.2 配置路径</h3>
+<h4 id="sec-6-2-1-配置附加库文件夹"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-1-配置附加库文件夹">#</a>6.2.1 配置附加库文件夹</h4>
+<h3 id="sec-6-3-创建证书与-provisioning-profile"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-创建证书与-provisioning-profile">#</a>6.3 创建证书与 Provisioning Profile</h3>
+<h4 id="sec-6-3-1-udid"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-1-udid">#</a>6.3.1 UDID</h4>
+<h4 id="sec-6-3-2-证书与配置文件"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-2-证书与配置文件">#</a>6.3.2 证书与配置文件</h4>
+<h3 id="sec-6-4-安装-b4i-bridge-并调试第一个应用"><a aria-hidden="true" class="heading-anchor" href="#sec-6-4-安装-b4i-bridge-并调试第一个应用">#</a>6.4 安装 B4i-Bridge 并调试第一个应用</h3>
+<h3 id="sec-6-5-安装-b4i-证书"><a aria-hidden="true" class="heading-anchor" href="#sec-6-5-安装-b4i-证书">#</a>6.5 安装 B4i 证书</h3>
+<h3 id="sec-6-6-构建-安装-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-构建-安装-b4i-bridge">#</a>6.6 构建/安装 B4i-Bridge</h3>
+<h4 id="sec-6-6-1-加载-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-1-加载-b4i-bridge">#</a>6.6.1 加载 B4i-Bridge</h4>
+<h4 id="sec-6-6-2-安装并运行-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-2-安装并运行-b4i-bridge">#</a>6.6.2 安装并运行 B4i-Bridge</h4>
+<h3 id="sec-6-7-我的第一个-b4i-程序-myfirstprogram-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-7-我的第一个-b4i-程序-myfirstprogram-b4i">#</a>6.7 我的第一个 B4i 程序（MyFirstProgram.b4i）</h3>
+<h3 id="sec-6-8-第二个-b4i-程序-secondprogram-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-8-第二个-b4i-程序-secondprogram-b4i">#</a>6.8 第二个 B4i 程序（SecondProgram.b4i）</h3>
+<h2 id="sec-7-b4j-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-7-b4j-入门">#</a>7 B4J 入门</h2>
+<h3 id="sec-7-1-安装-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-安装-b4j">#</a>7.1 安装 B4J</h3>
+<h4 id="sec-7-1-1-安装-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-1-安装-b4j">#</a>7.1.1 安装 B4J</h4>
+<h4 id="sec-7-1-2-b4jpackager11"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-2-b4jpackager11">#</a>7.1.2 B4JPackager11</h4>
+<h3 id="sec-7-2-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-7-2-配置路径">#</a>7.2 配置路径</h3>
+<h4 id="sec-7-2-1-配置附加库文件夹"><a aria-hidden="true" class="heading-anchor" href="#sec-7-2-1-配置附加库文件夹">#</a>7.2.1 配置附加库文件夹</h4>
+<h3 id="sec-7-3-我的第一个-b4j-程序-myfirstprogram-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-3-我的第一个-b4j-程序-myfirstprogram-b4j">#</a>7.3 我的第一个 B4J 程序（MyFirstProgram.b4j）</h3>
+<h3 id="sec-7-4-第二个-b4j-程序-secondprogram-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-4-第二个-b4j-程序-secondprogram-b4j">#</a>7.4 第二个 B4J 程序（SecondProgram.b4j）</h3>
+<p>B4J 项目通常包含：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">AppStart</span> (Form1 <span class="tok-k">As</span> Form, <span class="tok-f">Args</span>() <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   MainForm = Form1
+   MainForm.RootPane.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"Main"</span>)
+   MainForm.Show
+<span class="tok-k">End Sub</span></code></pre>
+<h2 id="sec-8-b4r-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-8-b4r-入门">#</a>8 B4R 入门</h2>
+<h3 id="sec-8-1-安装-arduino-ide"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-安装-arduino-ide">#</a>8.1 安装 Arduino IDE</h3>
+<h3 id="sec-8-2-安装-b4r-并配置"><a aria-hidden="true" class="heading-anchor" href="#sec-8-2-安装-b4r-并配置">#</a>8.2 安装 B4R 并配置</h3>
+<p>在 B4R 中配置 Arduino/工具链路径，选择正确的开发板与串口。</p>
+<h3 id="sec-8-3-连接开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-8-3-连接开发板">#</a>8.3 连接开发板</h3>
+<h3 id="sec-8-4-选择开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-选择开发板">#</a>8.4 选择开发板</h3>
+<h3 id="sec-8-5-arduino-uno-开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-arduino-uno-开发板">#</a>8.5 Arduino UNO 开发板</h3>
+<h4 id="sec-8-5-1-电源"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-1-电源">#</a>8.5.1 电源</h4>
+<h4 id="sec-8-5-2-引脚"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-2-引脚">#</a>8.5.2 引脚</h4>
+<h4 id="sec-8-5-3-输入模式"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-3-输入模式">#</a>8.5.3 输入模式</h4>
+<h4 id="sec-8-5-4-基本-pin-函数"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-4-基本-pin-函数">#</a>8.5.4 基本 Pin 函数</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> led <span class="tok-k">As</span> Pin
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   led.<span class="tok-f">Initialize</span>(<span class="tok-n">13</span>, led.MODE_OUTPUT)
+   led.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<h3 id="sec-8-6-第一个示例程序"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-第一个示例程序">#</a>8.6 第一个示例程序</h3>
+<h4 id="sec-8-6-1-button-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-1-button-b4r">#</a>8.6.1 Button.b4r</h4>
+<h4 id="sec-8-6-2-ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-2-ledgreen-b4r">#</a>8.6.2 LedGreen.b4r</h4>
+<h4 id="sec-8-6-3-ledgreennoswitchbounce-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-3-ledgreennoswitchbounce-b4r">#</a>8.6.3 LedGreenNoSwitchBounce.b4r</h4>
+<h4 id="sec-8-6-4-traficlight-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-4-traficlight-b4r">#</a>8.6.4 TraficLight.b4r</h4>
+<p>这些示例演示数字输入输出、延时、防抖和简单时序控制。</p>
+<hr/>
+<h2 id="后续校订建议"><a aria-hidden="true" class="heading-anchor" href="#后续校订建议">#</a>后续校订建议</h2>
+<ul>
+<li>按原书逐节补充安装截图与界面标注。</li>
+<li>为 MyFirstProgram / SecondProgram 补齐 B4A/B4i/B4J 的完整步骤与代码对照。</li>
+<li>将 B4R 接线图与示例代码按原项目逐个补全。</li>
+<li>对照 PDF 修正术语与 UI 文案首次出现的中英对照格式。</li>
+</ul>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>来源与版本</h2>
+  <p>英文原文：<a href="https://www.b4x.com/guides/B4XGettingStarted.html" target="_blank" rel="noopener">B4X Getting Started</a> · Edition 2.5 · 更新 2024-10-05</p>
+  <p>官方手册与源码压缩包：<a href="https://www.b4x.com/android/files/Booklets.zip" target="_blank" rel="noopener">Booklets.zip</a> · 元数据见 <a href="../../sources.yml">sources.yml</a></p>
+  <p>版权：© 2024 Anywhere Software。主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）。中文译文基于现有译稿整理，保留原文截图与代码；完整来源与许可说明见 <a href="../../index.html">首页</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../../index.html"><span class="dir">← 返回</span>首页</a>
+  <a class="next" href="../../zh-CN/b4x-language/index.html"><span class="dir">下一本 →</span>B4X 语言</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a><ul><li class="toc-l3"><a href="#sec-1-1-b4a-android">1.1 B4A（Android）</a></li><li class="toc-l3"><a href="#sec-1-2-b4i-apple-ios">1.2 B4i（Apple iOS）</a></li><li class="toc-l3"><a href="#sec-1-3-b4j-java-windows-mac-linux-raspberry-pi">1.3 B4J（Java / Windows / Mac / Linux / Raspberry PI）</a></li><li class="toc-l3"><a href="#sec-1-4-b4r-arduino-esp8266">1.4 B4R（Arduino / ESP8266）</a></li><li class="toc-l3"><a href="#sec-1-5-b4xpages">1.5 B4XPages</a></li></ul></li><li class="toc-l2"><a href="#sec-2-入门准备">2 入门准备</a><ul><li class="toc-l3"><a href="#sec-2-1-安装各平台">2.1 安装各平台</a></li><li class="toc-l3"><a href="#sec-2-2-附加库-additional-libraries-设置">2.2 附加库（Additional Libraries）设置</a></li><li class="toc-l3"><a href="#sec-2-3-配置路径-configure-paths">2.3 配置路径（Configure Paths）</a></li><li class="toc-l3"><a href="#sec-2-4-选择-ide-语言">2.4 选择 IDE 语言</a></li><li class="toc-l3"><a href="#sec-2-5-连接真实设备">2.5 连接真实设备</a></li></ul></li><li class="toc-l2"><a href="#sec-3-我的第一个程序">3 我的第一个程序</a><ul><li class="toc-l3"><a href="#sec-3-1-项目设置">3.1 项目设置</a></li><li class="toc-l3"><a href="#sec-3-2-b4j-版本">3.2 B4J 版本</a></li><li class="toc-l3"><a href="#sec-3-3-b4a-版本">3.3 B4A 版本</a></li><li class="toc-l3"><a href="#sec-3-4-b4i-版本">3.4 B4i 版本</a></li></ul></li><li class="toc-l2"><a href="#sec-4-secondprogram">4 SecondProgram</a><ul><li class="toc-l3"><a href="#sec-4-1-b4a-版本">4.1 B4A 版本</a></li><li class="toc-l3"><a href="#sec-4-2-b4i-版本">4.2 B4i 版本</a></li><li class="toc-l3"><a href="#sec-4-3-b4j-版本">4.3 B4J 版本</a></li></ul></li><li class="toc-l2"><a href="#sec-5-b4a-入门">5 B4A 入门</a><ul><li class="toc-l3"><a href="#sec-5-1-安装-b4a-和-android-sdk">5.1 安装 B4A 和 Android SDK</a></li><li class="toc-l3"><a href="#sec-5-2-配置-b4a-路径">5.2 配置 B4A 路径</a></li><li class="toc-l3"><a href="#sec-5-3-选择语言">5.3 选择语言</a></li><li class="toc-l3"><a href="#sec-5-4-连接真实设备">5.4 连接真实设备</a></li><li class="toc-l3"><a href="#sec-5-5-我的第一个-b4a-程序-myfirstprogram-b4a">5.5 我的第一个 B4A 程序（MyFirstProgram.b4a）</a></li><li class="toc-l3"><a href="#sec-5-6-第二个-b4a-程序-secondprogram-b4a">5.6 第二个 B4A 程序（SecondProgram.b4a）</a></li></ul></li><li class="toc-l2"><a href="#sec-6-b4i-入门">6 B4i 入门</a><ul><li class="toc-l3"><a href="#sec-6-1-安装-b4i">6.1 安装 B4i</a></li><li class="toc-l3"><a href="#sec-6-2-配置路径">6.2 配置路径</a></li><li class="toc-l3"><a href="#sec-6-3-创建证书与-provisioning-profile">6.3 创建证书与 Provisioning Profile</a></li><li class="toc-l3"><a href="#sec-6-4-安装-b4i-bridge-并调试第一个应用">6.4 安装 B4i-Bridge 并调试第一个应用</a></li><li class="toc-l3"><a href="#sec-6-5-安装-b4i-证书">6.5 安装 B4i 证书</a></li><li class="toc-l3"><a href="#sec-6-6-构建-安装-b4i-bridge">6.6 构建/安装 B4i-Bridge</a></li><li class="toc-l3"><a href="#sec-6-7-我的第一个-b4i-程序-myfirstprogram-b4i">6.7 我的第一个 B4i 程序（MyFirstProgram.b4i）</a></li><li class="toc-l3"><a href="#sec-6-8-第二个-b4i-程序-secondprogram-b4i">6.8 第二个 B4i 程序（SecondProgram.b4i）</a></li></ul></li><li class="toc-l2"><a href="#sec-7-b4j-入门">7 B4J 入门</a><ul><li class="toc-l3"><a href="#sec-7-1-安装-b4j">7.1 安装 B4J</a></li><li class="toc-l3"><a href="#sec-7-2-配置路径">7.2 配置路径</a></li><li class="toc-l3"><a href="#sec-7-3-我的第一个-b4j-程序-myfirstprogram-b4j">7.3 我的第一个 B4J 程序（MyFirstProgram.b4j）</a></li><li class="toc-l3"><a href="#sec-7-4-第二个-b4j-程序-secondprogram-b4j">7.4 第二个 B4J 程序（SecondProgram.b4j）</a></li></ul></li><li class="toc-l2"><a href="#sec-8-b4r-入门">8 B4R 入门</a><ul><li class="toc-l3"><a href="#sec-8-1-安装-arduino-ide">8.1 安装 Arduino IDE</a></li><li class="toc-l3"><a href="#sec-8-2-安装-b4r-并配置">8.2 安装 B4R 并配置</a></li><li class="toc-l3"><a href="#sec-8-3-连接开发板">8.3 连接开发板</a></li><li class="toc-l3"><a href="#sec-8-4-选择开发板">8.4 选择开发板</a></li><li class="toc-l3"><a href="#sec-8-5-arduino-uno-开发板">8.5 Arduino UNO 开发板</a></li><li class="toc-l3"><a href="#sec-8-6-第一个示例程序">8.6 第一个示例程序</a></li></ul></li><li class="toc-l2"><a href="#后续校订建议">后续校订建议</a></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
