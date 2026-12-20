@@ -317,7 +317,35 @@ End Sub
 按钮按下后启停交通灯定时器；`TimerGreenRed_Tick`/`TimerYellow_Tick` 负责切换灯色（详见原书源码）。
 
 ### 5.2 LightDimmer.b4r
-使用 PWM 调节亮度。
+
+用按钮开关调光状态，用电位器读取模拟值并通过 PWM 调节 LED 亮度。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton, pinPot, pinLedBlue As Pin
+   Private Reading = False As Boolean
+   Private Timer1 As Timer
+   Private BounceTime As ULong
+   Private BounceDelay = 10 As ULong
+End Sub
+
+Private Sub AppStart
+   Serial1.Initialize(115200)
+   pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.AddListener("pinButton_StateChanged")
+   pinLedBlue.Initialize(10, pinLedBlue.MODE_OUTPUT)
+   pinPot.Initialize(pinPot.A1, pinPot.MODE_INPUT)
+   Timer1.Initialize("Timer1_Tick", 200)
+End Sub
+
+Private Sub Timer1_Tick
+   Dim Value As UInt = pinPot.AnalogRead
+   pinLedBlue.AnalogWrite(Value / 4) ' 0..1023 -> 0..255
+End Sub
+```
+
+说明：模拟输入最大 1023（10 位），模拟输出（PWM）最大 255（8 位），因此需要除以 4。
 
 ### 5.3 DCMotor.b4r
 直流电机基本控制。
@@ -326,7 +354,29 @@ End Sub
 使用 H 桥控制电机方向与速度。
 
 ### 5.5 ServoMotor.b4r
-舵机控制。
+
+使用电位器控制舵机角度（示例中将模拟输入映射到较稳定的 PWM 范围）。
+
+```b4x
+Sub Process_Globals
+   Public Serial1 As Serial
+   Private pinButton, pinPot, pinMotor As Pin
+   Private Reading = False As Boolean
+   Private Timer1 As Timer
+   Private Angle = 0 As UInt
+   Private BounceTime As ULong
+   Private BounceDelay = 10 As ULong
+End Sub
+
+Private Sub Timer1_Tick
+   Private Value As UInt
+   Value = pinPot.AnalogRead
+   Angle = MapRange(Value, 0, 1023, 40, 225)
+   pinMotor.AnalogWrite(Angle)
+End Sub
+```
+
+说明：原书指出不同舵机有效范围可能不同，示例中 40..225 比 0..180/0..255 更稳定。
 
 ### 5.6 PulseWidthModulation.b4r
 PWM 脉宽调制示例。
@@ -371,6 +421,15 @@ HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。
 ### 7.1 HC-SR04 简单演示项目
 
 通过触发/回波引脚测量距离。
+
+典型接线（UNO）：
+- HC-SR04 `Vcc` -> 5V，`GND` -> GND
+- UNO `D4` -> `Trig`
+- UNO `D5` -> `Echo`
+- UNO `D8` -> LED（经 220Ω 到 GND）
+- UNO `A5` -> 按钮（另一端接 GND，用于开始/停止测量）
+
+代码思路：向 Trig 发送短脉冲，读取 Echo 高电平持续时间并换算为距离（cm）。
 
 ```b4x
 ' 典型思路：Trig 发脉冲，测 Echo 高电平时间，再换算距离

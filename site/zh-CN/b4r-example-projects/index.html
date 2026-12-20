@@ -269,13 +269,53 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <span class="tok-k">End Sub</span></code></pre>
 <p>按钮按下后启停交通灯定时器；<code>TimerGreenRed_Tick</code>/<code>TimerYellow_Tick</code> 负责切换灯色（详见原书源码）。</p>
 <h3 id="sec-5-2-lightdimmer-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-lightdimmer-b4r">#</a>5.2 LightDimmer.b4r</h3>
-<p>使用 PWM 调节亮度。</p>
+<p>用按钮开关调光状态，用电位器读取模拟值并通过 PWM 调节 LED 亮度。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton, pinPot, pinLedBlue <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> Reading = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> Timer1 <span class="tok-k">As</span> <span class="tok-t">Timer</span>
+   <span class="tok-k">Private</span> BounceTime <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP)
+   pinButton.<span class="tok-f">AddListener</span>(<span class="tok-s">"pinButton_StateChanged"</span>)
+   pinLedBlue.<span class="tok-f">Initialize</span>(<span class="tok-n">10</span>, pinLedBlue.MODE_OUTPUT)
+   pinPot.<span class="tok-f">Initialize</span>(pinPot.A1, pinPot.MODE_INPUT)
+   Timer1.<span class="tok-f">Initialize</span>(<span class="tok-s">"Timer1_Tick"</span>, <span class="tok-n">200</span>)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> Timer1_Tick
+   <span class="tok-k">Dim</span> Value <span class="tok-k">As</span> UInt = pinPot.AnalogRead
+   pinLedBlue.<span class="tok-f">AnalogWrite</span>(Value / <span class="tok-n">4</span>) <span class="tok-c">' 0..1023 -&gt; 0..255</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p>说明：模拟输入最大 1023（10 位），模拟输出（PWM）最大 255（8 位），因此需要除以 4。</p>
 <h3 id="sec-5-3-dcmotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-dcmotor-b4r">#</a>5.3 DCMotor.b4r</h3>
 <p>直流电机基本控制。</p>
 <h3 id="sec-5-4-dcmotorhbridge-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-dcmotorhbridge-b4r">#</a>5.4 DCMotorHBridge.b4r</h3>
 <p>使用 H 桥控制电机方向与速度。</p>
 <h3 id="sec-5-5-servomotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-servomotor-b4r">#</a>5.5 ServoMotor.b4r</h3>
-<p>舵机控制。</p>
+<p>使用电位器控制舵机角度（示例中将模拟输入映射到较稳定的 PWM 范围）。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> pinButton, pinPot, pinMotor <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> Reading = <span class="tok-k">False</span> <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+   <span class="tok-k">Private</span> Timer1 <span class="tok-k">As</span> <span class="tok-t">Timer</span>
+   <span class="tok-k">Private</span> Angle = <span class="tok-n">0</span> <span class="tok-k">As</span> UInt
+   <span class="tok-k">Private</span> BounceTime <span class="tok-k">As</span> ULong
+   <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> Timer1_Tick
+   <span class="tok-k">Private</span> Value <span class="tok-k">As</span> UInt
+   Value = pinPot.AnalogRead
+   Angle = <span class="tok-f">MapRange</span>(Value, <span class="tok-n">0</span>, <span class="tok-n">1023</span>, <span class="tok-n">40</span>, <span class="tok-n">225</span>)
+   pinMotor.<span class="tok-f">AnalogWrite</span>(Angle)
+<span class="tok-k">End Sub</span></code></pre>
+<p>说明：原书指出不同舵机有效范围可能不同，示例中 40..225 比 0..180/0..255 更稳定。</p>
 <h3 id="sec-5-6-pulsewidthmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-pulsewidthmodulation-b4r">#</a>5.6 PulseWidthModulation.b4r</h3>
 <p>PWM 脉宽调制示例。</p>
 <h3 id="sec-5-7-pulseperiodmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-pulseperiodmodulation-b4r">#</a>5.7 PulsePeriodModulation.b4r</h3>
@@ -306,6 +346,15 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <h2 id="sec-7-hc-sr04-超声波测距传感器"><a aria-hidden="true" class="heading-anchor" href="#sec-7-hc-sr04-超声波测距传感器">#</a>7 HC-SR04 超声波测距传感器</h2>
 <h3 id="sec-7-1-hc-sr04-简单演示项目"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-hc-sr04-简单演示项目">#</a>7.1 HC-SR04 简单演示项目</h3>
 <p>通过触发/回波引脚测量距离。</p>
+<p>典型接线（UNO）：</p>
+<ul>
+<li>HC-SR04 <code>Vcc</code> -&gt; 5V，<code>GND</code> -&gt; GND</li>
+<li>UNO <code>D4</code> -&gt; <code>Trig</code></li>
+<li>UNO <code>D5</code> -&gt; <code>Echo</code></li>
+<li>UNO <code>D8</code> -&gt; LED（经 220Ω 到 GND）</li>
+<li>UNO <code>A5</code> -&gt; 按钮（另一端接 GND，用于开始/停止测量）</li>
+</ul>
+<p>代码思路：向 Trig 发送短脉冲，读取 Echo 高电平持续时间并换算为距离（cm）。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 典型思路：Trig 发脉冲，测 Echo 高电平时间，再换算距离</span></code></pre>
 <h2 id="sec-8-esp8266-wemos-d1-r2"><a aria-hidden="true" class="heading-anchor" href="#sec-8-esp8266-wemos-d1-r2">#</a>8 ESP8266 / WeMos D1 R2</h2>
 <h3 id="sec-8-1-引脚分配差异-arduino-uno-wemos"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-引脚分配差异-arduino-uno-wemos">#</a>8.1 引脚分配差异（Arduino Uno -&gt; WeMos）</h3>
