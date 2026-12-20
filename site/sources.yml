@@ -88,7 +88,8 @@ guides:
     edition: "2.5"
     updated: "2024-01"
     source_url: https://www.b4x.com/guides/B4XPagesCrossPlatformProjects.html
-    status: planned
+    status: published
+    path: zh-CN/b4xpages/index.md
 
   - slug: b4x-graphics
     order: 7
