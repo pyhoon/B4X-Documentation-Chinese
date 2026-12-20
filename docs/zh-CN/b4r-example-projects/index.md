@@ -635,6 +635,24 @@ End Sub
 
 Android 端使用 Serial/AsyncStreams 与 HC-05 配对连接（首次配对常用 PIN `1234`），发送开关命令并显示 Arduino 回传消息。
 
+```b4x
+Public Sub SetState
+   tbtLED.Enabled = Starter.connected
+   btnConnect.Enabled = Not(Starter.connected)
+   ProgressBar1.Visible = Starter.connecting
+End Sub
+
+Public Sub MessageFromDevice(msg As String)
+   lblMessage.Text = msg
+End Sub
+
+Sub tbtLED_CheckedChange(Checked As Boolean)
+   Dim b As Byte
+   If Checked = True Then b = 1 Else b = 0
+   CallSub2(Starter, "SendMessage", Array As Byte(b))
+End Sub
+```
+
 ### 6.2 HC05LightDimmer
 
 在 LED 开关基础上增加 PWM 调光控制（通过蓝牙发送亮度值）。

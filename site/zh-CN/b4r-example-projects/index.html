@@ -526,6 +526,21 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <span class="tok-k">End Sub</span></code></pre>
 <h4 id="sec-6-1-3-b4a-代码-android"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-3-b4a-代码-android">#</a>6.1.3 B4A 代码（Android）</h4>
 <p>Android 端使用 Serial/AsyncStreams 与 HC-05 配对连接（首次配对常用 PIN <code>1234</code>），发送开关命令并显示 Arduino 回传消息。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Public</span> <span class="tok-k">Sub</span> SetState
+   tbtLED.Enabled = <span class="tok-t">Starter</span>.connected
+   btnConnect.Enabled = <span class="tok-k">Not</span>(<span class="tok-t">Starter</span>.connected)
+   ProgressBar1.Visible = <span class="tok-t">Starter</span>.connecting
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Public</span> <span class="tok-k">Sub</span> <span class="tok-f">MessageFromDevice</span>(msg <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   lblMessage.Text = msg
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> <span class="tok-f">tbtLED_CheckedChange</span>(Checked <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-k">Dim</span> b <span class="tok-k">As</span> <span class="tok-t">Byte</span>
+   <span class="tok-k">If</span> Checked = <span class="tok-k">True</span> <span class="tok-k">Then</span> b = <span class="tok-n">1</span> <span class="tok-k">Else</span> b = <span class="tok-n">0</span>
+   <span class="tok-k">CallSub2</span>(<span class="tok-t">Starter</span>, <span class="tok-s">"SendMessage"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Byte</span>(b))
+<span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-6-2-hc05lightdimmer"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-hc05lightdimmer">#</a>6.2 HC05LightDimmer</h3>
 <p>在 LED 开关基础上增加 PWM 调光控制（通过蓝牙发送亮度值）。</p>
 <h3 id="sec-6-3-hc05datalogger-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-hc05datalogger-b4r">#</a>6.3 HC05DataLogger.b4r</h3>
