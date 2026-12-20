@@ -530,6 +530,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <p>在 LED 开关基础上增加 PWM 调光控制（通过蓝牙发送亮度值）。</p>
 <h3 id="sec-6-3-hc05datalogger-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-hc05datalogger-b4r">#</a>6.3 HC05DataLogger.b4r</h3>
 <p>通过蓝牙将 Arduino 端电位器数据发送到 Android 端（示例每 100ms 发送一次）。</p>
+<h4 id="b4r-端"><a aria-hidden="true" class="heading-anchor" href="#b4r-端">#</a>B4R 端</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
    <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
    <span class="tok-k">Private</span> SoftwareSerial1 <span class="tok-k">As</span> SoftwareSerial
@@ -558,6 +559,20 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    pinLED.<span class="tok-f">DigitalWrite</span>(Send)
    Timer1.Enabled = Send
 <span class="tok-k">End Sub</span></code></pre>
+<h4 id="b4a-端-关键逻辑"><a aria-hidden="true" class="heading-anchor" href="#b4a-端-关键逻辑">#</a>B4A 端（关键逻辑）</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Public</span> <span class="tok-k">Sub</span> <span class="tok-f">MessageFromDevice</span>(msg <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   <span class="tok-k">Dim</span> Val <span class="tok-k">As</span> <span class="tok-t">Double</span> = msg
+   Value = <span class="tok-n">5</span> * Val / <span class="tok-n">1024</span>
+   lblMessage.Text = <span class="tok-f">NumberFormat</span>(Value, <span class="tok-n">0</span>, <span class="tok-n">2</span>)
+   DrawValue
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> <span class="tok-f">tbtLED_CheckedChange</span>(Checked <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-k">Dim</span> b <span class="tok-k">As</span> <span class="tok-t">Byte</span>
+   <span class="tok-k">If</span> Checked = <span class="tok-k">True</span> <span class="tok-k">Then</span> b = <span class="tok-n">1</span> <span class="tok-k">Else</span> b = <span class="tok-n">0</span>
+   <span class="tok-k">CallSub2</span>(<span class="tok-t">Starter</span>, <span class="tok-s">"SendMessage"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Byte</span>(b))
+<span class="tok-k">End Sub</span></code></pre>
+<p>Android 端接收 Arduino 发送的数值字符串，换算为电压并绘制曲线。</p>
 <h3 id="sec-6-4-hc-05-dcmotor"><a aria-hidden="true" class="heading-anchor" href="#sec-6-4-hc-05-dcmotor">#</a>6.4 HC-05 DCMotor</h3>
 <p>通过 Android（B4A）经 HC-05 控制直流电机（L293D）：开关、方向、速度。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals

@@ -643,6 +643,8 @@ Android 端使用 Serial/AsyncStreams 与 HC-05 配对连接（首次配对常�
 
 通过蓝牙将 Arduino 端电位器数据发送到 Android 端（示例每 100ms 发送一次）。
 
+#### B4R 端
+
 ```b4x
 Sub Process_Globals
    Public Serial1 As Serial
@@ -673,6 +675,25 @@ Private Sub AStream_NewData (Buffer() As Byte)
    Timer1.Enabled = Send
 End Sub
 ```
+
+#### B4A 端（关键逻辑）
+
+```b4x
+Public Sub MessageFromDevice(msg As String)
+   Dim Val As Double = msg
+   Value = 5 * Val / 1024
+   lblMessage.Text = NumberFormat(Value, 0, 2)
+   DrawValue
+End Sub
+
+Sub tbtLED_CheckedChange(Checked As Boolean)
+   Dim b As Byte
+   If Checked = True Then b = 1 Else b = 0
+   CallSub2(Starter, "SendMessage", Array As Byte(b))
+End Sub
+```
+
+Android 端接收 Arduino 发送的数值字符串，换算为电压并绘制曲线。
 
 ### 6.4 HC-05 DCMotor
 
