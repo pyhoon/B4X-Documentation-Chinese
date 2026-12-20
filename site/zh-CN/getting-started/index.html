@@ -140,24 +140,59 @@
 <h4 id="sec-3-2-3-创建布局"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-3-创建布局">#</a>3.2.3 创建布局</h4>
 <p>使用 Visual Designer 添加 Label、Button、TextField 等视图并设置属性。</p>
 <h4 id="sec-3-2-4-编写代码"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-4-编写代码">#</a>3.2.4 编写代码</h4>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
-   <span class="tok-k">Private</span> fx <span class="tok-k">As</span> JFX
-   <span class="tok-k">Private</span> MainForm <span class="tok-k">As</span> Form
-   <span class="tok-k">Private</span> Button1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
-   <span class="tok-k">Private</span> Label1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
-   <span class="tok-k">Private</span> TextField1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+<p>回到 IDE 输入代码。B4XPages 项目中，<code>B4XMainPage</code> 的基础结构如下：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Class_Globals
+   <span class="tok-k">Private</span> Root <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> xui <span class="tok-k">As</span> <span class="tok-t">XUI</span>
+   <span class="tok-k">Private</span> btnAction <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> edtResult <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> lblComments <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> lblMathSign <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> lblNumber1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> lblNumber2 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> Number1, Number2 <span class="tok-k">As</span> <span class="tok-t">Int</span>
 <span class="tok-k">End Sub</span>
 
-<span class="tok-k">Sub</span> <span class="tok-f">AppStart</span> (Form1 <span class="tok-k">As</span> Form, <span class="tok-f">Args</span>() <span class="tok-k">As</span> <span class="tok-t">String</span>)
-   MainForm = Form1
-   MainForm.RootPane.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"Main"</span>)
-   MainForm.Show
-<span class="tok-k">End Sub</span>
-
-<span class="tok-k">Sub</span> Button1_Click
-   Label1.Text = TextField1.Text
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">B4XPage_Created</span> (Root1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>)
+   Root = Root1
+   Root.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"MainPage"</span>)
+   B4XPages.<span class="tok-f">SetTitle</span>(Me, <span class="tok-s">"Calc trainer"</span>)
+   NewProblem
 <span class="tok-k">End Sub</span></code></pre>
-<p>（代码按原书示例整理，控件名以实际布局为准。）</p>
+<p>生成新题目：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> NewProblem
+   Number1 = <span class="tok-f">Rnd</span>(<span class="tok-n">1</span>, <span class="tok-n">10</span>) <span class="tok-c">' 生成 1 到 9 的随机数</span>
+   Number2 = <span class="tok-f">Rnd</span>(<span class="tok-n">1</span>, <span class="tok-n">10</span>)
+   lblNumber1.Text = Number1
+   lblNumber2.Text = Number2
+   lblComments.Text = <span class="tok-s">"Enter the result"</span> &amp; CRLF &amp; <span class="tok-s">"and click on OK"</span>
+   edtResult.Text = <span class="tok-s">""</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p>按钮点击事件（根据按钮文本判断状态）：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> btnAction_Click
+   <span class="tok-k">If</span> btnAction.Text = <span class="tok-s">"O K"</span> <span class="tok-k">Then</span>
+      <span class="tok-k">If</span> edtResult.Text = <span class="tok-s">""</span> <span class="tok-k">Then</span>
+         lblComments.Text = <span class="tok-s">"No result entered"</span> &amp; CRLF &amp; <span class="tok-s">"Enter a result"</span> &amp; CRLF &amp; <span class="tok-s">"and click on OK"</span>
+      <span class="tok-k">Else</span>
+         CheckResult
+      <span class="tok-k">End If</span>
+   <span class="tok-k">Else</span>
+      NewProblem
+      btnAction.Text = <span class="tok-s">"O K"</span>
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p>检查结果（示例逻辑）：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> CheckResult
+   <span class="tok-k">If</span> edtResult.Text = (Number1 + Number2) <span class="tok-k">Then</span>
+      lblComments.Text = <span class="tok-s">"GOOD RESULT"</span> &amp; CRLF &amp; <span class="tok-s">"Click on NEW"</span> &amp; CRLF &amp; <span class="tok-s">"for a new problem"</span>
+      btnAction.Text = <span class="tok-s">"NEW"</span>
+   <span class="tok-k">Else</span>
+      lblComments.Text = <span class="tok-s">"WRONG RESULT"</span> &amp; CRLF &amp; <span class="tok-s">"Enter a new result"</span> &amp; CRLF &amp; <span class="tok-s">"and click on OK"</span>
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<blockquote>
+<p>说明：控件名称需与布局中的名称一致；原书还包含完整的逐步截图（见本页附录截图）。</p>
+</blockquote>
 <h3 id="sec-3-3-b4a-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-b4a-版本">#</a>3.3 B4A 版本</h3>
 <h4 id="sec-3-3-1-设置-applicationlabel"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-1-设置-applicationlabel">#</a>3.3.1 设置 ApplicationLabel</h4>
 <h4 id="sec-3-3-2-设置包名"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-2-设置包名">#</a>3.3.2 设置包名</h4>
@@ -201,12 +236,19 @@
 <h3 id="sec-5-5-我的第一个-b4a-程序-myfirstprogram-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-我的第一个-b4a-程序-myfirstprogram-b4a">#</a>5.5 我的第一个 B4A 程序（MyFirstProgram.b4a）</h3>
 <p>步骤要点：</p>
 <ul>
-<li>新建项目</li>
-<li>设置 <code>ApplicationLabel</code> 与包名</li>
-<li>用 Designer 创建布局</li>
-<li>添加事件代码</li>
-<li>编译部署到设备/模拟器</li>
+<li>新建 B4XPages 项目（B4A）</li>
+<li>设置 <code>ApplicationLabel</code>（应用名称）与包名（Package name）</li>
+<li>在 Designer 中创建布局（Label/Button/EditText 等）</li>
+<li>在 <code>B4XMainPage</code> 中加载布局并编写事件代码</li>
+<li>通过 USB 或 B4A-Bridge 编译部署到设备/模拟器</li>
 </ul>
+<p>B4A/B4XPages 代码模式（与 3.2 的逻辑相同，控件类型按 B4A 布局）：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">B4XPage_Created</span> (Root1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>)
+    Root = Root1
+    Root.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"MainPage"</span>)
+    B4XPages.<span class="tok-f">SetTitle</span>(Me, <span class="tok-s">"Calc trainer"</span>)
+    NewProblem
+<span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-5-6-第二个-b4a-程序-secondprogram-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-第二个-b4a-程序-secondprogram-b4a">#</a>5.6 第二个 B4A 程序（SecondProgram.b4a）</h3>
 <p>在第一个程序基础上扩展控件与逻辑。</p>
 <h2 id="sec-6-b4i-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-6-b4i-入门">#</a>6 B4i 入门</h2>
@@ -225,7 +267,9 @@
 <h4 id="sec-6-6-1-加载-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-1-加载-b4i-bridge">#</a>6.6.1 加载 B4i-Bridge</h4>
 <h4 id="sec-6-6-2-安装并运行-b4i-bridge"><a aria-hidden="true" class="heading-anchor" href="#sec-6-6-2-安装并运行-b4i-bridge">#</a>6.6.2 安装并运行 B4i-Bridge</h4>
 <h3 id="sec-6-7-我的第一个-b4i-程序-myfirstprogram-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-7-我的第一个-b4i-程序-myfirstprogram-b4i">#</a>6.7 我的第一个 B4i 程序（MyFirstProgram.b4i）</h3>
+<p>步骤要点：创建 B4XPages 项目、设置 ApplicationLabel/包名、在 Designer 设计布局、用 B4i-Bridge/构建服务编译部署。页面逻辑可复用 B4XMainPage 的 B4X 代码。</p>
 <h3 id="sec-6-8-第二个-b4i-程序-secondprogram-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-6-8-第二个-b4i-程序-secondprogram-b4i">#</a>6.8 第二个 B4i 程序（SecondProgram.b4i）</h3>
+<p>在第一个程序基础上增加更多控件与交互，练习布局与事件处理。</p>
 <h2 id="sec-7-b4j-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-7-b4j-入门">#</a>7 B4J 入门</h2>
 <h3 id="sec-7-1-安装-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-安装-b4j">#</a>7.1 安装 B4J</h3>
 <h4 id="sec-7-1-1-安装-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-1-安装-b4j">#</a>7.1.1 安装 B4J</h4>
@@ -233,7 +277,9 @@
 <h3 id="sec-7-2-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-7-2-配置路径">#</a>7.2 配置路径</h3>
 <h4 id="sec-7-2-1-配置附加库文件夹"><a aria-hidden="true" class="heading-anchor" href="#sec-7-2-1-配置附加库文件夹">#</a>7.2.1 配置附加库文件夹</h4>
 <h3 id="sec-7-3-我的第一个-b4j-程序-myfirstprogram-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-3-我的第一个-b4j-程序-myfirstprogram-b4j">#</a>7.3 我的第一个 B4J 程序（MyFirstProgram.b4j）</h3>
+<p>步骤要点：创建 B4XPages 项目、设置包名与窗体尺寸、在 Designer 设计布局、编写 <code>B4XPage_Created</code>/按钮事件代码并运行。</p>
 <h3 id="sec-7-4-第二个-b4j-程序-secondprogram-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-4-第二个-b4j-程序-secondprogram-b4j">#</a>7.4 第二个 B4J 程序（SecondProgram.b4j）</h3>
+<p>在第一个程序基础上增加更多控件与交互，练习布局与事件处理。</p>
 <p>B4J 项目通常包含：</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">AppStart</span> (Form1 <span class="tok-k">As</span> Form, <span class="tok-f">Args</span>() <span class="tok-k">As</span> <span class="tok-t">String</span>)
    MainForm = Form1

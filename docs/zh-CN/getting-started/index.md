@@ -115,27 +115,73 @@ B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项
 
 #### 3.2.4 编写代码
 
+回到 IDE 输入代码。B4XPages 项目中，`B4XMainPage` 的基础结构如下：
+
 ```b4x
-Sub Process_Globals
-   Private fx As JFX
-   Private MainForm As Form
-   Private Button1 As B4XView
-   Private Label1 As B4XView
-   Private TextField1 As B4XView
+Sub Class_Globals
+   Private Root As B4XView
+   Private xui As XUI
+   Private btnAction As B4XView
+   Private edtResult As B4XView
+   Private lblComments As B4XView
+   Private lblMathSign As B4XView
+   Private lblNumber1 As B4XView
+   Private lblNumber2 As B4XView
+   Private Number1, Number2 As Int
 End Sub
 
-Sub AppStart (Form1 As Form, Args() As String)
-   MainForm = Form1
-   MainForm.RootPane.LoadLayout("Main")
-   MainForm.Show
-End Sub
-
-Sub Button1_Click
-   Label1.Text = TextField1.Text
+Private Sub B4XPage_Created (Root1 As B4XView)
+   Root = Root1
+   Root.LoadLayout("MainPage")
+   B4XPages.SetTitle(Me, "Calc trainer")
+   NewProblem
 End Sub
 ```
 
-（代码按原书示例整理，控件名以实际布局为准。）
+生成新题目：
+
+```b4x
+Private Sub NewProblem
+   Number1 = Rnd(1, 10) ' 生成 1 到 9 的随机数
+   Number2 = Rnd(1, 10)
+   lblNumber1.Text = Number1
+   lblNumber2.Text = Number2
+   lblComments.Text = "Enter the result" & CRLF & "and click on OK"
+   edtResult.Text = ""
+End Sub
+```
+
+按钮点击事件（根据按钮文本判断状态）：
+
+```b4x
+Private Sub btnAction_Click
+   If btnAction.Text = "O K" Then
+      If edtResult.Text = "" Then
+         lblComments.Text = "No result entered" & CRLF & "Enter a result" & CRLF & "and click on OK"
+      Else
+         CheckResult
+      End If
+   Else
+      NewProblem
+      btnAction.Text = "O K"
+   End If
+End Sub
+```
+
+检查结果（示例逻辑）：
+
+```b4x
+Private Sub CheckResult
+   If edtResult.Text = (Number1 + Number2) Then
+      lblComments.Text = "GOOD RESULT" & CRLF & "Click on NEW" & CRLF & "for a new problem"
+      btnAction.Text = "NEW"
+   Else
+      lblComments.Text = "WRONG RESULT" & CRLF & "Enter a new result" & CRLF & "and click on OK"
+   End If
+End Sub
+```
+
+> 说明：控件名称需与布局中的名称一致；原书还包含完整的逐步截图（见本页附录截图）。
 
 ### 3.3 B4A 版本
 
@@ -205,11 +251,22 @@ End Sub
 ### 5.5 我的第一个 B4A 程序（MyFirstProgram.b4a）
 
 步骤要点：
-- 新建项目
-- 设置 `ApplicationLabel` 与包名
-- 用 Designer 创建布局
-- 添加事件代码
-- 编译部署到设备/模拟器
+- 新建 B4XPages 项目（B4A）
+- 设置 `ApplicationLabel`（应用名称）与包名（Package name）
+- 在 Designer 中创建布局（Label/Button/EditText 等）
+- 在 `B4XMainPage` 中加载布局并编写事件代码
+- 通过 USB 或 B4A-Bridge 编译部署到设备/模拟器
+
+B4A/B4XPages 代码模式（与 3.2 的逻辑相同，控件类型按 B4A 布局）：
+
+```b4x
+Private Sub B4XPage_Created (Root1 As B4XView)
+    Root = Root1
+    Root.LoadLayout("MainPage")
+    B4XPages.SetTitle(Me, "Calc trainer")
+    NewProblem
+End Sub
+```
 
 ### 5.6 第二个 B4A 程序（SecondProgram.b4a）
 
@@ -241,7 +298,12 @@ End Sub
 #### 6.6.2 安装并运行 B4i-Bridge
 
 ### 6.7 我的第一个 B4i 程序（MyFirstProgram.b4i）
+
+步骤要点：创建 B4XPages 项目、设置 ApplicationLabel/包名、在 Designer 设计布局、用 B4i-Bridge/构建服务编译部署。页面逻辑可复用 B4XMainPage 的 B4X 代码。
+
 ### 6.8 第二个 B4i 程序（SecondProgram.b4i）
+
+在第一个程序基础上增加更多控件与交互，练习布局与事件处理。
 
 ## 7 B4J 入门
 
@@ -255,7 +317,12 @@ End Sub
 #### 7.2.1 配置附加库文件夹
 
 ### 7.3 我的第一个 B4J 程序（MyFirstProgram.b4j）
+
+步骤要点：创建 B4XPages 项目、设置包名与窗体尺寸、在 Designer 设计布局、编写 `B4XPage_Created`/按钮事件代码并运行。
+
 ### 7.4 第二个 B4J 程序（SecondProgram.b4j）
+
+在第一个程序基础上增加更多控件与交互，练习布局与事件处理。
 
 B4J 项目通常包含：
 
