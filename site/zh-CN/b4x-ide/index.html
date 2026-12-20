@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B4X 集成开发环境 · B4X 手册简体中文</title>
+  <meta name="description" content="B4X 集成开发环境（B4X 手册简体中文版）">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="page-guide" data-root="../../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../../glossary/index.html">术语表</a>
+    <a class="header-link" href="../../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item active" href="../../zh-CN/b4x-ide/index.html"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-visual-designer/index.html"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-custom-views/index.html"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4xpages/index.html"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-graphics/index.html"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/xui/index.html"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4r-example-projects/index.html"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/help-tools/index.html"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/sqlite-database/index.html"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/javaobject-nativeobject/index.html"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-published">已发布</span></a></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item" href="../../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item" href="../../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 11 / 12 本，约 914 / 1,155 页。</p><div class="mini-bar"><span style="width:79%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="sep">/</span><span aria-current="page">B4X 集成开发环境</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">B4X 手册 · 简体中文</p>
+  <h1>B4X 集成开发环境</h1>
+  <p class="lead">B4X 集成开发环境（B4X 手册简体中文版）</p>
+  <div class="meta-chips">
+    <span class="chip chip-strong">已发布</span>
+    <span class="chip">Edition 2.6</span>
+    <span class="chip">更新 2025-04-22</span>
+    <span class="chip">145 页</span>
+    <span class="chip"><a href="https://www.b4x.com/guides/B4XIDE.html" target="_blank" rel="noopener">官方英文版 ↗</a></span>
+  </div>
+</header>
+
+      <article class="doc-content">
+        <blockquote class="source-note">
+<p><strong>B4X 手册 · 简体中文版</strong></p>
+<p>原文版本：Edition 2.6 · 最后更新：2025-04-22<br/>
+适用版本：B4A 12.80 · B4i 8.50 · B4J 10.00 · B4R 4.00<br/>
+主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）<br/>
+版权：© 2025 Anywhere Software<br/>
+英文原版：<a href="https://www.b4x.com/guides/B4XIDE.html" rel="noopener" target="_blank">B4X IDE</a></p>
+</blockquote>
+<p>本中文版基于官方英文原版整理，保留原文截图与代码。代码、关键字和 API 名称保持英文；界面标签首次出现时附英文原文。</p>
+<blockquote>
+<p>说明：本章为 Phase 3 初稿。IDE 手册篇幅较大（145 页），本稿覆盖主要菜单、编辑器、标签页、库/文件/日志、导航与调试等核心工作流；原书中的大量逐步截图和细节将在后续校订中继续补齐。</p>
+</blockquote>
+<h2 id="sec-1-b4x-平台"><a aria-hidden="true" class="heading-anchor" href="#sec-1-b4x-平台">#</a>1 B4X 平台</h2>
+<p>B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R）。</p>
+<p><img alt="B4X 平台" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<h2 id="sec-2-ide-总览"><a aria-hidden="true" class="heading-anchor" href="#sec-2-ide-总览">#</a>2 IDE 总览</h2>
+<p>B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Development Environment)。</p>
+<h3 id="sec-2-1-创建新项目"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-创建新项目">#</a>2.1 创建新项目</h3>
+<h4 id="sec-2-1-1-创建新的-b4a-或-b4i-项目"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-1-创建新的-b4a-或-b4i-项目">#</a>2.1.1 创建新的 B4A 或 B4i 项目</h4>
+<p>通过 <code>File</code>（文件）&gt; <code>New</code>（新建）选择对应平台模板。</p>
+<h4 id="sec-2-1-2-创建新的-b4j-项目"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-2-创建新的-b4j-项目">#</a>2.1.2 创建新的 B4J 项目</h4>
+<p>同样通过新建项目对话框选择 B4J 模板。</p>
+<h3 id="sec-2-2-打开现有项目"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-打开现有项目">#</a>2.2 打开现有项目</h3>
+<p>通过 <code>File</code>（文件）&gt; <code>Open</code>（打开）选择项目文件（<code>.b4a</code> / <code>.b4i</code> / <code>.b4j</code> / <code>.b4r</code>）。</p>
+<h2 id="sec-3-标题栏-菜单与工具栏"><a aria-hidden="true" class="heading-anchor" href="#sec-3-标题栏-菜单与工具栏">#</a>3 标题栏、菜单与工具栏</h2>
+<h3 id="sec-3-1-标题栏"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-标题栏">#</a>3.1 标题栏</h3>
+<p>显示当前项目/文件等信息。</p>
+<h4 id="sec-3-1-1-最近代码位置-autobookmarks"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-1-最近代码位置-autobookmarks">#</a>3.1.1 最近代码位置（AutoBookmarks）</h4>
+<p>可快速回到最近编辑位置。</p>
+<h4 id="sec-3-1-2-快速搜索框"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-2-快速搜索框">#</a>3.1.2 快速搜索框</h4>
+<p>用于在 IDE 中快速查找。</p>
+<h3 id="sec-3-2-工具栏"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-工具栏">#</a>3.2 工具栏</h3>
+<p>提供常用操作按钮（保存、运行、调试等）。</p>
+<h3 id="sec-3-3-file-文件-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-file-文件-菜单">#</a>3.3 File（文件）菜单</h3>
+<p>新建、打开、保存、导出等。</p>
+<h3 id="sec-3-4-edit-编辑-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-4-edit-编辑-菜单">#</a>3.4 Edit（编辑）菜单</h3>
+<p>撤销/重做、查找/替换、注释等。</p>
+<h3 id="sec-3-5-project-项目-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-project-项目-菜单">#</a>3.5 Project（项目）菜单</h3>
+<p>编译、构建、添加模块等。</p>
+<h4 id="sec-3-5-1-添加新模块"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-1-添加新模块">#</a>3.5.1 添加新模块</h4>
+<p>可添加 Standard Class、Service、Code Module、B4XPage 等（按平台）。</p>
+<h5 id="sec-3-5-1-1-类模块"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-1-1-类模块">#</a>3.5.1.1 类模块</h5>
+<p>用于类与 CustomView。</p>
+<h4 id="sec-3-5-2-添加现有模块"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-2-添加现有模块">#</a>3.5.2 添加现有模块</h4>
+<p>可链接已有模块文件。</p>
+<h4 id="sec-3-5-3-b4j-构建独立包"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-3-b4j-构建独立包">#</a>3.5.3 B4J 构建独立包</h4>
+<p>用于打包 B4J 独立发布版本。</p>
+<h3 id="sec-3-6-tools-工具-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-tools-工具-菜单">#</a>3.6 Tools（工具）菜单</h3>
+<h4 id="sec-3-6-1-ide-options-ide-选项"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-ide-options-ide-选项">#</a>3.6.1 IDE Options（IDE 选项）</h4>
+<h5 id="sec-3-6-1-1-language-语言"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-1-language-语言">#</a>3.6.1.1 Language（语言）</h5>
+<h5 id="sec-3-6-1-2-themes-主题"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-2-themes-主题">#</a>3.6.1.2 Themes（主题）</h5>
+<h5 id="sec-3-6-1-3-font-picker-字体选择"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-3-font-picker-字体选择">#</a>3.6.1.3 Font Picker（字体选择）</h5>
+<h5 id="sec-3-6-1-4-auto-save-自动保存"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-4-auto-save-自动保存">#</a>3.6.1.4 Auto Save（自动保存）</h5>
+<h5 id="sec-3-6-1-5-auto-backup-自动备份"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-5-auto-backup-自动备份">#</a>3.6.1.5 Auto Backup（自动备份）</h5>
+<h5 id="sec-3-6-1-6-configure-process-timeout-配置进程超时"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-6-configure-process-timeout-配置进程超时">#</a>3.6.1.6 Configure Process Timeout（配置进程超时）</h5>
+<h5 id="sec-3-6-1-7-disable-implicit-auto-completion-禁用隐式自动完成"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-7-disable-implicit-auto-completion-禁用隐式自动完成">#</a>3.6.1.7 Disable Implicit Auto Completion（禁用隐式自动完成）</h5>
+<h4 id="sec-3-6-2-take-screenshot-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-2-take-screenshot-b4a">#</a>3.6.2 Take Screenshot（B4A）</h4>
+<h4 id="sec-3-6-3-create-video-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-3-create-video-b4a">#</a>3.6.3 Create Video（B4A）</h4>
+<h4 id="sec-3-6-4-clean-files-folder-unused-files"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-4-clean-files-folder-unused-files">#</a>3.6.4 Clean Files Folder (unused files)</h4>
+<h4 id="sec-3-6-5-clean-project"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-5-clean-project">#</a>3.6.5 Clean Project</h4>
+<h4 id="sec-3-6-6-configure-paths-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-6-configure-paths-配置路径">#</a>3.6.6 Configure Paths（配置路径）</h4>
+<p>需要正确配置 javac、SDK、附加库等路径（按平台不同）。</p>
+<h4 id="sec-3-6-7-sdk-manager-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-7-sdk-manager-b4a">#</a>3.6.7 SDK Manager（B4A）</h4>
+<h4 id="sec-3-6-8-jetifier-androidx-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-8-jetifier-androidx-b4a">#</a>3.6.8 Jetifier / AndroidX（B4A）</h4>
+<h3 id="sec-3-7-windows-窗口-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-7-windows-窗口-菜单">#</a>3.7 Windows（窗口）菜单</h3>
+<p>显示/隐藏日志、库管理器、文件管理器等窗口。</p>
+<h3 id="sec-3-8-help-帮助-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-8-help-帮助-菜单">#</a>3.8 Help（帮助）菜单</h3>
+<ul>
+<li>Online Help（在线帮助）</li>
+<li>About（关于）</li>
+</ul>
+<h3 id="sec-3-9-右键菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-右键菜单">#</a>3.9 右键菜单</h3>
+<p>代码区和标签页支持上下文菜单。</p>
+<h3 id="sec-3-10-编译模式"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-编译模式">#</a>3.10 编译模式</h3>
+<h4 id="sec-3-10-1-b4a-和-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-1-b4a-和-b4j">#</a>3.10.1 B4A 和 B4J</h4>
+<p>包括 Debug、Release、Release (obfuscated) 等模式。</p>
+<h4 id="sec-3-10-2-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-2-b4i">#</a>3.10.2 B4i</h4>
+<h4 id="sec-3-10-3-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-3-b4r">#</a>3.10.3 B4R</h4>
+<h2 id="sec-4-代码区"><a aria-hidden="true" class="heading-anchor" href="#sec-4-代码区">#</a>4 代码区</h2>
+<h3 id="sec-4-1-拆分代码区"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-拆分代码区">#</a>4.1 拆分代码区</h3>
+<p>可同时查看同一文件或不同文件的多个区域。</p>
+<h3 id="sec-4-2-新版本提示"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-新版本提示">#</a>4.2 新版本提示</h3>
+<h3 id="sec-4-3-ide-文本大小"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-ide-文本大小">#</a>4.3 IDE 文本大小</h3>
+<p>可调整编辑器字体大小。</p>
+<h3 id="sec-4-4-代码头部属性"><a aria-hidden="true" class="heading-anchor" href="#sec-4-4-代码头部属性">#</a>4.4 代码头部属性</h3>
+<h4 id="sec-4-4-1-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-4-4-1-b4a">#</a>4.4.1 B4A</h4>
+<ul>
+<li>Project Attributes</li>
+<li>Activity Attributes</li>
+<li>Service Attributes</li>
+</ul>
+<h4 id="sec-4-4-2-b4i-4-4-3-b4j-4-4-4-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-4-2-b4i-4-4-3-b4j-4-4-4-b4r">#</a>4.4.2 B4i / 4.4.3 B4J / 4.4.4 B4R</h4>
+<p>不同平台有对应的项目/模块属性。</p>
+<h3 id="sec-4-5-撤销-重做"><a aria-hidden="true" class="heading-anchor" href="#sec-4-5-撤销-重做">#</a>4.5 撤销 / 重做</h3>
+<h3 id="sec-4-6-折叠子程序"><a aria-hidden="true" class="heading-anchor" href="#sec-4-6-折叠子程序">#</a>4.6 折叠子程序</h3>
+<h3 id="sec-4-7-折叠整个代码"><a aria-hidden="true" class="heading-anchor" href="#sec-4-7-折叠整个代码">#</a>4.7 折叠整个代码</h3>
+<h3 id="sec-4-8-regions"><a aria-hidden="true" class="heading-anchor" href="#sec-4-8-regions">#</a>4.8 #Regions</h3>
+<pre class="code-pre"><code class="language-b4x">#Region Project Attributes
+#<span class="tok-k">End</span> Region</code></pre>
+<h3 id="sec-4-9-toggle-outlining-ctrl-0"><a aria-hidden="true" class="heading-anchor" href="#sec-4-9-toggle-outlining-ctrl-0">#</a>4.9 Toggle Outlining（Ctrl + 0）</h3>
+<h3 id="sec-4-10-复制选中文本块"><a aria-hidden="true" class="heading-anchor" href="#sec-4-10-复制选中文本块">#</a>4.10 复制选中文本块</h3>
+<h3 id="sec-4-11-上移-下移行-alt-up-alt-down"><a aria-hidden="true" class="heading-anchor" href="#sec-4-11-上移-下移行-alt-up-alt-down">#</a>4.11 上移/下移行（Alt + Up / Alt + Down）</h3>
+<h3 id="sec-4-12-查找-替换"><a aria-hidden="true" class="heading-anchor" href="#sec-4-12-查找-替换">#</a>4.12 查找 / 替换</h3>
+<h3 id="sec-4-13-注释与取消注释"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-注释与取消注释">#</a>4.13 注释与取消注释</h3>
+<h3 id="sec-4-14-书签"><a aria-hidden="true" class="heading-anchor" href="#sec-4-14-书签">#</a>4.14 书签</h3>
+<h3 id="sec-4-15-缩进"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-缩进">#</a>4.15 缩进</h3>
+<h3 id="sec-4-16-自动格式化"><a aria-hidden="true" class="heading-anchor" href="#sec-4-16-自动格式化">#</a>4.16 自动格式化</h3>
+<h3 id="sec-4-17-悬停文档提示"><a aria-hidden="true" class="heading-anchor" href="#sec-4-17-悬停文档提示">#</a>4.17 悬停文档提示</h3>
+<p>鼠标悬停在子程序、关键字、对象、变量类型、视图类型上可显示文档提示。</p>
+<h3 id="sec-4-18-自动完成-auto-completion"><a aria-hidden="true" class="heading-anchor" href="#sec-4-18-自动完成-auto-completion">#</a>4.18 自动完成（Auto Completion）</h3>
+<p>输入时显示成员和参数提示，提高编码效率。</p>
+<h3 id="sec-4-19-goto-identifier"><a aria-hidden="true" class="heading-anchor" href="#sec-4-19-goto-identifier">#</a>4.19 Goto Identifier</h3>
+<h3 id="sec-4-20-复制代码片段"><a aria-hidden="true" class="heading-anchor" href="#sec-4-20-复制代码片段">#</a>4.20 复制代码片段</h3>
+<h3 id="sec-4-21-内置文档"><a aria-hidden="true" class="heading-anchor" href="#sec-4-21-内置文档">#</a>4.21 内置文档</h3>
+<p>可在 IDE 内查看对象/方法文档并复制示例。</p>
+<h4 id="sec-4-21-2-create-type-routine"><a aria-hidden="true" class="heading-anchor" href="#sec-4-21-2-create-type-routine">#</a>4.21.2 Create Type routine</h4>
+<h4 id="sec-4-21-3-在-ide-中跳转到最近位置"><a aria-hidden="true" class="heading-anchor" href="#sec-4-21-3-在-ide-中跳转到最近位置">#</a>4.21.3 在 IDE 中跳转到最近位置</h4>
+<h3 id="sec-4-22-跳转到代码行"><a aria-hidden="true" class="heading-anchor" href="#sec-4-22-跳转到代码行">#</a>4.22 跳转到代码行</h3>
+<h3 id="sec-4-23-跳转到子程序"><a aria-hidden="true" class="heading-anchor" href="#sec-4-23-跳转到子程序">#</a>4.23 跳转到子程序</h3>
+<h3 id="sec-4-24-高亮相同词"><a aria-hidden="true" class="heading-anchor" href="#sec-4-24-高亮相同词">#</a>4.24 高亮相同词</h3>
+<h3 id="sec-4-25-断点"><a aria-hidden="true" class="heading-anchor" href="#sec-4-25-断点">#</a>4.25 断点</h3>
+<p>点击代码左侧边栏可设置/取消断点。</p>
+<h3 id="sec-4-26-color-picker-颜色选择器"><a aria-hidden="true" class="heading-anchor" href="#sec-4-26-color-picker-颜色选择器">#</a>4.26 Color Picker（颜色选择器）</h3>
+<h3 id="sec-4-27-icon-picker-图标选择器"><a aria-hidden="true" class="heading-anchor" href="#sec-4-27-icon-picker-图标选择器">#</a>4.27 Icon Picker（图标选择器）</h3>
+<h3 id="sec-4-28-左侧颜色标记"><a aria-hidden="true" class="heading-anchor" href="#sec-4-28-左侧颜色标记">#</a>4.28 左侧颜色标记</h3>
+<h3 id="sec-4-29-注释链接-ctrl-点击"><a aria-hidden="true" class="heading-anchor" href="#sec-4-29-注释链接-ctrl-点击">#</a>4.29 注释链接（Ctrl + 点击）</h3>
+<p>支持 <code>http(s)://</code>、<code>file://</code>、<code>ide://</code> 等链接。</p>
+<h4 id="sec-4-29-3-ide"><a aria-hidden="true" class="heading-anchor" href="#sec-4-29-3-ide">#</a>4.29.3 ide://</h4>
+<p>可用于跳转或运行命令，例如打开其他 IDE/项目。</p>
+<h3 id="sec-4-30-ctrl-click-布局文件名打开-designer"><a aria-hidden="true" class="heading-anchor" href="#sec-4-30-ctrl-click-布局文件名打开-designer">#</a>4.30 Ctrl + Click 布局文件名打开 Designer</h3>
+<h2 id="sec-5-标签页"><a aria-hidden="true" class="heading-anchor" href="#sec-5-标签页">#</a>5 标签页</h2>
+<p>IDE 下方/侧边包含多个功能标签页。</p>
+<h3 id="sec-5-1-浮动标签页窗口"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-浮动标签页窗口">#</a>5.1 浮动标签页窗口</h3>
+<h3 id="sec-5-2-float-浮动"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-float-浮动">#</a>5.2 Float（浮动）</h3>
+<h3 id="sec-5-3-auto-hide-自动隐藏"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-auto-hide-自动隐藏">#</a>5.3 Auto Hide（自动隐藏）</h3>
+<h3 id="sec-5-4-close-关闭"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-close-关闭">#</a>5.4 Close（关闭）</h3>
+<h3 id="sec-5-5-modules-模块-与子程序列表"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-modules-模块-与子程序列表">#</a>5.5 Modules（模块）与子程序列表</h3>
+<p>显示模块、子程序，便于导航。</p>
+<ul>
+<li>支持模块分组</li>
+<li>支持相对/绝对路径链接模块</li>
+<li><code>Ctrl + E</code> 搜索子程序/模块/行号</li>
+</ul>
+<h3 id="sec-5-6-files-manager-文件管理器-b4a-b4i-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-files-manager-文件管理器-b4a-b4i-b4j">#</a>5.6 Files Manager（文件管理器，B4A/B4i/B4J）</h3>
+<p>用于管理项目 Files 文件夹中的资源。</p>
+<ul>
+<li>添加/移除文件</li>
+<li>同步文件</li>
+<li>过滤文件</li>
+<li>配置外部编辑器</li>
+</ul>
+<h3 id="sec-5-7-logs-日志"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-logs-日志">#</a>5.7 Logs（日志）</h3>
+<p>显示编译和运行日志。</p>
+<h4 id="sec-5-7-1-jump-to"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-1-jump-to">#</a>5.7.1 Jump to …</h4>
+<p>可从日志跳转到代码位置。</p>
+<h4 id="sec-5-7-2-编译警告"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-2-编译警告">#</a>5.7.2 编译警告</h4>
+<h5 id="sec-5-7-2-1-忽略警告"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-2-1-忽略警告">#</a>5.7.2.1 忽略警告</h5>
+<h5 id="sec-5-7-2-2-警告列表"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-2-2-警告列表">#</a>5.7.2.2 警告列表</h5>
+<h3 id="sec-5-8-libraries-manager-库管理器"><a aria-hidden="true" class="heading-anchor" href="#sec-5-8-libraries-manager-库管理器">#</a>5.8 Libraries Manager（库管理器）</h3>
+<p>勾选项目使用的库。</p>
+<ul>
+<li>搜索库</li>
+<li>查看在线版本号</li>
+<li>过滤</li>
+<li>右键菜单</li>
+</ul>
+<h3 id="sec-5-9-quick-search-快速搜索"><a aria-hidden="true" class="heading-anchor" href="#sec-5-9-quick-search-快速搜索">#</a>5.9 Quick Search（快速搜索）</h3>
+<p>全局快速搜索代码内容。</p>
+<h3 id="sec-5-10-find-all-references-f7"><a aria-hidden="true" class="heading-anchor" href="#sec-5-10-find-all-references-f7">#</a>5.10 Find All References（F7）</h3>
+<p>查找变量/子程序/类型等引用位置。</p>
+<h2 id="sec-6-直接从-ide-打开布局文件"><a aria-hidden="true" class="heading-anchor" href="#sec-6-直接从-ide-打开布局文件">#</a>6 直接从 IDE 打开布局文件</h2>
+<h3 id="sec-6-1-在代码中直接打开"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-在代码中直接打开">#</a>6.1 在代码中直接打开</h3>
+<p>Ctrl + 点击布局文件名。</p>
+<h3 id="sec-6-2-从-files-manager-打开"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-从-files-manager-打开">#</a>6.2 从 Files Manager 打开</h3>
+<p>双击或通过上下文菜单打开。</p>
+<h2 id="sec-7-ide-导航"><a aria-hidden="true" class="heading-anchor" href="#sec-7-ide-导航">#</a>7 IDE 导航</h2>
+<ul>
+<li><code>Alt + Left / Alt + Right</code>：后退/前进</li>
+<li><code>Alt + N</code>：导航栈菜单</li>
+<li>分屏查看</li>
+<li><code>Ctrl + E</code>：搜索子程序或模块</li>
+<li><code>Ctrl + Click</code>：跳转到定义</li>
+<li><code>F7</code>：查找所有引用</li>
+<li><code>Ctrl + F</code>：快速搜索</li>
+<li>模块标签滚动</li>
+</ul>
+<h2 id="sec-8-调试"><a aria-hidden="true" class="heading-anchor" href="#sec-8-调试">#</a>8 调试</h2>
+<h3 id="sec-8-1-b4a-b4i-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-b4a-b4i-b4j">#</a>8.1 B4A、B4i、B4J</h3>
+<h4 id="sec-8-1-1-debug-模式"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-1-debug-模式">#</a>8.1.1 Debug 模式</h4>
+<p>使用 Debug 编译/运行，在断点处暂停并检查变量。</p>
+<p>调试工具栏常用操作：</p>
+<ul>
+<li>Run（F5）</li>
+<li>Step In（F8）</li>
+<li>Step Over（F9）</li>
+<li>Step Out（F10）</li>
+<li>Stop</li>
+<li>Restart（F11）</li>
+</ul>
+<h4 id="sec-8-1-2-debug-窗口"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-2-debug-窗口">#</a>8.1.2 Debug 窗口</h4>
+<ul>
+<li>状态按钮</li>
+<li>断点窗口</li>
+<li>Watch（监视）窗口</li>
+<li>对象窗口</li>
+</ul>
+<h4 id="sec-8-1-3-断点"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-3-断点">#</a>8.1.3 断点</h4>
+<p>可在关键代码行设置断点。</p>
+<h4 id="sec-8-1-4-使用日志"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-4-使用日志">#</a>8.1.4 使用日志</h4>
+<p>结合 <code>Log()</code> 与调试器定位问题。</p>
+<h4 id="sec-8-1-5-在调试器中修改代码"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-5-在调试器中修改代码">#</a>8.1.5 在调试器中修改代码</h4>
+<p>某些情况下可在调试流程中配合修改并重新运行（以 IDE 实际支持为准）。</p>
+<h4 id="sec-8-1-6-debug-legacy-模式-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-6-debug-legacy-模式-b4a">#</a>8.1.6 Debug (legacy) 模式（B4A）</h4>
+<p>旧版调试模式（兼容场景）。</p>
+<h3 id="sec-8-2-调试-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-2-调试-b4r">#</a>8.2 调试 B4R</h3>
+<p>B4R 支持板载调试流程（按板卡和配置）。示例可参考 TrafficLight 项目。</p>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>来源与版本</h2>
+  <p>英文原文：<a href="https://www.b4x.com/guides/B4XIDE.html" target="_blank" rel="noopener">B4X IDE</a> · Edition 2.6 · 更新 2025-04-22</p>
+  <p>官方手册与源码压缩包：<a href="https://www.b4x.com/android/files/Booklets.zip" target="_blank" rel="noopener">Booklets.zip</a> · 元数据见 <a href="../../sources.yml">sources.yml</a></p>
+  <p>版权：© 2024 Anywhere Software。主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）。中文译文基于现有译稿整理，保留原文截图与代码；完整来源与许可说明见 <a href="../../index.html">首页</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../../zh-CN/b4x-language/index.html"><span class="dir">← 上一本</span>B4X 语言</a>
+  <a class="next" href="../../zh-CN/b4x-visual-designer/index.html"><span class="dir">下一本 →</span>B4X 可视化设计器</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-ide-总览">2 IDE 总览</a><ul><li class="toc-l3"><a href="#sec-2-1-创建新项目">2.1 创建新项目</a></li><li class="toc-l3"><a href="#sec-2-2-打开现有项目">2.2 打开现有项目</a></li></ul></li><li class="toc-l2"><a href="#sec-3-标题栏-菜单与工具栏">3 标题栏、菜单与工具栏</a><ul><li class="toc-l3"><a href="#sec-3-1-标题栏">3.1 标题栏</a></li><li class="toc-l3"><a href="#sec-3-2-工具栏">3.2 工具栏</a></li><li class="toc-l3"><a href="#sec-3-3-file-文件-菜单">3.3 File（文件）菜单</a></li><li class="toc-l3"><a href="#sec-3-4-edit-编辑-菜单">3.4 Edit（编辑）菜单</a></li><li class="toc-l3"><a href="#sec-3-5-project-项目-菜单">3.5 Project（项目）菜单</a></li><li class="toc-l3"><a href="#sec-3-6-tools-工具-菜单">3.6 Tools（工具）菜单</a></li><li class="toc-l3"><a href="#sec-3-7-windows-窗口-菜单">3.7 Windows（窗口）菜单</a></li><li class="toc-l3"><a href="#sec-3-8-help-帮助-菜单">3.8 Help（帮助）菜单</a></li><li class="toc-l3"><a href="#sec-3-9-右键菜单">3.9 右键菜单</a></li><li class="toc-l3"><a href="#sec-3-10-编译模式">3.10 编译模式</a></li></ul></li><li class="toc-l2"><a href="#sec-4-代码区">4 代码区</a><ul><li class="toc-l3"><a href="#sec-4-1-拆分代码区">4.1 拆分代码区</a></li><li class="toc-l3"><a href="#sec-4-2-新版本提示">4.2 新版本提示</a></li><li class="toc-l3"><a href="#sec-4-3-ide-文本大小">4.3 IDE 文本大小</a></li><li class="toc-l3"><a href="#sec-4-4-代码头部属性">4.4 代码头部属性</a></li><li class="toc-l3"><a href="#sec-4-5-撤销-重做">4.5 撤销 / 重做</a></li><li class="toc-l3"><a href="#sec-4-6-折叠子程序">4.6 折叠子程序</a></li><li class="toc-l3"><a href="#sec-4-7-折叠整个代码">4.7 折叠整个代码</a></li><li class="toc-l3"><a href="#sec-4-8-regions">4.8 #Regions</a></li><li class="toc-l3"><a href="#sec-4-9-toggle-outlining-ctrl-0">4.9 Toggle Outlining（Ctrl + 0）</a></li><li class="toc-l3"><a href="#sec-4-10-复制选中文本块">4.10 复制选中文本块</a></li><li class="toc-l3"><a href="#sec-4-11-上移-下移行-alt-up-alt-down">4.11 上移/下移行（Alt + Up / Alt + Down）</a></li><li class="toc-l3"><a href="#sec-4-12-查找-替换">4.12 查找 / 替换</a></li><li class="toc-l3"><a href="#sec-4-13-注释与取消注释">4.13 注释与取消注释</a></li><li class="toc-l3"><a href="#sec-4-14-书签">4.14 书签</a></li><li class="toc-l3"><a href="#sec-4-15-缩进">4.15 缩进</a></li><li class="toc-l3"><a href="#sec-4-16-自动格式化">4.16 自动格式化</a></li><li class="toc-l3"><a href="#sec-4-17-悬停文档提示">4.17 悬停文档提示</a></li><li class="toc-l3"><a href="#sec-4-18-自动完成-auto-completion">4.18 自动完成（Auto Completion）</a></li><li class="toc-l3"><a href="#sec-4-19-goto-identifier">4.19 Goto Identifier</a></li><li class="toc-l3"><a href="#sec-4-20-复制代码片段">4.20 复制代码片段</a></li><li class="toc-l3"><a href="#sec-4-21-内置文档">4.21 内置文档</a></li><li class="toc-l3"><a href="#sec-4-22-跳转到代码行">4.22 跳转到代码行</a></li><li class="toc-l3"><a href="#sec-4-23-跳转到子程序">4.23 跳转到子程序</a></li><li class="toc-l3"><a href="#sec-4-24-高亮相同词">4.24 高亮相同词</a></li><li class="toc-l3"><a href="#sec-4-25-断点">4.25 断点</a></li><li class="toc-l3"><a href="#sec-4-26-color-picker-颜色选择器">4.26 Color Picker（颜色选择器）</a></li><li class="toc-l3"><a href="#sec-4-27-icon-picker-图标选择器">4.27 Icon Picker（图标选择器）</a></li><li class="toc-l3"><a href="#sec-4-28-左侧颜色标记">4.28 左侧颜色标记</a></li><li class="toc-l3"><a href="#sec-4-29-注释链接-ctrl-点击">4.29 注释链接（Ctrl + 点击）</a></li><li class="toc-l3"><a href="#sec-4-30-ctrl-click-布局文件名打开-designer">4.30 Ctrl + Click 布局文件名打开 Designer</a></li></ul></li><li class="toc-l2"><a href="#sec-5-标签页">5 标签页</a><ul><li class="toc-l3"><a href="#sec-5-1-浮动标签页窗口">5.1 浮动标签页窗口</a></li><li class="toc-l3"><a href="#sec-5-2-float-浮动">5.2 Float（浮动）</a></li><li class="toc-l3"><a href="#sec-5-3-auto-hide-自动隐藏">5.3 Auto Hide（自动隐藏）</a></li><li class="toc-l3"><a href="#sec-5-4-close-关闭">5.4 Close（关闭）</a></li><li class="toc-l3"><a href="#sec-5-5-modules-模块-与子程序列表">5.5 Modules（模块）与子程序列表</a></li><li class="toc-l3"><a href="#sec-5-6-files-manager-文件管理器-b4a-b4i-b4j">5.6 Files Manager（文件管理器，B4A/B4i/B4J）</a></li><li class="toc-l3"><a href="#sec-5-7-logs-日志">5.7 Logs（日志）</a></li><li class="toc-l3"><a href="#sec-5-8-libraries-manager-库管理器">5.8 Libraries Manager（库管理器）</a></li><li class="toc-l3"><a href="#sec-5-9-quick-search-快速搜索">5.9 Quick Search（快速搜索）</a></li><li class="toc-l3"><a href="#sec-5-10-find-all-references-f7">5.10 Find All References（F7）</a></li></ul></li><li class="toc-l2"><a href="#sec-6-直接从-ide-打开布局文件">6 直接从 IDE 打开布局文件</a><ul><li class="toc-l3"><a href="#sec-6-1-在代码中直接打开">6.1 在代码中直接打开</a></li><li class="toc-l3"><a href="#sec-6-2-从-files-manager-打开">6.2 从 Files Manager 打开</a></li></ul></li><li class="toc-l2"><a href="#sec-7-ide-导航">7 IDE 导航</a></li><li class="toc-l2"><a href="#sec-8-调试">8 调试</a><ul><li class="toc-l3"><a href="#sec-8-1-b4a-b4i-b4j">8.1 B4A、B4i、B4J</a></li><li class="toc-l3"><a href="#sec-8-2-调试-b4r">8.2 调试 B4R</a></li></ul></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
