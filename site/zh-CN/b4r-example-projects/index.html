@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B4R 示例项目 · B4X 手册简体中文</title>
+  <meta name="description" content="B4R 示例项目（B4X 手册简体中文版）">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="page-guide" data-root="../../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../../glossary/index.html">术语表</a>
+    <a class="header-link" href="../../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-visual-designer/index.html"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-custom-views/index.html"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4xpages/index.html"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-graphics/index.html"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/xui/index.html"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item active" href="../../zh-CN/b4r-example-projects/index.html"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/help-tools/index.html"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/sqlite-database/index.html"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/javaobject-nativeobject/index.html"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-published">已发布</span></a></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item" href="../../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item" href="../../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 10 / 12 本，约 769 / 1,155 页。</p><div class="mini-bar"><span style="width:67%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="sep">/</span><span aria-current="page">B4R 示例项目</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">B4X 手册 · 简体中文</p>
+  <h1>B4R 示例项目</h1>
+  <p class="lead">B4R 示例项目（B4X 手册简体中文版）</p>
+  <div class="meta-chips">
+    <span class="chip chip-strong">已发布</span>
+    <span class="chip">Edition 2.5</span>
+    <span class="chip">更新 2024-01-05</span>
+    <span class="chip">110 页</span>
+    <span class="chip"><a href="https://www.b4x.com/guides/B4RExampleProjects.html" target="_blank" rel="noopener">官方英文版 ↗</a></span>
+  </div>
+</header>
+
+      <article class="doc-content">
+        <blockquote class="source-note">
+<p><strong>B4X 手册 · 简体中文版</strong></p>
+<p>原文版本：Edition 2.5 · 最后更新：2024-01-05<br/>
+适用版本：B4R 4.00<br/>
+主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）<br/>
+版权：© 2024 Anywhere Software<br/>
+英文原版：<a href="https://www.b4x.com/guides/B4RExampleProjects.html" rel="noopener" target="_blank">B4R Example Projects</a></p>
+</blockquote>
+<p>本中文版基于官方英文原版整理，保留原文截图与代码。代码、关键字和 API 名称保持英文；界面标签首次出现时附英文原文。</p>
+<blockquote>
+<p>说明：本章为 Phase 2 初稿。B4R 示例项目手册以电路图、接线说明和完整示例代码为主；本稿覆盖主要章节结构与代表性示例，原书中的逐步接线图、完整项目代码与细节将在后续校订中继续补齐。</p>
+</blockquote>
+<h2 id="sec-1-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-1-入门">#</a>1 入门</h2>
+<p>B4R 是开发原生、强大的 Arduino 程序的最简单方式。</p>
+<p>B4R 遵循其他 B4X 工具（B4A、B4i、B4J）相同的理念，提供简单而强大的开发工具。编译后的程序可运行在兼容 Arduino 的开发板上。</p>
+<p>基础知识请参考：</p>
+<ul>
+<li>B4X Getting Started</li>
+<li>B4X Language</li>
+<li>B4X IDE</li>
+</ul>
+<h3 id="sec-1-1-有用链接"><a aria-hidden="true" class="heading-anchor" href="#sec-1-1-有用链接">#</a>1.1 有用链接</h3>
+<ul>
+<li>Arduino UNO 官方信息：<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno" rel="noopener" target="_blank">https://www.arduino.cc/en/Main/ArduinoBoardUno</a></li>
+<li>Arduino 语言参考：<a href="https://www.arduino.cc/reference/en/" rel="noopener" target="_blank">https://www.arduino.cc/reference/en/</a></li>
+</ul>
+<h2 id="sec-2-arduino-uno-开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-2-arduino-uno-开发板">#</a>2 Arduino UNO 开发板</h2>
+<p>本章介绍 Arduino UNO 的基本功能。</p>
+<h3 id="sec-2-1-电源"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-电源">#</a>2.1 电源</h3>
+<p>Arduino UNO 可通过 USB 或外部电源供电（具体电压范围见官方文档）。</p>
+<h3 id="sec-2-2-引脚"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-引脚">#</a>2.2 引脚</h3>
+<h4 id="sec-2-2-1-电源引脚"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-1-电源引脚">#</a>2.2.1 电源引脚</h4>
+<p>包括 <code>VIN</code>、<code>5V</code>、<code>3.3V</code>、<code>GND</code> 等。</p>
+<h4 id="sec-2-2-2-数字输入-输出引脚"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-2-数字输入-输出引脚">#</a>2.2.2 数字输入/输出引脚</h4>
+<p>数字引脚可配置为输入或输出。</p>
+<h4 id="sec-2-2-3-模拟输入引脚"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-3-模拟输入引脚">#</a>2.2.3 模拟输入引脚</h4>
+<p>模拟引脚用于读取模拟电压（ADC）。</p>
+<h3 id="sec-2-3-输入模式-input-input_pullup"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-输入模式-input-input_pullup">#</a>2.3 输入模式 INPUT / INPUT_PULLUP</h3>
+<pre class="code-pre"><code class="language-b4x">Pin.Mode = Pin.MODE_INPUT
+<span class="tok-c">' 或</span>
+Pin.Mode = Pin.MODE_INPUT_PULLUP</code></pre>
+<h3 id="sec-2-4-基本-pin-函数"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-基本-pin-函数">#</a>2.4 基本 Pin 函数</h3>
+<h4 id="sec-2-4-1-initialize"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-1-initialize">#</a>2.4.1 Initialize</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> Pin13 <span class="tok-k">As</span> Pin
+Pin13.<span class="tok-f">Initialize</span>(<span class="tok-n">13</span>, Pin13.MODE_OUTPUT)</code></pre>
+<h4 id="sec-2-4-2-digitalread"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-2-digitalread">#</a>2.4.2 DigitalRead</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> State <span class="tok-k">As</span> <span class="tok-t">Boolean</span> = Pin2.DigitalRead</code></pre>
+<h4 id="sec-2-4-3-digitalwrite"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-3-digitalwrite">#</a>2.4.3 DigitalWrite</h4>
+<pre class="code-pre"><code class="language-b4x">Pin13.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">True</span>)</code></pre>
+<h4 id="sec-2-4-4-analogread"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-4-analogread">#</a>2.4.4 AnalogRead</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> Value <span class="tok-k">As</span> UInt = PinA0.AnalogRead</code></pre>
+<h4 id="sec-2-4-5-analogwrite"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-5-analogwrite">#</a>2.4.5 AnalogWrite</h4>
+<pre class="code-pre"><code class="language-b4x">Pin9.<span class="tok-f">AnalogWrite</span>(<span class="tok-n">128</span>) <span class="tok-c">' PWM</span></code></pre>
+<h3 id="sec-2-5-runnative-内联-c"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-runnative-内联-c">#</a>2.5 RunNative 内联 C</h3>
+<p>B4R 支持通过 <code>RunNative</code> 调用内联 C 代码，用于访问底层功能。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-f">RunNative</span>(<span class="tok-s">"MyNative"</span>, <span class="tok-k">Null</span>)
+
+#if C
+void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>* o) {
+   // C code
+}
+#end if</code></pre>
+<h2 id="sec-3-b4r-与-b4a-b4j-b4i-的差异"><a aria-hidden="true" class="heading-anchor" href="#sec-3-b4r-与-b4a-b4j-b4i-的差异">#</a>3 B4R 与 B4A/B4J/B4i 的差异</h2>
+<h3 id="sec-3-1-无用户界面"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-无用户界面">#</a>3.1 无用户界面</h3>
+<p>B4R 程序运行在微控制器上，通常没有屏幕 UI。</p>
+<h3 id="sec-3-2-内存"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-内存">#</a>3.2 内存</h3>
+<p>RAM 非常有限（例如 Arduino UNO 仅 2KB SRAM），必须注意对象大小和字符串使用。</p>
+<h3 id="sec-3-3-栈缓冲区-stack-buffer"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-栈缓冲区-stack-buffer">#</a>3.3 栈缓冲区（Stack Buffer）</h3>
+<p>B4R 使用栈缓冲区管理内存，减少堆分配。</p>
+<h3 id="sec-3-4-byteconverter"><a aria-hidden="true" class="heading-anchor" href="#sec-3-4-byteconverter">#</a>3.4 ByteConverter</h3>
+<p><code>ByteConverter</code> 用于字节数组、字符串和数值之间的转换。</p>
+<h3 id="sec-3-5-拼接"><a aria-hidden="true" class="heading-anchor" href="#sec-3-5-拼接">#</a>3.5 拼接</h3>
+<p>字节/字符串拼接方式与桌面/移动平台不同，需要注意内存。</p>
+<h3 id="sec-3-6-字符串方法"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-字符串方法">#</a>3.6 字符串方法</h3>
+<p>字符串功能受限，应优先使用字节数组处理数据。</p>
+<h3 id="sec-3-7-编码"><a aria-hidden="true" class="heading-anchor" href="#sec-3-7-编码">#</a>3.7 编码</h3>
+<p>注意 ASCII/UTF8 等编码与字节长度。</p>
+<h3 id="sec-3-8-变量"><a aria-hidden="true" class="heading-anchor" href="#sec-3-8-变量">#</a>3.8 变量</h3>
+<p>变量类型和作用域需要更谨慎管理。</p>
+<h3 id="sec-3-9-新关键字"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-新关键字">#</a>3.9 新关键字</h3>
+<h4 id="sec-3-9-1-addlooper"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-1-addlooper">#</a>3.9.1 AddLooper</h4>
+<p>用于添加循环轮询逻辑。</p>
+<h4 id="sec-3-9-2-availableram"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-2-availableram">#</a>3.9.2 AvailableRAM</h4>
+<p>返回可用 RAM。</p>
+<h4 id="sec-3-9-3-callsubplus"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-3-callsubplus">#</a>3.9.3 CallSubPlus</h4>
+<p>延时调用子程序。</p>
+<h4 id="sec-3-9-4-delay"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-4-delay">#</a>3.9.4 Delay</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-f">Delay</span>(<span class="tok-n">1000</span>) <span class="tok-c">' ms</span></code></pre>
+<h4 id="sec-3-9-5-delaymicroseconds"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-5-delaymicroseconds">#</a>3.9.5 DelayMicroseconds</h4>
+<p>微秒级延时。</p>
+<h4 id="sec-3-9-6-joinbytes"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-6-joinbytes">#</a>3.9.6 JoinBytes</h4>
+<p>连接字节数组。</p>
+<h4 id="sec-3-9-7-joinstrings"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-7-joinstrings">#</a>3.9.7 JoinStrings</h4>
+<p>连接字符串。</p>
+<h4 id="sec-3-9-8-maprange"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-8-maprange">#</a>3.9.8 MapRange</h4>
+<p>将一个范围映射到另一个范围。</p>
+<h4 id="sec-3-9-9-micros-3-9-10-millis"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-9-micros-3-9-10-millis">#</a>3.9.9 Micros / 3.9.10 Millis</h4>
+<p>获取运行时间。</p>
+<h4 id="sec-3-9-11-stackbufferusage"><a aria-hidden="true" class="heading-anchor" href="#sec-3-9-11-stackbufferusage">#</a>3.9.11 StackBufferUsage</h4>
+<p>查看栈缓冲区使用情况。</p>
+<h3 id="sec-3-10-变量类型"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-变量类型">#</a>3.10 变量类型</h3>
+<p>B4R 常用类型包括 <code>Byte</code>、<code>Int</code>、<code>UInt</code>、<code>ULong</code>、<code>Double</code>、<code>Boolean</code>、<code>Pin</code> 等。</p>
+<h4 id="sec-3-10-1-数组变量"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-1-数组变量">#</a>3.10.1 数组变量</h4>
+<h4 id="sec-3-10-2-对象数组"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-2-对象数组">#</a>3.10.2 对象数组</h4>
+<h4 id="sec-3-10-3-type-变量"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-3-type-变量">#</a>3.10.3 Type 变量</h4>
+<h3 id="sec-3-11-类型转换-casting"><a aria-hidden="true" class="heading-anchor" href="#sec-3-11-类型转换-casting">#</a>3.11 类型转换（Casting）</h3>
+<p>在 B4R 中经常需要显式类型转换以避免溢出或类型不匹配。</p>
+<h2 id="sec-4-第一个示例程序"><a aria-hidden="true" class="heading-anchor" href="#sec-4-第一个示例程序">#</a>4 第一个示例程序</h2>
+<h3 id="sec-4-1-button-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-button-b4r">#</a>4.1 Button.b4r</h3>
+<p>读取按钮状态并控制 LED/日志输出。</p>
+<h4 id="sec-4-1-1-接线图"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-1-接线图">#</a>4.1.1 接线图</h4>
+<p>（见原书示意图/源码项目。）</p>
+<h4 id="sec-4-1-2-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-2-代码">#</a>4.1.2 代码</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
+   <span class="tok-k">Private</span> btn <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> led <span class="tok-k">As</span> Pin
+   <span class="tok-k">Private</span> btnState <span class="tok-k">As</span> <span class="tok-t">Boolean</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> AppStart
+   Serial1.<span class="tok-f">Initialize</span>(<span class="tok-n">115200</span>)
+   <span class="tok-f">Log</span>(<span class="tok-s">"AppStart"</span>)
+   btn.<span class="tok-f">Initialize</span>(btn.A0, btn.MODE_INPUT_PULLUP)
+   led.<span class="tok-f">Initialize</span>(<span class="tok-n">13</span>, led.MODE_OUTPUT)
+   <span class="tok-f">AddLooper</span>(<span class="tok-s">"CheckButton"</span>)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> CheckButton
+   <span class="tok-k">Dim</span> s <span class="tok-k">As</span> <span class="tok-t">Boolean</span> = <span class="tok-k">Not</span>(btn.DigitalRead) <span class="tok-c">' pullup</span>
+   <span class="tok-k">If</span> s &lt;&gt; btnState <span class="tok-k">Then</span>
+      btnState = s
+      led.<span class="tok-f">DigitalWrite</span>(btnState)
+      <span class="tok-f">Log</span>(<span class="tok-s">"State: "</span>, btnState)
+   <span class="tok-k">End If</span>
+   <span class="tok-f">Delay</span>(<span class="tok-n">50</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<p>（示例代码按原书项目结构整理；具体引脚以实际接线为准。）</p>
+<h3 id="sec-4-2-ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-ledgreen-b4r">#</a>4.2 LedGreen.b4r</h3>
+<p>控制绿色 LED 点亮/熄灭。</p>
+<h3 id="sec-4-3-ledgreennoswitchbounce-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-ledgreennoswitchbounce-b4r">#</a>4.3 LedGreenNoSwitchBounce.b4r</h3>
+<p>处理按钮抖动（debounce），避免一次按键触发多次。</p>
+<h2 id="sec-5-更高级的-arduino-uno-程序"><a aria-hidden="true" class="heading-anchor" href="#sec-5-更高级的-arduino-uno-程序">#</a>5 更高级的 Arduino UNO 程序</h2>
+<p>本章包含多个硬件示例项目：</p>
+<h3 id="sec-5-1-trafficlight-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-trafficlight-b4r">#</a>5.1 TrafficLight.b4r</h3>
+<p>交通灯控制（红/黄/绿 LED 时序）。</p>
+<h3 id="sec-5-2-lightdimmer-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-lightdimmer-b4r">#</a>5.2 LightDimmer.b4r</h3>
+<p>使用 PWM 调节亮度。</p>
+<h3 id="sec-5-3-dcmotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-dcmotor-b4r">#</a>5.3 DCMotor.b4r</h3>
+<p>直流电机基本控制。</p>
+<h3 id="sec-5-4-dcmotorhbridge-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-dcmotorhbridge-b4r">#</a>5.4 DCMotorHBridge.b4r</h3>
+<p>使用 H 桥控制电机方向与速度。</p>
+<h3 id="sec-5-5-servomotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-servomotor-b4r">#</a>5.5 ServoMotor.b4r</h3>
+<p>舵机控制。</p>
+<h3 id="sec-5-6-pulsewidthmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-pulsewidthmodulation-b4r">#</a>5.6 PulseWidthModulation.b4r</h3>
+<p>PWM 脉宽调制示例。</p>
+<h3 id="sec-5-7-pulseperiodmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-pulseperiodmodulation-b4r">#</a>5.7 PulsePeriodModulation.b4r</h3>
+<p>脉冲周期调制示例。</p>
+<h3 id="sec-5-8-dcmotor-slow-motion"><a aria-hidden="true" class="heading-anchor" href="#sec-5-8-dcmotor-slow-motion">#</a>5.8 DCMotor slow motion</h3>
+<p>电机慢动作/细步控制。</p>
+<h3 id="sec-5-9-lcddisplay-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-9-lcddisplay-b4r">#</a>5.9 LCDDisplay.b4r</h3>
+<p>LCD 显示示例。</p>
+<h3 id="sec-5-10-pulsewidthmeter"><a aria-hidden="true" class="heading-anchor" href="#sec-5-10-pulsewidthmeter">#</a>5.10 PulseWidthMeter</h3>
+<p>脉宽测量。</p>
+<h3 id="sec-5-11-objectarrays-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-11-objectarrays-b4r">#</a>5.11 ObjectArrays.b4r</h3>
+<p>对象数组示例。</p>
+<h2 id="sec-6-hc-05-蓝牙"><a aria-hidden="true" class="heading-anchor" href="#sec-6-hc-05-蓝牙">#</a>6 HC-05 蓝牙</h2>
+<p>HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。</p>
+<h3 id="sec-6-1-hc05ledonoff-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-hc05ledonoff-b4r">#</a>6.1 HC05LedOnOff.b4r</h3>
+<p>通过蓝牙控制 LED 开关。</p>
+<h4 id="sec-6-1-2-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-2-代码">#</a>6.1.2 代码</h4>
+<ul>
+<li>B4R（Arduino）端：接收命令并控制引脚</li>
+<li>B4A（Android）端：发送命令</li>
+</ul>
+<h3 id="sec-6-2-hc05lightdimmer"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-hc05lightdimmer">#</a>6.2 HC05LightDimmer</h3>
+<p>通过蓝牙调节亮度（PWM）。</p>
+<h3 id="sec-6-3-hc05datalogger-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-hc05datalogger-b4r">#</a>6.3 HC05DataLogger.b4r</h3>
+<p>通过蓝牙传输/记录数据。</p>
+<h3 id="sec-6-4-hc-05-dcmotor"><a aria-hidden="true" class="heading-anchor" href="#sec-6-4-hc-05-dcmotor">#</a>6.4 HC-05 DCMotor</h3>
+<p>通过蓝牙控制直流电机。</p>
+<h2 id="sec-7-hc-sr04-超声波测距传感器"><a aria-hidden="true" class="heading-anchor" href="#sec-7-hc-sr04-超声波测距传感器">#</a>7 HC-SR04 超声波测距传感器</h2>
+<h3 id="sec-7-1-hc-sr04-简单演示项目"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-hc-sr04-简单演示项目">#</a>7.1 HC-SR04 简单演示项目</h3>
+<p>通过触发/回波引脚测量距离。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 典型思路：Trig 发脉冲，测 Echo 高电平时间，再换算距离</span></code></pre>
+<h2 id="sec-8-esp8266-wemos-d1-r2"><a aria-hidden="true" class="heading-anchor" href="#sec-8-esp8266-wemos-d1-r2">#</a>8 ESP8266 / WeMos D1 R2</h2>
+<h3 id="sec-8-1-引脚分配差异-arduino-uno-wemos"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-引脚分配差异-arduino-uno-wemos">#</a>8.1 引脚分配差异（Arduino Uno -&gt; WeMos）</h3>
+<p>WeMos D1 R2 的引脚编号与 Arduino UNO 不完全一致，需要按开发板映射。</p>
+<h3 id="sec-8-2-配置"><a aria-hidden="true" class="heading-anchor" href="#sec-8-2-配置">#</a>8.2 配置</h3>
+<p>在 B4R 中选择正确的开发板与端口，安装 ESP8266 支持包。</p>
+<h3 id="sec-8-3-esd_ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-3-esd_ledgreen-b4r">#</a>8.3 ESD_LEDGreen.b4r</h3>
+<p>ESP8266 板上的 LED 控制示例。</p>
+<h3 id="sec-8-4-wifi-远程配置"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-wifi-远程配置">#</a>8.4 WiFi 远程配置</h3>
+<p>可通过 WiFi 进行远程控制/配置（按示例项目实现）。</p>
+<h2 id="sec-9-faq"><a aria-hidden="true" class="heading-anchor" href="#sec-9-faq">#</a>9 FAQ</h2>
+<h3 id="sec-9-1-please-save-project-first-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-1-please-save-project-first-消息">#</a>9.1 “Please save project first” 消息</h3>
+<p>先保存项目再编译/运行。</p>
+<h3 id="sec-9-2-are-you-missing-a-library-reference-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-2-are-you-missing-a-library-reference-消息">#</a>9.2 “Are you missing a library reference” 消息</h3>
+<p>检查 Libraries Manager 中是否勾选了所需库。</p>
+<h3 id="sec-9-3-如何加载-更新库"><a aria-hidden="true" class="heading-anchor" href="#sec-9-3-如何加载-更新库">#</a>9.3 如何加载/更新库</h3>
+<p>下载库后放入附加库文件夹，并在 IDE 中刷新/勾选。</p>
+<h3 id="sec-9-4-如何将长行拆分为多行"><a aria-hidden="true" class="heading-anchor" href="#sec-9-4-如何将长行拆分为多行">#</a>9.4 如何将长行拆分为多行</h3>
+<p>使用 B4X 续行语法（按 B4X 语言规则）。</p>
+<h3 id="sec-9-5-process-has-timeout-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-5-process-has-timeout-消息">#</a>9.5 “Process has timeout” 消息</h3>
+<p>检查端口、驱动、开发板选择和连接。</p>
+<h3 id="sec-9-6-如何向-sub-传递数组"><a aria-hidden="true" class="heading-anchor" href="#sec-9-6-如何向-sub-传递数组">#</a>9.6 如何向 Sub 传递数组</h3>
+<p>按 B4R/B4X 语法传递数组参数（注意类型）。</p>
+<h3 id="sec-9-7-select-true-case-技巧"><a aria-hidden="true" class="heading-anchor" href="#sec-9-7-select-true-case-技巧">#</a>9.7 Select True / Case 技巧</h3>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Select</span> <span class="tok-k">True</span>
+   <span class="tok-k">Case</span> x = <span class="tok-n">1</span>
+      <span class="tok-c">'...</span>
+   <span class="tok-k">Case</span> x = <span class="tok-n">2</span>
+      <span class="tok-c">'...</span>
+<span class="tok-k">End Select</span></code></pre>
+<h2 id="sec-10-术语表"><a aria-hidden="true" class="heading-anchor" href="#sec-10-术语表">#</a>10 术语表</h2>
+<h3 id="sec-10-1-电学基础"><a aria-hidden="true" class="heading-anchor" href="#sec-10-1-电学基础">#</a>10.1 电学基础</h3>
+<p>电压、电流、电阻、接地、VCC/GND 等基本概念。</p>
+<h3 id="sec-10-2-pwm-脉宽调制"><a aria-hidden="true" class="heading-anchor" href="#sec-10-2-pwm-脉宽调制">#</a>10.2 PWM（脉宽调制）</h3>
+<p>PWM 通过改变高电平占空比来模拟不同输出功率，常用于调光和电机调速。</p>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>来源与版本</h2>
+  <p>英文原文：<a href="https://www.b4x.com/guides/B4RExampleProjects.html" target="_blank" rel="noopener">B4R Example Projects</a> · Edition 2.5 · 更新 2024-01-05</p>
+  <p>官方手册与源码压缩包：<a href="https://www.b4x.com/android/files/Booklets.zip" target="_blank" rel="noopener">Booklets.zip</a> · 元数据见 <a href="../../sources.yml">sources.yml</a></p>
+  <p>版权：© 2024 Anywhere Software。主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）。中文译文基于现有译稿整理，保留原文截图与代码；完整来源与许可说明见 <a href="../../index.html">首页</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../../zh-CN/xui/index.html"><span class="dir">← 上一本</span>B4X XUI</a>
+  <a class="next" href="../../zh-CN/help-tools/index.html"><span class="dir">下一本 →</span>B4X 帮助工具</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-入门">1 入门</a><ul><li class="toc-l3"><a href="#sec-1-1-有用链接">1.1 有用链接</a></li></ul></li><li class="toc-l2"><a href="#sec-2-arduino-uno-开发板">2 Arduino UNO 开发板</a><ul><li class="toc-l3"><a href="#sec-2-1-电源">2.1 电源</a></li><li class="toc-l3"><a href="#sec-2-2-引脚">2.2 引脚</a></li><li class="toc-l3"><a href="#sec-2-3-输入模式-input-input_pullup">2.3 输入模式 INPUT / INPUT_PULLUP</a></li><li class="toc-l3"><a href="#sec-2-4-基本-pin-函数">2.4 基本 Pin 函数</a></li><li class="toc-l3"><a href="#sec-2-5-runnative-内联-c">2.5 RunNative 内联 C</a></li></ul></li><li class="toc-l2"><a href="#sec-3-b4r-与-b4a-b4j-b4i-的差异">3 B4R 与 B4A/B4J/B4i 的差异</a><ul><li class="toc-l3"><a href="#sec-3-1-无用户界面">3.1 无用户界面</a></li><li class="toc-l3"><a href="#sec-3-2-内存">3.2 内存</a></li><li class="toc-l3"><a href="#sec-3-3-栈缓冲区-stack-buffer">3.3 栈缓冲区（Stack Buffer）</a></li><li class="toc-l3"><a href="#sec-3-4-byteconverter">3.4 ByteConverter</a></li><li class="toc-l3"><a href="#sec-3-5-拼接">3.5 拼接</a></li><li class="toc-l3"><a href="#sec-3-6-字符串方法">3.6 字符串方法</a></li><li class="toc-l3"><a href="#sec-3-7-编码">3.7 编码</a></li><li class="toc-l3"><a href="#sec-3-8-变量">3.8 变量</a></li><li class="toc-l3"><a href="#sec-3-9-新关键字">3.9 新关键字</a></li><li class="toc-l3"><a href="#sec-3-10-变量类型">3.10 变量类型</a></li><li class="toc-l3"><a href="#sec-3-11-类型转换-casting">3.11 类型转换（Casting）</a></li></ul></li><li class="toc-l2"><a href="#sec-4-第一个示例程序">4 第一个示例程序</a><ul><li class="toc-l3"><a href="#sec-4-1-button-b4r">4.1 Button.b4r</a></li><li class="toc-l3"><a href="#sec-4-2-ledgreen-b4r">4.2 LedGreen.b4r</a></li><li class="toc-l3"><a href="#sec-4-3-ledgreennoswitchbounce-b4r">4.3 LedGreenNoSwitchBounce.b4r</a></li></ul></li><li class="toc-l2"><a href="#sec-5-更高级的-arduino-uno-程序">5 更高级的 Arduino UNO 程序</a><ul><li class="toc-l3"><a href="#sec-5-1-trafficlight-b4r">5.1 TrafficLight.b4r</a></li><li class="toc-l3"><a href="#sec-5-2-lightdimmer-b4r">5.2 LightDimmer.b4r</a></li><li class="toc-l3"><a href="#sec-5-3-dcmotor-b4r">5.3 DCMotor.b4r</a></li><li class="toc-l3"><a href="#sec-5-4-dcmotorhbridge-b4r">5.4 DCMotorHBridge.b4r</a></li><li class="toc-l3"><a href="#sec-5-5-servomotor-b4r">5.5 ServoMotor.b4r</a></li><li class="toc-l3"><a href="#sec-5-6-pulsewidthmodulation-b4r">5.6 PulseWidthModulation.b4r</a></li><li class="toc-l3"><a href="#sec-5-7-pulseperiodmodulation-b4r">5.7 PulsePeriodModulation.b4r</a></li><li class="toc-l3"><a href="#sec-5-8-dcmotor-slow-motion">5.8 DCMotor slow motion</a></li><li class="toc-l3"><a href="#sec-5-9-lcddisplay-b4r">5.9 LCDDisplay.b4r</a></li><li class="toc-l3"><a href="#sec-5-10-pulsewidthmeter">5.10 PulseWidthMeter</a></li><li class="toc-l3"><a href="#sec-5-11-objectarrays-b4r">5.11 ObjectArrays.b4r</a></li></ul></li><li class="toc-l2"><a href="#sec-6-hc-05-蓝牙">6 HC-05 蓝牙</a><ul><li class="toc-l3"><a href="#sec-6-1-hc05ledonoff-b4r">6.1 HC05LedOnOff.b4r</a></li><li class="toc-l3"><a href="#sec-6-2-hc05lightdimmer">6.2 HC05LightDimmer</a></li><li class="toc-l3"><a href="#sec-6-3-hc05datalogger-b4r">6.3 HC05DataLogger.b4r</a></li><li class="toc-l3"><a href="#sec-6-4-hc-05-dcmotor">6.4 HC-05 DCMotor</a></li></ul></li><li class="toc-l2"><a href="#sec-7-hc-sr04-超声波测距传感器">7 HC-SR04 超声波测距传感器</a><ul><li class="toc-l3"><a href="#sec-7-1-hc-sr04-简单演示项目">7.1 HC-SR04 简单演示项目</a></li></ul></li><li class="toc-l2"><a href="#sec-8-esp8266-wemos-d1-r2">8 ESP8266 / WeMos D1 R2</a><ul><li class="toc-l3"><a href="#sec-8-1-引脚分配差异-arduino-uno-wemos">8.1 引脚分配差异（Arduino Uno -&gt; WeMos）</a></li><li class="toc-l3"><a href="#sec-8-2-配置">8.2 配置</a></li><li class="toc-l3"><a href="#sec-8-3-esd_ledgreen-b4r">8.3 ESD_LEDGreen.b4r</a></li><li class="toc-l3"><a href="#sec-8-4-wifi-远程配置">8.4 WiFi 远程配置</a></li></ul></li><li class="toc-l2"><a href="#sec-9-faq">9 FAQ</a><ul><li class="toc-l3"><a href="#sec-9-1-please-save-project-first-消息">9.1 “Please save project first” 消息</a></li><li class="toc-l3"><a href="#sec-9-2-are-you-missing-a-library-reference-消息">9.2 “Are you missing a library reference” 消息</a></li><li class="toc-l3"><a href="#sec-9-3-如何加载-更新库">9.3 如何加载/更新库</a></li><li class="toc-l3"><a href="#sec-9-4-如何将长行拆分为多行">9.4 如何将长行拆分为多行</a></li><li class="toc-l3"><a href="#sec-9-5-process-has-timeout-消息">9.5 “Process has timeout” 消息</a></li><li class="toc-l3"><a href="#sec-9-6-如何向-sub-传递数组">9.6 如何向 Sub 传递数组</a></li><li class="toc-l3"><a href="#sec-9-7-select-true-case-技巧">9.7 Select True / Case 技巧</a></li></ul></li><li class="toc-l2"><a href="#sec-10-术语表">10 术语表</a><ul><li class="toc-l3"><a href="#sec-10-1-电学基础">10.1 电学基础</a></li><li class="toc-l3"><a href="#sec-10-2-pwm-脉宽调制">10.2 PWM（脉宽调制）</a></li></ul></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

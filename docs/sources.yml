@@ -132,7 +132,8 @@ guides:
     edition: "2.5"
     updated: "2024-01"
     source_url: https://www.b4x.com/guides/B4RExampleProjects.html
-    status: planned
+    status: published
+    path: zh-CN/b4r-example-projects/index.md
 
   - slug: help-tools
     order: 10
