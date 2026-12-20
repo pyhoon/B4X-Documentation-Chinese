@@ -154,75 +154,143 @@ End Sub
 
 ### 3.6.2 B4XPage 方法
 
-B4XPages 常用方法/属性（通过 `B4XPages` 对象访问）：
+常用方法（通过 `B4XPages` 对象访问）：
 
-- `B4XPages.AddPage(Name As String, Page As Object)`：添加页面。
-- `B4XPages.AddPageAndCreate(Name As String, Page As Object)`：添加并立即创建页面（触发 Created）。
-- `B4XPages.ShowPage(Name As String)`：显示页面。
-- `B4XPages.ClosePage(Page As Object)`：关闭页面。
-- `B4XPages.GetPage(Name As String)`：获取页面对象。
-- `B4XPages.MainPage`：主页面。
+- `AddPage (Id As String, B4XPage As Object)`：添加新页面。
+
+```b4x
+Private Page1 As B4XPage1
+Page1.Initialize
+B4XPages.AddPage("Page 1", Page1)
+```
+
+  每个页面用一个不区分大小写的字符串 ID 标识（如 `"Page 1"`）。主页面 ID 为 `"MainPage"`。
+
+- `ShowPage (Id As String)`：显示页面。若页面已在栈中：
+  - B4A：页面会移动到栈顶。
+  - B4i：该页面之上的页面会被移除。
+  - B4J：不相关（可同时显示多个页面）。
+
+- `ClosePage (B4XPage As Object)`：关闭页面（页面不会被销毁）。在当前页面中可使用 `Me`。在 B4i 中只能关闭顶部页面。
+
+```b4x
+B4XPages.ClosePage(Me)
+```
+
+- `SetTitle (B4XPage As Object, Title As Object)`：设置页面标题（B4A 中可用 `CSBuilder`）。第一个参数是页面对象，不是页面 ID。
+
+```b4x
+B4XPages.SetTitle(Me, "My title")
+```
+
+- `GetPage (Id As String) As Object`：返回页面实例，应转换为正确类型。
+
+```b4x
+Private Page2 As B4XPage2 = B4XPages.GetPage("Page 2")
+B4XPages.SetTitle(Page2, "This is page 2")
+```
+
+- `GetPageId (B4XPage As Object) As String`：根据页面对象返回页面 ID。
+
+```b4x
+Private Page3ID As String = B4XPages.GetPageId(Page3)
+```
+
+- `MainPage`：主页面对象。
 
 ### 3.6.3 从其他平台启动 IDE
 
-为了方便在不同 IDE 之间切换，可以在代码中加入以下链接（Ctrl + 点击）：
+可在 `B4XMainPage` 顶部加入以下注释链接（Ctrl + 点击打开对应 IDE）：
 
 ```b4x
-'Ctrl + click to open B4A: ide://run?file=%WINDIR%\System32\cmd.exe&Args=/c&Args=start&Args=..\..\B4A\MyProject.b4a
-'Ctrl + click to open B4i: ide://run?file=%WINDIR%\System32\cmd.exe&Args=/c&Args=start&Args=..\..\B4i\MyProject.b4i
-'Ctrl + click to open B4J: ide://run?file=%WINDIR%\System32\cmd.exe&Args=/c&Args=start&Args=..\..\B4J\MyProject.b4j
+'B4A ide://run?file=%WINDIR%\System32\cmd.exe&Args=/c&Args=start&Args=..\..\B4A\%PROJECT_NAME%.b4a
+'B4i ide://run?file=%WINDIR%\System32\cmd.exe&Args=/c&Args=start&Args=..\..\B4i\%PROJECT_NAME%.b4i
+'B4J ide://run?file=%WINDIR%\System32\cmd.exe&Args=/c&Args=start&Args=..\..\B4J\%PROJECT_NAME%.b4j
 ```
 
-（按项目实际文件名调整。）
+`%PROJECT_NAME%` 是保留关键字，表示当前项目名。
 
 ### 3.6.4 生成项目 zip 文件
 
 可使用以下链接导出 zip：
 
 ```b4x
-'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&Args=Project.zip
+'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&Args=\%PROJECT_NAME%.zip
 ```
 
 ## 4 B4A / B4i / B4J / XUI 兼容性
 
-开发跨平台项目时，应优先使用 XUI 与 B4XViews，以减少平台差异。
+跨平台项目应优先使用 XUI 视图与跨平台自定义视图。下表列出常见对应关系：
 
-常见建议：
+| B4J | B4A | B4i | XUI | CustomView |
+| --- | --- | --- | --- | --- |
+| Button | Button | Button | B4XView | --- |
+| Canvas | Canvas | Canvas | B4XCanvas | --- |
+| CheckBox | CheckBox | Switch | --- | B4XSwitch |
+| ComboBox | Spinner | Picker | --- | B4XComboBox |
+| ImageView | ImageView | ImageView | B4XView | --- |
+| Image | Bitmap | Bitmap | B4XBitmap | --- |
+| Label | Label | Label | B4XView | --- |
+| ListView | ListView | --- | --- | xCustomListView |
+| Pane | Panel | Panel | B4XView | --- |
+| ProgressBar | ProgressBar | ProgressView | B4XView | --- |
+| ScrollPane | ScrollView/HorizontalScrollView | ScrollView | B4XView | --- |
+| Slider | SeekBar | Slider | --- | B4XSeekbar |
+| TextField | EditText | TextField | B4XView | --- |
+| WebView | WebView | WebView | --- | --- |
 
-- 使用 `B4XView` 代替平台特定 View 类型（在公共代码中）。
-- 使用 `XUI` 提供的颜色、字体、对话框、位图等跨平台能力。
-- 仅在确有必要时才使用平台专用代码，并通过条件编译隔离。
+说明：`xCustomListView` 是标准库；`B4XSwitch`、`B4XComboBox`、`B4XSeekbar` 在 `XUI Views.b4xlib` 中。
 
 ## 5 复制布局与移动视图
 
 ### 5.1 复制布局
 
-布局文件通常放在各平台的 `Files` 文件夹中，但在 B4XPages 项目中，建议把共享布局和资源放在 `Shared Files` 中，由同步机制复制到各平台。
+可以在平台之间复制布局。可复制的视图类型包括：CheckBox/Switch、Button、Label、Panel/Pane、ToggleButton、SeekBar/Slider、Spinner/ComboBox/ChoiceBox（B4A/B4i）、ImageView、ProgressBar/ProgressView/ProgressIndicator、RadioButton、EditText/TextView/TextField/TextArea、WebView、Custom Views。
+
+操作方式：在一个平台的 Designer 中选择视图并复制，然后粘贴到另一个平台的 Designer。可能需要根据尺寸或颜色属性做少量调整。
+
+注意：复制 CustomView 前，请先在目标项目中勾选所需库，否则可能丢失视图。
 
 ### 5.2 在页面之间移动视图
 
-由于 B4XPages 的页面本质上是普通类和视图容器，在很多情况下可以直接访问和操作其他页面的视图（需注意设计清晰）。
+可以将视图从一个页面移动到另一个页面：
+
+```b4x
+Dim v As B4XView = SomeOtherPage.View1
+v.RemoveViewFromParent
+Root.AddView(v, 10dip, 10dip, 100dip, 100dip)
+```
 
 ## 6 从另一个页面访问对象
 
-可以通过 `B4XPages.GetPage("PageName")` 获取页面实例，然后访问其公共变量或公共方法。
+要从另一个页面访问对象，应将该对象声明为 `Public`（或在模块中用 `Dim` 暴露）。
 
 示例：
 
 ```b4x
-Dim p As B4XPage1 = B4XPages.GetPage("Page 1")
-p.SomePublicSub
+'Page2
+Public lblTest As B4XView
 ```
 
-建议将需要跨页面访问的成员声明为 `Public`，并保持接口简洁。
+```b4x
+'Page3
+Public Page2 As B4XPage2 = B4XPages.GetPage("Page 2")
+Page2.lblTest.Text = "Page 3 was displayed."
+```
+
+`B4XPages.GetPage("Page 2")` 中的参数是页面 ID（与 `B4XPages.AddPage` 的第一个参数一致）。
 
 ## 7 B4X 模板
 
-B4XPages 项目可从 IDE 模板创建（B4J/B4A/B4i 的新建项目对话框中选择 B4XPages）。模板会自动生成 Main、B4XMainPage 和共享文件结构。
+创建新项目时可基于模板。模板是扩展名为 `.b4xtemplate` 的 zip 文件，应放在内部库或附加库文件夹中。
+
+- 文件名中的 `$APPNAME$` 会被替换为项目名。
+- B4X 平台自带模板包括 `B4XPages.b4xtemplate`、`B4XTurtle.b4xtemplate`。
+- 可自定义模板以包含 `%PROJECT_NAME%` 相关的 IDE 跳转与 zip 导出链接。
 
 ## 8 两页项目示例：B4XPagesTwoPages
 
-本章演示一个包含两个页面的 B4XPages 项目。
+本章演示一个包含两个页面的 B4XPages 项目（B4XTwoPages）。
 
 ### 8.1 操作步骤
 
@@ -244,36 +312,79 @@ B4XPages 项目可从 IDE 模板创建（B4J/B4A/B4i 的新建项目对话框中
 
 添加一个新的类模块（例如 `B4XPage1`），并使用 B4XPage 模板代码。
 
-#### 8.4.1 B4XMainPage 代码
+### 8.5 B4XMainPage 代码
 
 ```b4x
 Sub Class_Globals
    Private Root As B4XView
    Private xui As XUI
+
    Private Page1 As B4XPage1
+   Private lblPage1 As B4XView
+   Private xcbxMainPage As B4XComboBox
+
+   Public SelectedIndex As Int 'Selected index from the xMain B4XComboBox
+   Public SelectedItem As String 'selected item from the xMain B4XComboBox
 End Sub
 
 Public Sub Initialize
 End Sub
 
+'This event will be called once, before the page becomes visible.
 Private Sub B4XPage_Created (Root1 As B4XView)
    Root = Root1
    Root.LoadLayout("MainPage")
-   Page1.Initialize
-   B4XPages.AddPage("Page 1", Page1)
+
+   Page1.Initialize 'initializes Page1
+   B4XPages.AddPage("Page 1", Page1)   'adds Page1 to the B4XPages list
+
+   FillComboBox
 End Sub
 
-Sub Button1_Click
+Private Sub FillComboBox
+   Private i As Int
+   Private lst As List
+
+   lst.Initialize
+   For i = 0 To 10
+      lst.Add("Main " & i)
+   Next
+   xcbxMainPage.SetItems(lst)
+
+   xcbxMainPage.SelectedIndex = SelectedIndex
+   SelectedItem = xcbxMainPage.SelectedItem
+End Sub
+
+'Display Page1
+Private Sub btnPage1_Click
    B4XPages.ShowPage("Page 1")
+End Sub
+
+Private Sub xcbxMainPage_SelectedIndexChanged (Index As Int)
+   SelectedIndex = Index
+   SelectedItem = xcbxMainPage.SelectedItem
+End Sub
+
+'Updates the MainPage
+Public Sub Update
+   lblPage1.Text = Page1.SelectedItem
 End Sub
 ```
 
-#### 8.4.2 B4XPage1 代码
+注意：不要将页面变量名与模块名写成同名（例如 `Private Page1 As Page1`），在 B4i 中会报错。
+
+### 8.6 B4XPage1 代码
 
 ```b4x
 Sub Class_Globals
-   Private Root As B4XView
-   Private xui As XUI
+   Private Root As B4XView 'ignore
+   Private xui As XUI 'ignore
+
+   Private lblMain As B4XView
+   Private xcbxPage1 As B4XComboBox
+
+   Public SelectedIndex As Int
+   Public SelectedItem As String
 End Sub
 
 Public Sub Initialize
@@ -282,18 +393,47 @@ End Sub
 Private Sub B4XPage_Created (Root1 As B4XView)
    Root = Root1
    Root.LoadLayout("Page1")
+
+   FillComboBox
 End Sub
 
-Sub Button1_Click
-   B4XPages.ClosePage(Me)
+Private Sub B4XPage_Appear
+   lblMain.Text = B4XPages.MainPage.SelectedItem
+End Sub
+
+Private Sub B4XPage_Disappear
+   B4XPages.MainPage.Update
+End Sub
+
+Private Sub FillComboBox
+   Private i As Int
+   Private lst As List
+
+   lst.Initialize
+   For i = 0 To 10
+      lst.Add("Page1 " & i)
+   Next
+   xcbxPage1.SetItems(lst)
+
+   xcbxPage1.SelectedIndex = 0
+   SelectedItem = xcbxPage1.SelectedItem
+End Sub
+
+Private Sub xcbxPage1_SelectedIndexChanged (Index As Int)
+   SelectedIndex = Index
+   SelectedItem = xcbxPage1.SelectedItem
 End Sub
 ```
 
-（示例中的布局名称和控件名按实际项目调整。）
+### 8.7 创建 B4XPages 项目 zip 文件
 
-### 8.5 创建 B4XPages 项目 zip 文件
+可使用 B4XMainPage 顶部的导出链接生成整个项目的 zip 文件：
 
-使用模板中的导出命令或 IDE 菜单导出 zip，便于分享。
+```b4x
+'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&Args=\%PROJECT_NAME%.zip
+```
+
+按住 Ctrl 并点击该行即可生成 zip。
 
 ## 9 SecondProgram 项目的 B4XPages 版本
 

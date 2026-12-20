@@ -190,47 +190,195 @@
    <span class="tok-k">Return</span> <span class="tok-k">False</span>
 <span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-3-6-2-b4xpage-方法"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-2-b4xpage-方法">#</a>3.6.2 B4XPage 方法</h3>
-<p>B4XPages 常用方法/属性（通过 <code>B4XPages</code> 对象访问）：</p>
+<p>常用方法（通过 <code>B4XPages</code> 对象访问）：</p>
 <ul>
-<li><code>B4XPages.AddPage(Name As String, Page As Object)</code>：添加页面。</li>
-<li><code>B4XPages.AddPageAndCreate(Name As String, Page As Object)</code>：添加并立即创建页面（触发 Created）。</li>
-<li><code>B4XPages.ShowPage(Name As String)</code>：显示页面。</li>
-<li><code>B4XPages.ClosePage(Page As Object)</code>：关闭页面。</li>
-<li><code>B4XPages.GetPage(Name As String)</code>：获取页面对象。</li>
-<li><code>B4XPages.MainPage</code>：主页面。</li>
+<li><code>AddPage (Id As String, B4XPage As Object)</code>：添加新页面。</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> Page1 <span class="tok-k">As</span> B4XPage1
+Page1.Initialize
+B4XPages.<span class="tok-f">AddPage</span>(<span class="tok-s">"Page 1"</span>, Page1)</code></pre>
+<p>每个页面用一个不区分大小写的字符串 ID 标识（如 <code>"Page 1"</code>）。主页面 ID 为 <code>"MainPage"</code>。</p>
+<ul>
+<li>
+<p><code>ShowPage (Id As String)</code>：显示页面。若页面已在栈中：</p>
+<ul>
+<li>B4A：页面会移动到栈顶。</li>
+<li>B4i：该页面之上的页面会被移除。</li>
+<li>B4J：不相关（可同时显示多个页面）。</li>
+</ul>
+</li>
+<li>
+<p><code>ClosePage (B4XPage As Object)</code>：关闭页面（页面不会被销毁）。在当前页面中可使用 <code>Me</code>。在 B4i 中只能关闭顶部页面。</p>
+</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x">B4XPages.<span class="tok-f">ClosePage</span>(Me)</code></pre>
+<ul>
+<li><code>SetTitle (B4XPage As Object, Title As Object)</code>：设置页面标题（B4A 中可用 <code>CSBuilder</code>）。第一个参数是页面对象，不是页面 ID。</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x">B4XPages.<span class="tok-f">SetTitle</span>(Me, <span class="tok-s">"My title"</span>)</code></pre>
+<ul>
+<li><code>GetPage (Id As String) As Object</code>：返回页面实例，应转换为正确类型。</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> Page2 <span class="tok-k">As</span> B4XPage2 = B4XPages.<span class="tok-f">GetPage</span>(<span class="tok-s">"Page 2"</span>)
+B4XPages.<span class="tok-f">SetTitle</span>(Page2, <span class="tok-s">"This is page 2"</span>)</code></pre>
+<ul>
+<li><code>GetPageId (B4XPage As Object) As String</code>：根据页面对象返回页面 ID。</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> Page3ID <span class="tok-k">As</span> <span class="tok-t">String</span> = B4XPages.<span class="tok-f">GetPageId</span>(Page3)</code></pre>
+<ul>
+<li><code>MainPage</code>：主页面对象。</li>
 </ul>
 <h3 id="sec-3-6-3-从其他平台启动-ide"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-3-从其他平台启动-ide">#</a>3.6.3 从其他平台启动 IDE</h3>
-<p>为了方便在不同 IDE 之间切换，可以在代码中加入以下链接（Ctrl + 点击）：</p>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Ctrl + click to open B4A: ide://run?file=%WINDIR%\System32\cmd.exe&amp;Args=/c&amp;Args=start&amp;Args=..\..\B4A\MyProject.b4a</span>
-<span class="tok-c">'Ctrl + click to open B4i: ide://run?file=%WINDIR%\System32\cmd.exe&amp;Args=/c&amp;Args=start&amp;Args=..\..\B4i\MyProject.b4i</span>
-<span class="tok-c">'Ctrl + click to open B4J: ide://run?file=%WINDIR%\System32\cmd.exe&amp;Args=/c&amp;Args=start&amp;Args=..\..\B4J\MyProject.b4j</span></code></pre>
-<p>（按项目实际文件名调整。）</p>
+<p>可在 <code>B4XMainPage</code> 顶部加入以下注释链接（Ctrl + 点击打开对应 IDE）：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'B4A ide://run?file=%WINDIR%\System32\cmd.exe&amp;Args=/c&amp;Args=start&amp;Args=..\..\B4A\%PROJECT_NAME%.b4a</span>
+<span class="tok-c">'B4i ide://run?file=%WINDIR%\System32\cmd.exe&amp;Args=/c&amp;Args=start&amp;Args=..\..\B4i\%PROJECT_NAME%.b4i</span>
+<span class="tok-c">'B4J ide://run?file=%WINDIR%\System32\cmd.exe&amp;Args=/c&amp;Args=start&amp;Args=..\..\B4J\%PROJECT_NAME%.b4j</span></code></pre>
+<p><code>%PROJECT_NAME%</code> 是保留关键字，表示当前项目名。</p>
 <h3 id="sec-3-6-4-生成项目-zip-文件"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-4-生成项目-zip-文件">#</a>3.6.4 生成项目 zip 文件</h3>
 <p>可使用以下链接导出 zip：</p>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&amp;Args=Project.zip</span></code></pre>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&amp;Args=\%PROJECT_NAME%.zip</span></code></pre>
 <h2 id="sec-4-b4a-b4i-b4j-xui-兼容性"><a aria-hidden="true" class="heading-anchor" href="#sec-4-b4a-b4i-b4j-xui-兼容性">#</a>4 B4A / B4i / B4J / XUI 兼容性</h2>
-<p>开发跨平台项目时，应优先使用 XUI 与 B4XViews，以减少平台差异。</p>
-<p>常见建议：</p>
-<ul>
-<li>使用 <code>B4XView</code> 代替平台特定 View 类型（在公共代码中）。</li>
-<li>使用 <code>XUI</code> 提供的颜色、字体、对话框、位图等跨平台能力。</li>
-<li>仅在确有必要时才使用平台专用代码，并通过条件编译隔离。</li>
-</ul>
+<p>跨平台项目应优先使用 XUI 视图与跨平台自定义视图。下表列出常见对应关系：</p>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>B4J</th>
+<th>B4A</th>
+<th>B4i</th>
+<th>XUI</th>
+<th>CustomView</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button</td>
+<td>Button</td>
+<td>Button</td>
+<td>B4XView</td>
+<td>---</td>
+</tr>
+<tr>
+<td>Canvas</td>
+<td>Canvas</td>
+<td>Canvas</td>
+<td>B4XCanvas</td>
+<td>---</td>
+</tr>
+<tr>
+<td>CheckBox</td>
+<td>CheckBox</td>
+<td>Switch</td>
+<td>---</td>
+<td>B4XSwitch</td>
+</tr>
+<tr>
+<td>ComboBox</td>
+<td>Spinner</td>
+<td>Picker</td>
+<td>---</td>
+<td>B4XComboBox</td>
+</tr>
+<tr>
+<td>ImageView</td>
+<td>ImageView</td>
+<td>ImageView</td>
+<td>B4XView</td>
+<td>---</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>Bitmap</td>
+<td>Bitmap</td>
+<td>B4XBitmap</td>
+<td>---</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Label</td>
+<td>Label</td>
+<td>B4XView</td>
+<td>---</td>
+</tr>
+<tr>
+<td>ListView</td>
+<td>ListView</td>
+<td>---</td>
+<td>---</td>
+<td>xCustomListView</td>
+</tr>
+<tr>
+<td>Pane</td>
+<td>Panel</td>
+<td>Panel</td>
+<td>B4XView</td>
+<td>---</td>
+</tr>
+<tr>
+<td>ProgressBar</td>
+<td>ProgressBar</td>
+<td>ProgressView</td>
+<td>B4XView</td>
+<td>---</td>
+</tr>
+<tr>
+<td>ScrollPane</td>
+<td>ScrollView/HorizontalScrollView</td>
+<td>ScrollView</td>
+<td>B4XView</td>
+<td>---</td>
+</tr>
+<tr>
+<td>Slider</td>
+<td>SeekBar</td>
+<td>Slider</td>
+<td>---</td>
+<td>B4XSeekbar</td>
+</tr>
+<tr>
+<td>TextField</td>
+<td>EditText</td>
+<td>TextField</td>
+<td>B4XView</td>
+<td>---</td>
+</tr>
+<tr>
+<td>WebView</td>
+<td>WebView</td>
+<td>WebView</td>
+<td>---</td>
+<td>---</td>
+</tr>
+</tbody>
+</table></div>
+<p>说明：<code>xCustomListView</code> 是标准库；<code>B4XSwitch</code>、<code>B4XComboBox</code>、<code>B4XSeekbar</code> 在 <code>XUI Views.b4xlib</code> 中。</p>
 <h2 id="sec-5-复制布局与移动视图"><a aria-hidden="true" class="heading-anchor" href="#sec-5-复制布局与移动视图">#</a>5 复制布局与移动视图</h2>
 <h3 id="sec-5-1-复制布局"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-复制布局">#</a>5.1 复制布局</h3>
-<p>布局文件通常放在各平台的 <code>Files</code> 文件夹中，但在 B4XPages 项目中，建议把共享布局和资源放在 <code>Shared Files</code> 中，由同步机制复制到各平台。</p>
+<p>可以在平台之间复制布局。可复制的视图类型包括：CheckBox/Switch、Button、Label、Panel/Pane、ToggleButton、SeekBar/Slider、Spinner/ComboBox/ChoiceBox（B4A/B4i）、ImageView、ProgressBar/ProgressView/ProgressIndicator、RadioButton、EditText/TextView/TextField/TextArea、WebView、Custom Views。</p>
+<p>操作方式：在一个平台的 Designer 中选择视图并复制，然后粘贴到另一个平台的 Designer。可能需要根据尺寸或颜色属性做少量调整。</p>
+<p>注意：复制 CustomView 前，请先在目标项目中勾选所需库，否则可能丢失视图。</p>
 <h3 id="sec-5-2-在页面之间移动视图"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-在页面之间移动视图">#</a>5.2 在页面之间移动视图</h3>
-<p>由于 B4XPages 的页面本质上是普通类和视图容器，在很多情况下可以直接访问和操作其他页面的视图（需注意设计清晰）。</p>
+<p>可以将视图从一个页面移动到另一个页面：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> v <span class="tok-k">As</span> <span class="tok-t">B4XView</span> = SomeOtherPage.View1
+v.RemoveViewFromParent
+Root.<span class="tok-f">AddView</span>(v, 10dip, 10dip, 100dip, 100dip)</code></pre>
 <h2 id="sec-6-从另一个页面访问对象"><a aria-hidden="true" class="heading-anchor" href="#sec-6-从另一个页面访问对象">#</a>6 从另一个页面访问对象</h2>
-<p>可以通过 <code>B4XPages.GetPage("PageName")</code> 获取页面实例，然后访问其公共变量或公共方法。</p>
+<p>要从另一个页面访问对象，应将该对象声明为 <code>Public</code>（或在模块中用 <code>Dim</code> 暴露）。</p>
 <p>示例：</p>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> p <span class="tok-k">As</span> B4XPage1 = B4XPages.<span class="tok-f">GetPage</span>(<span class="tok-s">"Page 1"</span>)
-p.SomePublicSub</code></pre>
-<p>建议将需要跨页面访问的成员声明为 <code>Public</code>，并保持接口简洁。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Page2</span>
+<span class="tok-k">Public</span> lblTest <span class="tok-k">As</span> <span class="tok-t">B4XView</span></code></pre>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Page3</span>
+<span class="tok-k">Public</span> Page2 <span class="tok-k">As</span> B4XPage2 = B4XPages.<span class="tok-f">GetPage</span>(<span class="tok-s">"Page 2"</span>)
+Page2.lblTest.Text = <span class="tok-s">"Page 3 was displayed."</span></code></pre>
+<p><code>B4XPages.GetPage("Page 2")</code> 中的参数是页面 ID（与 <code>B4XPages.AddPage</code> 的第一个参数一致）。</p>
 <h2 id="sec-7-b4x-模板"><a aria-hidden="true" class="heading-anchor" href="#sec-7-b4x-模板">#</a>7 B4X 模板</h2>
-<p>B4XPages 项目可从 IDE 模板创建（B4J/B4A/B4i 的新建项目对话框中选择 B4XPages）。模板会自动生成 Main、B4XMainPage 和共享文件结构。</p>
+<p>创建新项目时可基于模板。模板是扩展名为 <code>.b4xtemplate</code> 的 zip 文件，应放在内部库或附加库文件夹中。</p>
+<ul>
+<li>文件名中的 <code>$APPNAME$</code> 会被替换为项目名。</li>
+<li>B4X 平台自带模板包括 <code>B4XPages.b4xtemplate</code>、<code>B4XTurtle.b4xtemplate</code>。</li>
+<li>可自定义模板以包含 <code>%PROJECT_NAME%</code> 相关的 IDE 跳转与 zip 导出链接。</li>
+</ul>
 <h2 id="sec-8-两页项目示例-b4xpagestwopages"><a aria-hidden="true" class="heading-anchor" href="#sec-8-两页项目示例-b4xpagestwopages">#</a>8 两页项目示例：B4XPagesTwoPages</h2>
-<p>本章演示一个包含两个页面的 B4XPages 项目。</p>
+<p>本章演示一个包含两个页面的 B4XPages 项目（B4XTwoPages）。</p>
 <h3 id="sec-8-1-操作步骤"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-操作步骤">#</a>8.1 操作步骤</h3>
 <ol>
 <li>创建新的 B4XPages 项目。</li>
@@ -245,30 +393,72 @@ p.SomePublicSub</code></pre>
 <p>在 B4A/B4i 中，需要在构建配置 (Build Configurations) 中设置正确的包名 (Package name) / 应用标识符。</p>
 <h3 id="sec-8-4-向项目添加新的-b4xpage"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-向项目添加新的-b4xpage">#</a>8.4 向项目添加新的 B4XPage</h3>
 <p>添加一个新的类模块（例如 <code>B4XPage1</code>），并使用 B4XPage 模板代码。</p>
-<h4 id="sec-8-4-1-b4xmainpage-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-1-b4xmainpage-代码">#</a>8.4.1 B4XMainPage 代码</h4>
+<h3 id="sec-8-5-b4xmainpage-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-b4xmainpage-代码">#</a>8.5 B4XMainPage 代码</h3>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Class_Globals
    <span class="tok-k">Private</span> Root <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
    <span class="tok-k">Private</span> xui <span class="tok-k">As</span> <span class="tok-t">XUI</span>
+
    <span class="tok-k">Private</span> Page1 <span class="tok-k">As</span> B4XPage1
+   <span class="tok-k">Private</span> lblPage1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> xcbxMainPage <span class="tok-k">As</span> B4XComboBox
+
+   <span class="tok-k">Public</span> SelectedIndex <span class="tok-k">As</span> <span class="tok-t">Int</span> <span class="tok-c">'Selected index from the xMain B4XComboBox</span>
+   <span class="tok-k">Public</span> SelectedItem <span class="tok-k">As</span> <span class="tok-t">String</span> <span class="tok-c">'selected item from the xMain B4XComboBox</span>
 <span class="tok-k">End Sub</span>
 
 <span class="tok-k">Public</span> <span class="tok-k">Sub</span> Initialize
 <span class="tok-k">End Sub</span>
 
+<span class="tok-c">'This event will be called once, before the page becomes visible.</span>
 <span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">B4XPage_Created</span> (Root1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>)
    Root = Root1
    Root.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"MainPage"</span>)
-   Page1.Initialize
-   B4XPages.<span class="tok-f">AddPage</span>(<span class="tok-s">"Page 1"</span>, Page1)
+
+   Page1.Initialize <span class="tok-c">'initializes Page1</span>
+   B4XPages.<span class="tok-f">AddPage</span>(<span class="tok-s">"Page 1"</span>, Page1)   <span class="tok-c">'adds Page1 to the B4XPages list</span>
+
+   FillComboBox
 <span class="tok-k">End Sub</span>
 
-<span class="tok-k">Sub</span> Button1_Click
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> FillComboBox
+   <span class="tok-k">Private</span> i <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Private</span> lst <span class="tok-k">As</span> <span class="tok-t">List</span>
+
+   lst.Initialize
+   <span class="tok-k">For</span> i = <span class="tok-n">0</span> <span class="tok-k">To</span> <span class="tok-n">10</span>
+      lst.<span class="tok-f">Add</span>(<span class="tok-s">"Main "</span> &amp; i)
+   <span class="tok-k">Next</span>
+   xcbxMainPage.<span class="tok-f">SetItems</span>(lst)
+
+   xcbxMainPage.SelectedIndex = SelectedIndex
+   SelectedItem = xcbxMainPage.SelectedItem
+<span class="tok-k">End Sub</span>
+
+<span class="tok-c">'Display Page1</span>
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> btnPage1_Click
    B4XPages.<span class="tok-f">ShowPage</span>(<span class="tok-s">"Page 1"</span>)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">xcbxMainPage_SelectedIndexChanged</span> (Index <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+   SelectedIndex = Index
+   SelectedItem = xcbxMainPage.SelectedItem
+<span class="tok-k">End Sub</span>
+
+<span class="tok-c">'Updates the MainPage</span>
+<span class="tok-k">Public</span> <span class="tok-k">Sub</span> Update
+   lblPage1.Text = Page1.SelectedItem
 <span class="tok-k">End Sub</span></code></pre>
-<h4 id="sec-8-4-2-b4xpage1-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-2-b4xpage1-代码">#</a>8.4.2 B4XPage1 代码</h4>
+<p>注意：不要将页面变量名与模块名写成同名（例如 <code>Private Page1 As Page1</code>），在 B4i 中会报错。</p>
+<h3 id="sec-8-6-b4xpage1-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-b4xpage1-代码">#</a>8.6 B4XPage1 代码</h3>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Class_Globals
-   <span class="tok-k">Private</span> Root <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
-   <span class="tok-k">Private</span> xui <span class="tok-k">As</span> <span class="tok-t">XUI</span>
+   <span class="tok-k">Private</span> Root <span class="tok-k">As</span> <span class="tok-t">B4XView</span> <span class="tok-c">'ignore</span>
+   <span class="tok-k">Private</span> xui <span class="tok-k">As</span> <span class="tok-t">XUI</span> <span class="tok-c">'ignore</span>
+
+   <span class="tok-k">Private</span> lblMain <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+   <span class="tok-k">Private</span> xcbxPage1 <span class="tok-k">As</span> B4XComboBox
+
+   <span class="tok-k">Public</span> SelectedIndex <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Public</span> SelectedItem <span class="tok-k">As</span> <span class="tok-t">String</span>
 <span class="tok-k">End Sub</span>
 
 <span class="tok-k">Public</span> <span class="tok-k">Sub</span> Initialize
@@ -277,14 +467,40 @@ p.SomePublicSub</code></pre>
 <span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">B4XPage_Created</span> (Root1 <span class="tok-k">As</span> <span class="tok-t">B4XView</span>)
    Root = Root1
    Root.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"Page1"</span>)
+
+   FillComboBox
 <span class="tok-k">End Sub</span>
 
-<span class="tok-k">Sub</span> Button1_Click
-   B4XPages.<span class="tok-f">ClosePage</span>(Me)
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> B4XPage_Appear
+   lblMain.Text = B4XPages.MainPage.SelectedItem
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> B4XPage_Disappear
+   B4XPages.MainPage.Update
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> FillComboBox
+   <span class="tok-k">Private</span> i <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Private</span> lst <span class="tok-k">As</span> <span class="tok-t">List</span>
+
+   lst.Initialize
+   <span class="tok-k">For</span> i = <span class="tok-n">0</span> <span class="tok-k">To</span> <span class="tok-n">10</span>
+      lst.<span class="tok-f">Add</span>(<span class="tok-s">"Page1 "</span> &amp; i)
+   <span class="tok-k">Next</span>
+   xcbxPage1.<span class="tok-f">SetItems</span>(lst)
+
+   xcbxPage1.SelectedIndex = <span class="tok-n">0</span>
+   SelectedItem = xcbxPage1.SelectedItem
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">xcbxPage1_SelectedIndexChanged</span> (Index <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+   SelectedIndex = Index
+   SelectedItem = xcbxPage1.SelectedItem
 <span class="tok-k">End Sub</span></code></pre>
-<p>（示例中的布局名称和控件名按实际项目调整。）</p>
-<h3 id="sec-8-5-创建-b4xpages-项目-zip-文件"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-创建-b4xpages-项目-zip-文件">#</a>8.5 创建 B4XPages 项目 zip 文件</h3>
-<p>使用模板中的导出命令或 IDE 菜单导出 zip，便于分享。</p>
+<h3 id="sec-8-7-创建-b4xpages-项目-zip-文件"><a aria-hidden="true" class="heading-anchor" href="#sec-8-7-创建-b4xpages-项目-zip-文件">#</a>8.7 创建 B4XPages 项目 zip 文件</h3>
+<p>可使用 B4XMainPage 顶部的导出链接生成整个项目的 zip 文件：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&amp;Args=\%PROJECT_NAME%.zip</span></code></pre>
+<p>按住 Ctrl 并点击该行即可生成 zip。</p>
 <h2 id="sec-9-secondprogram-项目的-b4xpages-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-9-secondprogram-项目的-b4xpages-版本">#</a>9 SecondProgram 项目的 B4XPages 版本</h2>
 <p>本章说明如何将 SecondProgram 项目改造为 B4XPages 版本。</p>
 <h3 id="sec-9-1-项目结构"><a aria-hidden="true" class="heading-anchor" href="#sec-9-1-项目结构">#</a>9.1 项目结构</h3>
@@ -456,7 +672,7 @@ p.SomePublicSub</code></pre>
   </main>
   <aside class="toc" id="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-第一步">2 第一步</a><ul><li class="toc-l3"><a href="#sec-2-1-additionallibraries-文件夹结构">2.1 AdditionalLibraries 文件夹结构</a></li><li class="toc-l3"><a href="#sec-3-6-1-b4xpage-事件">3.6.1 B4XPage 事件</a></li><li class="toc-l3"><a href="#sec-3-6-2-b4xpage-方法">3.6.2 B4XPage 方法</a></li><li class="toc-l3"><a href="#sec-3-6-3-从其他平台启动-ide">3.6.3 从其他平台启动 IDE</a></li><li class="toc-l3"><a href="#sec-3-6-4-生成项目-zip-文件">3.6.4 生成项目 zip 文件</a></li></ul></li><li class="toc-l2"><a href="#sec-4-b4a-b4i-b4j-xui-兼容性">4 B4A / B4i / B4J / XUI 兼容性</a></li><li class="toc-l2"><a href="#sec-5-复制布局与移动视图">5 复制布局与移动视图</a><ul><li class="toc-l3"><a href="#sec-5-1-复制布局">5.1 复制布局</a></li><li class="toc-l3"><a href="#sec-5-2-在页面之间移动视图">5.2 在页面之间移动视图</a></li></ul></li><li class="toc-l2"><a href="#sec-6-从另一个页面访问对象">6 从另一个页面访问对象</a></li><li class="toc-l2"><a href="#sec-7-b4x-模板">7 B4X 模板</a></li><li class="toc-l2"><a href="#sec-8-两页项目示例-b4xpagestwopages">8 两页项目示例：B4XPagesTwoPages</a><ul><li class="toc-l3"><a href="#sec-8-1-操作步骤">8.1 操作步骤</a></li><li class="toc-l3"><a href="#sec-8-2-项目设置">8.2 项目设置</a></li><li class="toc-l3"><a href="#sec-8-3-在-build-configurations-中修改包名">8.3 在 Build Configurations 中修改包名</a></li><li class="toc-l3"><a href="#sec-8-4-向项目添加新的-b4xpage">8.4 向项目添加新的 B4XPage</a></li><li class="toc-l3"><a href="#sec-8-5-创建-b4xpages-项目-zip-文件">8.5 创建 B4XPages 项目 zip 文件</a></li></ul></li><li class="toc-l2"><a href="#sec-9-secondprogram-项目的-b4xpages-版本">9 SecondProgram 项目的 B4XPages 版本</a><ul><li class="toc-l3"><a href="#sec-9-1-项目结构">9.1 项目结构</a></li><li class="toc-l3"><a href="#sec-9-2-b4j-代码适配">9.2 B4J 代码适配</a></li><li class="toc-l3"><a href="#sec-9-3-b4a-适配">9.3 B4A 适配</a></li><li class="toc-l3"><a href="#sec-9-4-b4i-适配">9.4 B4i 适配</a></li><li class="toc-l3"><a href="#sec-9-5-结论">9.5 结论</a></li></ul></li><li class="toc-l2"><a href="#sec-10-b4xpages-页面导航与程序流程">10 B4XPages：页面导航与程序流程</a></li><li class="toc-l2"><a href="#sec-11-b4xpagesnavbar">11 B4XPagesNavBar</a></li><li class="toc-l2"><a href="#sec-12-论坛中的其他项目">12 论坛中的其他项目</a></li><li class="toc-l2"><a href="#附录-原文截图-按页补充">附录：原文截图（按页补充）</a><ul><li class="toc-l3"><a href="#第-1-页">第 1 页</a></li><li class="toc-l3"><a href="#第-4-页">第 4 页</a></li><li class="toc-l3"><a href="#第-5-页">第 5 页</a></li><li class="toc-l3"><a href="#第-6-页">第 6 页</a></li><li class="toc-l3"><a href="#第-10-页">第 10 页</a></li><li class="toc-l3"><a href="#第-11-页">第 11 页</a></li><li class="toc-l3"><a href="#第-12-页">第 12 页</a></li><li class="toc-l3"><a href="#第-13-页">第 13 页</a></li><li class="toc-l3"><a href="#第-16-页">第 16 页</a></li><li class="toc-l3"><a href="#第-19-页">第 19 页</a></li><li class="toc-l3"><a href="#第-21-页">第 21 页</a></li><li class="toc-l3"><a href="#第-24-页">第 24 页</a></li><li class="toc-l3"><a href="#第-25-页">第 25 页</a></li><li class="toc-l3"><a href="#第-26-页">第 26 页</a></li><li class="toc-l3"><a href="#第-27-页">第 27 页</a></li><li class="toc-l3"><a href="#第-28-页">第 28 页</a></li><li class="toc-l3"><a href="#第-30-页">第 30 页</a></li><li class="toc-l3"><a href="#第-31-页">第 31 页</a></li><li class="toc-l3"><a href="#第-32-页">第 32 页</a></li><li class="toc-l3"><a href="#第-37-页">第 37 页</a></li><li class="toc-l3"><a href="#第-38-页">第 38 页</a></li><li class="toc-l3"><a href="#第-39-页">第 39 页</a></li><li class="toc-l3"><a href="#第-40-页">第 40 页</a></li><li class="toc-l3"><a href="#第-41-页">第 41 页</a></li><li class="toc-l3"><a href="#第-43-页">第 43 页</a></li><li class="toc-l3"><a href="#第-45-页">第 45 页</a></li><li class="toc-l3"><a href="#第-47-页">第 47 页</a></li></ul></li></ul>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-第一步">2 第一步</a><ul><li class="toc-l3"><a href="#sec-2-1-additionallibraries-文件夹结构">2.1 AdditionalLibraries 文件夹结构</a></li><li class="toc-l3"><a href="#sec-3-6-1-b4xpage-事件">3.6.1 B4XPage 事件</a></li><li class="toc-l3"><a href="#sec-3-6-2-b4xpage-方法">3.6.2 B4XPage 方法</a></li><li class="toc-l3"><a href="#sec-3-6-3-从其他平台启动-ide">3.6.3 从其他平台启动 IDE</a></li><li class="toc-l3"><a href="#sec-3-6-4-生成项目-zip-文件">3.6.4 生成项目 zip 文件</a></li></ul></li><li class="toc-l2"><a href="#sec-4-b4a-b4i-b4j-xui-兼容性">4 B4A / B4i / B4J / XUI 兼容性</a></li><li class="toc-l2"><a href="#sec-5-复制布局与移动视图">5 复制布局与移动视图</a><ul><li class="toc-l3"><a href="#sec-5-1-复制布局">5.1 复制布局</a></li><li class="toc-l3"><a href="#sec-5-2-在页面之间移动视图">5.2 在页面之间移动视图</a></li></ul></li><li class="toc-l2"><a href="#sec-6-从另一个页面访问对象">6 从另一个页面访问对象</a></li><li class="toc-l2"><a href="#sec-7-b4x-模板">7 B4X 模板</a></li><li class="toc-l2"><a href="#sec-8-两页项目示例-b4xpagestwopages">8 两页项目示例：B4XPagesTwoPages</a><ul><li class="toc-l3"><a href="#sec-8-1-操作步骤">8.1 操作步骤</a></li><li class="toc-l3"><a href="#sec-8-2-项目设置">8.2 项目设置</a></li><li class="toc-l3"><a href="#sec-8-3-在-build-configurations-中修改包名">8.3 在 Build Configurations 中修改包名</a></li><li class="toc-l3"><a href="#sec-8-4-向项目添加新的-b4xpage">8.4 向项目添加新的 B4XPage</a></li><li class="toc-l3"><a href="#sec-8-5-b4xmainpage-代码">8.5 B4XMainPage 代码</a></li><li class="toc-l3"><a href="#sec-8-6-b4xpage1-代码">8.6 B4XPage1 代码</a></li><li class="toc-l3"><a href="#sec-8-7-创建-b4xpages-项目-zip-文件">8.7 创建 B4XPages 项目 zip 文件</a></li></ul></li><li class="toc-l2"><a href="#sec-9-secondprogram-项目的-b4xpages-版本">9 SecondProgram 项目的 B4XPages 版本</a><ul><li class="toc-l3"><a href="#sec-9-1-项目结构">9.1 项目结构</a></li><li class="toc-l3"><a href="#sec-9-2-b4j-代码适配">9.2 B4J 代码适配</a></li><li class="toc-l3"><a href="#sec-9-3-b4a-适配">9.3 B4A 适配</a></li><li class="toc-l3"><a href="#sec-9-4-b4i-适配">9.4 B4i 适配</a></li><li class="toc-l3"><a href="#sec-9-5-结论">9.5 结论</a></li></ul></li><li class="toc-l2"><a href="#sec-10-b4xpages-页面导航与程序流程">10 B4XPages：页面导航与程序流程</a></li><li class="toc-l2"><a href="#sec-11-b4xpagesnavbar">11 B4XPagesNavBar</a></li><li class="toc-l2"><a href="#sec-12-论坛中的其他项目">12 论坛中的其他项目</a></li><li class="toc-l2"><a href="#附录-原文截图-按页补充">附录：原文截图（按页补充）</a><ul><li class="toc-l3"><a href="#第-1-页">第 1 页</a></li><li class="toc-l3"><a href="#第-4-页">第 4 页</a></li><li class="toc-l3"><a href="#第-5-页">第 5 页</a></li><li class="toc-l3"><a href="#第-6-页">第 6 页</a></li><li class="toc-l3"><a href="#第-10-页">第 10 页</a></li><li class="toc-l3"><a href="#第-11-页">第 11 页</a></li><li class="toc-l3"><a href="#第-12-页">第 12 页</a></li><li class="toc-l3"><a href="#第-13-页">第 13 页</a></li><li class="toc-l3"><a href="#第-16-页">第 16 页</a></li><li class="toc-l3"><a href="#第-19-页">第 19 页</a></li><li class="toc-l3"><a href="#第-21-页">第 21 页</a></li><li class="toc-l3"><a href="#第-24-页">第 24 页</a></li><li class="toc-l3"><a href="#第-25-页">第 25 页</a></li><li class="toc-l3"><a href="#第-26-页">第 26 页</a></li><li class="toc-l3"><a href="#第-27-页">第 27 页</a></li><li class="toc-l3"><a href="#第-28-页">第 28 页</a></li><li class="toc-l3"><a href="#第-30-页">第 30 页</a></li><li class="toc-l3"><a href="#第-31-页">第 31 页</a></li><li class="toc-l3"><a href="#第-32-页">第 32 页</a></li><li class="toc-l3"><a href="#第-37-页">第 37 页</a></li><li class="toc-l3"><a href="#第-38-页">第 38 页</a></li><li class="toc-l3"><a href="#第-39-页">第 39 页</a></li><li class="toc-l3"><a href="#第-40-页">第 40 页</a></li><li class="toc-l3"><a href="#第-41-页">第 41 页</a></li><li class="toc-l3"><a href="#第-43-页">第 43 页</a></li><li class="toc-l3"><a href="#第-45-页">第 45 页</a></li><li class="toc-l3"><a href="#第-47-页">第 47 页</a></li></ul></li></ul>
   </aside>
 </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">
