@@ -849,22 +849,39 @@ End Sub
 下载库后放入附加库文件夹，并在 IDE 中刷新/勾选。
 
 ### 9.4 如何将长行拆分为多行
-使用 B4X 续行语法（按 B4X 语言规则）。
+
+在行尾使用空格 + 下划线 `_`：
+
+```b4x
+pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP) _
+'Using the internal pull up resistor to prevent the pin from floating.
+```
 
 ### 9.5 “Process has timeout” 消息
-检查端口、驱动、开发板选择和连接。
+
+可在 `Tools > IDE Options > Configure Process Timeout` 中调整超时时间；同时检查端口、驱动和开发板连接。
 
 ### 9.6 如何向 Sub 传递数组
-按 B4R/B4X 语法传递数组参数（注意类型）。
+
+可传递数组（包括多维数组），需在参数中指定维度：
+
+```b4x
+Private one(1), two(1,2), three(1,2,3) As String
+
+Sub Test(a() As String, b(,) As String, c(,,) As String) As String(,)
+   ' ...
+End Sub
+```
 
 ### 9.7 Select True / Case 技巧
 
 ```b4x
+i = 10
 Select True
-   Case x = 1
-      '...
-   Case x = 2
-      '...
+   Case (i < 9)
+      Log("False")
+   Case (i = 10)
+      Log("True")
 End Select
 ```
 

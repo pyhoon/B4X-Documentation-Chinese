@@ -691,17 +691,25 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <h3 id="sec-9-3-如何加载-更新库"><a aria-hidden="true" class="heading-anchor" href="#sec-9-3-如何加载-更新库">#</a>9.3 如何加载/更新库</h3>
 <p>下载库后放入附加库文件夹，并在 IDE 中刷新/勾选。</p>
 <h3 id="sec-9-4-如何将长行拆分为多行"><a aria-hidden="true" class="heading-anchor" href="#sec-9-4-如何将长行拆分为多行">#</a>9.4 如何将长行拆分为多行</h3>
-<p>使用 B4X 续行语法（按 B4X 语言规则）。</p>
+<p>在行尾使用空格 + 下划线 <code>_</code>：</p>
+<pre class="code-pre"><code class="language-b4x">pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP) _
+<span class="tok-c">'Using the internal pull up resistor to prevent the pin from floating.</span></code></pre>
 <h3 id="sec-9-5-process-has-timeout-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-5-process-has-timeout-消息">#</a>9.5 “Process has timeout” 消息</h3>
-<p>检查端口、驱动、开发板选择和连接。</p>
+<p>可在 <code>Tools &gt; IDE Options &gt; Configure Process Timeout</code> 中调整超时时间；同时检查端口、驱动和开发板连接。</p>
 <h3 id="sec-9-6-如何向-sub-传递数组"><a aria-hidden="true" class="heading-anchor" href="#sec-9-6-如何向-sub-传递数组">#</a>9.6 如何向 Sub 传递数组</h3>
-<p>按 B4R/B4X 语法传递数组参数（注意类型）。</p>
+<p>可传递数组（包括多维数组），需在参数中指定维度：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-f">one</span>(<span class="tok-n">1</span>), <span class="tok-f">two</span>(<span class="tok-n">1</span>,<span class="tok-n">2</span>), <span class="tok-f">three</span>(<span class="tok-n">1</span>,<span class="tok-n">2</span>,<span class="tok-n">3</span>) <span class="tok-k">As</span> <span class="tok-t">String</span>
+
+<span class="tok-k">Sub</span> <span class="tok-f">Test</span>(<span class="tok-f">a</span>() <span class="tok-k">As</span> <span class="tok-t">String</span>, <span class="tok-f">b</span>(,) <span class="tok-k">As</span> <span class="tok-t">String</span>, <span class="tok-f">c</span>(,,) <span class="tok-k">As</span> <span class="tok-t">String</span>) <span class="tok-k">As</span> <span class="tok-t">String</span>(,)
+   <span class="tok-c">' ...</span>
+<span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-9-7-select-true-case-技巧"><a aria-hidden="true" class="heading-anchor" href="#sec-9-7-select-true-case-技巧">#</a>9.7 Select True / Case 技巧</h3>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Select</span> <span class="tok-k">True</span>
-   <span class="tok-k">Case</span> x = <span class="tok-n">1</span>
-      <span class="tok-c">'...</span>
-   <span class="tok-k">Case</span> x = <span class="tok-n">2</span>
-      <span class="tok-c">'...</span>
+<pre class="code-pre"><code class="language-b4x">i = <span class="tok-n">10</span>
+<span class="tok-k">Select</span> <span class="tok-k">True</span>
+   <span class="tok-k">Case</span> (i &lt; <span class="tok-n">9</span>)
+      <span class="tok-f">Log</span>(<span class="tok-s">"False"</span>)
+   <span class="tok-k">Case</span> (i = <span class="tok-n">10</span>)
+      <span class="tok-f">Log</span>(<span class="tok-s">"True"</span>)
 <span class="tok-k">End Select</span></code></pre>
 <h2 id="sec-10-术语表"><a aria-hidden="true" class="heading-anchor" href="#sec-10-术语表">#</a>10 术语表</h2>
 <h3 id="sec-10-1-电学基础"><a aria-hidden="true" class="heading-anchor" href="#sec-10-1-电学基础">#</a>10.1 电学基础</h3>
