@@ -371,11 +371,26 @@ iOS 编译需要 Mac。两种方式：
 ### 7.1 安装 B4J
 
 #### 7.1.1 安装 B4J
+下载并安装 B4J（免费，无需 B4i 那样的授权文件）。
+
 #### 7.1.2 B4JPackager11
+
+B4JPackager11 是非 UI 项目，用于打包 Java 11+ 应用。设置 `InputJar`（及必要路径）后运行。
+
+要点（原文）：
+- 支持 Windows 64 位（Java 11+ 不支持 Windows 32 位）
+- 会在 `Objects` 下创建 `temp` 文件夹（若已存在会删除）
+- 生成 `run.exe` / `run_debug.bat`
+- 可生成 Inno Setup 安装脚本模板
+- Java 11+ 不支持 runnable jar；远程调试时建议 PC 与远端 Java 版本一致（B4J-Bridge v1.40+）
 
 ### 7.2 配置路径
 
+在 `Tools > Configure Paths` 中配置 `javac.exe` 等路径。
+
 #### 7.2.1 配置附加库文件夹
+
+建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并将 IDE 的 Additional Libraries 指向该目录。
 
 ### 7.3 我的第一个 B4J 程序（MyFirstProgram.b4j）
 

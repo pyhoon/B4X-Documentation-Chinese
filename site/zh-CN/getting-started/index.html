@@ -325,9 +325,21 @@
 <h2 id="sec-7-b4j-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-7-b4j-入门">#</a>7 B4J 入门</h2>
 <h3 id="sec-7-1-安装-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-安装-b4j">#</a>7.1 安装 B4J</h3>
 <h4 id="sec-7-1-1-安装-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-1-安装-b4j">#</a>7.1.1 安装 B4J</h4>
+<p>下载并安装 B4J（免费，无需 B4i 那样的授权文件）。</p>
 <h4 id="sec-7-1-2-b4jpackager11"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-2-b4jpackager11">#</a>7.1.2 B4JPackager11</h4>
+<p>B4JPackager11 是非 UI 项目，用于打包 Java 11+ 应用。设置 <code>InputJar</code>（及必要路径）后运行。</p>
+<p>要点（原文）：</p>
+<ul>
+<li>支持 Windows 64 位（Java 11+ 不支持 Windows 32 位）</li>
+<li>会在 <code>Objects</code> 下创建 <code>temp</code> 文件夹（若已存在会删除）</li>
+<li>生成 <code>run.exe</code> / <code>run_debug.bat</code></li>
+<li>可生成 Inno Setup 安装脚本模板</li>
+<li>Java 11+ 不支持 runnable jar；远程调试时建议 PC 与远端 Java 版本一致（B4J-Bridge v1.40+）</li>
+</ul>
 <h3 id="sec-7-2-配置路径"><a aria-hidden="true" class="heading-anchor" href="#sec-7-2-配置路径">#</a>7.2 配置路径</h3>
+<p>在 <code>Tools &gt; Configure Paths</code> 中配置 <code>javac.exe</code> 等路径。</p>
 <h4 id="sec-7-2-1-配置附加库文件夹"><a aria-hidden="true" class="heading-anchor" href="#sec-7-2-1-配置附加库文件夹">#</a>7.2.1 配置附加库文件夹</h4>
+<p>建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并将 IDE 的 Additional Libraries 指向该目录。</p>
 <h3 id="sec-7-3-我的第一个-b4j-程序-myfirstprogram-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-3-我的第一个-b4j-程序-myfirstprogram-b4j">#</a>7.3 我的第一个 B4J 程序（MyFirstProgram.b4j）</h3>
 <p>步骤要点：创建 B4XPages 项目、设置包名与窗体尺寸、在 Designer 设计布局、编写 <code>B4XPage_Created</code>/按钮事件代码并运行。</p>
 <h3 id="sec-7-4-第二个-b4j-程序-secondprogram-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-7-4-第二个-b4j-程序-secondprogram-b4j">#</a>7.4 第二个 B4J 程序（SecondProgram.b4j）</h3>
