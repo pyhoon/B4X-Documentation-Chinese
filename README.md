@@ -4,7 +4,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 
 > 原始仓库说明（保留）：所有页面现已翻译。
 >
- > **当前状态：第 0、1 阶段已完成，第 2 阶段进行中。** 7 本手册已发布（B4X 语言、帮助工具、JavaObject/NativeObject、B4XPages、XUI、SQLite 数据库、B4X 图形）；其余 5 本手册按阶段继续翻译。详细进度见下方[手册进度](#手册进度)与 [docs/sources.yml](docs/sources.yml)。
+ > **当前状态：第 0、1 阶段已完成，第 2 阶段进行中。** 8 本手册已发布（B4X 语言、帮助工具、JavaObject/NativeObject、B4XPages、XUI、SQLite 数据库、B4X 图形、B4X 自定义视图）；其余 4 本手册按阶段继续翻译。详细进度见下方[手册进度](#手册进度)与 [docs/sources.yml](docs/sources.yml)。
 
 ## 项目目标
 
@@ -34,7 +34,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 | 02 | [B4X 语言](docs/zh-CN/b4x-language/index.md) | B4X Language | 159 | 2.5 | 第 0 阶段 | **已发布（试点）** |
 | 03 | B4X 集成开发环境 | B4X IDE | 145 | 2.6 | 第 3 阶段 | 计划中 |
 | 04 | B4X 可视化设计器 | B4X Visual Designer | 110 | 2.5 | 第 2 阶段 | 计划中 |
-| 05 | B4X 自定义视图 | B4X Custom Views | 76 | 2.5 | 第 2 阶段 | 计划中 |
+| 05 | [B4X 自定义视图](docs/zh-CN/b4x-custom-views/index.md) | B4X Custom Views | 76 | 2.5 | 第 2 阶段 | **已发布** |
 | 06 | [B4XPages 跨平台项目](docs/zh-CN/b4xpages/index.md) | B4XPages - Cross Platform | 47 | 2.5 | 第 1 阶段 | **已发布** |
 | 07 | [B4X 图形](docs/zh-CN/b4x-graphics/index.md) | B4X Graphics | 75 | 2.5 | 第 2 阶段 | **已发布** |
 | 08 | [B4X XUI](docs/zh-CN/xui/index.md) | B4X XUI | 53 | 2.5 | 第 1 阶段 | **已发布** |
@@ -49,7 +49,7 @@ B4A、B4i、B4J、B4R 官方手册的简体中文 Markdown 与静态站点。
 | --- | --- | ---: | --- |
 | 第 0 阶段 | B4X 语言 | 159 | 已完成（试点） |
 | 第 1 阶段 | 帮助工具、JavaObject–NativeObject、B4XPages、XUI、SQLite 数据库 | 239 | 已完成 |
-| 第 2 阶段 | 图形、自定义视图、可视化设计器、B4R 示例项目 | 371 | 进行中（1/4） |
+| 第 2 阶段 | 图形、自定义视图、可视化设计器、B4R 示例项目 | 371 | 进行中（2/4） |
 | 第 3 阶段 | 集成开发环境、入门 | 386 | 计划中 |
 
 版本说明：除《B4X 集成开发环境》对应 Edition 2.6（更新于 2025-04-22）外，其余手册均对应 Edition 2.5（2024-01）。权威元数据见 [docs/sources.yml](docs/sources.yml)。

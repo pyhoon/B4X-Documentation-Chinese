@@ -75,7 +75,8 @@ guides:
     edition: "2.5"
     updated: "2024-01"
     source_url: https://www.b4x.com/guides/B4XCustomViews.html
-    status: planned
+    status: published
+    path: zh-CN/b4x-custom-views/index.md
 
   - slug: b4xpages
     order: 6
