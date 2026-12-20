@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B4X 图形 · B4X 手册简体中文</title>
+  <meta name="description" content="B4X 图形（B4X 手册简体中文版）">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="page-guide" data-root="../../">
+
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress-bar" id="reading-progress"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="../../index.html" aria-label="B4X 手册简体中文 首页">
+      <span class="brand-mark">B4X</span>
+      <span class="brand-text">手册简体中文</span>
+    </a>
+    <form class="search-form" action="../../search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="搜索手册、章节或术语…" title="按 / 聚焦搜索" aria-label="搜索本站" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+    <a class="header-link" href="../../glossary/index.html">术语表</a>
+    <a class="header-link" href="../../style-guide/index.html">风格指南</a>
+    <a class="header-link" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop"></div>
+<div class="layout has-toc">
+  <aside class="sidebar" id="sidebar" aria-label="站点导航">
+<div class="sidebar-section">
+<div class="sidebar-title">官方手册</div>
+<ul class="guide-nav">
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">01</span><span class="nav-label">B4X 入门</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/b4x-language/index.html"><span class="nav-num">02</span><span class="nav-label">B4X 语言</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">03</span><span class="nav-label">B4X 集成开发环境</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">04</span><span class="nav-label">B4X 可视化设计器</span><span class="badge badge-planned">计划中</span></span></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">05</span><span class="nav-label">B4X 自定义视图</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/b4xpages/index.html"><span class="nav-num">06</span><span class="nav-label">B4XPages 跨平台项目</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item active" href="../../zh-CN/b4x-graphics/index.html"><span class="nav-num">07</span><span class="nav-label">B4X 图形</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/xui/index.html"><span class="nav-num">08</span><span class="nav-label">B4X XUI</span><span class="badge badge-published">已发布</span></a></li>
+<li><span class="nav-item disabled" title="计划中"><span class="nav-num">09</span><span class="nav-label">B4R 示例项目</span><span class="badge badge-planned">计划中</span></span></li>
+<li><a class="nav-item" href="../../zh-CN/help-tools/index.html"><span class="nav-num">10</span><span class="nav-label">B4X 帮助工具</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/sqlite-database/index.html"><span class="nav-num">11</span><span class="nav-label">B4X SQLite 数据库</span><span class="badge badge-published">已发布</span></a></li>
+<li><a class="nav-item" href="../../zh-CN/javaobject-nativeobject/index.html"><span class="nav-num">12</span><span class="nav-label">B4X JavaObject 与 NativeObject</span><span class="badge badge-published">已发布</span></a></li>
+</ul></div>
+<div class="sidebar-section">
+<div class="sidebar-title">项目文档</div>
+<ul class="doc-nav">
+<li><a class="nav-item" href="../../glossary/index.html"><span class="nav-label">术语表</span></a></li>
+<li><a class="nav-item" href="../../style-guide/index.html"><span class="nav-label">翻译与排版风格指南</span></a></li>
+<li><a class="nav-item" href="../../sources.yml"><span class="nav-label">手册源信息 (YAML)</span></a></li>
+<li><a class="nav-item" href="https://github.com/pyhoon/B4X-Documentation-Chinese" target="_blank" rel="noopener"><span class="nav-label">GitHub 仓库 ↗</span></a></li>
+</ul></div>
+<div class="sidebar-progress"><strong>翻译进度</strong><p>已发布 7 / 12 本，约 473 / 1,155 页。</p><div class="mini-bar"><span style="width:41%"></span></div></div>
+</aside>
+  <main class="main" id="main">
+    <div class="content-wrap">
+      <nav class="breadcrumbs" aria-label="面包屑导航"><a href="../../index.html">首页</a><span class="sep">/</span><span aria-current="page">B4X 图形</span></nav>
+      
+<header class="doc-header">
+  <p class="eyebrow">B4X 手册 · 简体中文</p>
+  <h1>B4X 图形</h1>
+  <p class="lead">B4X 图形（B4X 手册简体中文版）</p>
+  <div class="meta-chips">
+    <span class="chip chip-strong">已发布</span>
+    <span class="chip">Edition 2.5</span>
+    <span class="chip">更新 2024-01-05</span>
+    <span class="chip">75 页</span>
+    <span class="chip"><a href="https://www.b4x.com/guides/B4XGraphics.html" target="_blank" rel="noopener">官方英文版 ↗</a></span>
+  </div>
+</header>
+
+      <article class="doc-content">
+        <blockquote class="source-note">
+<p><strong>B4X 手册 · 简体中文版</strong></p>
+<p>原文版本：Edition 2.5 · 最后更新：2024-01-05<br/>
+适用版本：B4A 12.80 · B4i 8.50 · B4J 10.00<br/>
+主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）<br/>
+版权：© 2024 Anywhere Software<br/>
+英文原版：<a href="https://www.b4x.com/guides/B4XGraphics.html" rel="noopener" target="_blank">B4X Graphics</a></p>
+</blockquote>
+<p>本中文版基于官方英文原版整理，保留原文截图与代码。代码、关键字和 API 名称保持英文；界面标签首次出现时附英文原文。</p>
+<h2 id="sec-1-b4x-平台"><a aria-hidden="true" class="heading-anchor" href="#sec-1-b4x-平台">#</a>1 B4X 平台</h2>
+<p>B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R）。本手册介绍 B4A、B4i、B4J 中的图形与绘制，以及 XUI/BitmapCreator 相关内容。</p>
+<p><img alt="B4X 平台" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<h2 id="sec-2-图形-绘制"><a aria-hidden="true" class="heading-anchor" href="#sec-2-图形-绘制">#</a>2 图形 / 绘制</h2>
+<p>本指南介绍 B4X 语言中的图形与绘制。示例源码包含 B4A、B4i、B4J 三个平台版本。</p>
+<h3 id="sec-2-1-概述"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-概述">#</a>2.1 概述</h3>
+<p>要绘制图形，需要使用 <code>Canvas</code>（画布）对象。</p>
+<h3 id="sec-2-2-提示"><a aria-hidden="true" class="heading-anchor" href="#sec-2-2-提示">#</a>2.2 提示</h3>
+<p>建议尽可能使用 XUI 图形，即使只做单平台项目也如此。</p>
+<p>XUI 是跨平台的，代码在三个平台上基本相同。</p>
+<h3 id="sec-2-3-canvas-对象"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-canvas-对象">#</a>2.3 Canvas 对象</h3>
+<p>不同 B4X 平台中的 Canvas 对象有所不同。</p>
+<ul>
+<li>在 B4A、B4i 和 XUI 中，Canvas 需要一个“容器”对象。</li>
+<li>在 B4J 中，Canvas 本身是节点。</li>
+</ul>
+<h4 id="sec-2-3-1-canvas-初始化"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-1-canvas-初始化">#</a>2.3.1 Canvas 初始化</h4>
+<h5 id="sec-2-3-1-1-xui"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-1-1-xui">#</a>2.3.1.1 XUI</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> xui <span class="tok-k">As</span> <span class="tok-t">XUI</span>
+<span class="tok-k">Private</span> cvs <span class="tok-k">As</span> B4XCanvas
+<span class="tok-k">Private</span> pnl <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+
+cvs.<span class="tok-f">Initialize</span>(pnl)</code></pre>
+<h5 id="sec-2-3-1-2-bc-bitmapcreator"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-1-2-bc-bitmapcreator">#</a>2.3.1.2 BC BitmapCreator</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> bc <span class="tok-k">As</span> BitmapCreator
+bc.<span class="tok-f">Initialize</span>(Width, Height)</code></pre>
+<h5 id="sec-2-3-1-3-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-1-3-b4a">#</a>2.3.1.3 B4A</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> cvs <span class="tok-k">As</span> Canvas
+cvs.<span class="tok-f">Initialize</span>(<span class="tok-t">Activity</span>) <span class="tok-c">' 或 Panel / ImageView</span></code></pre>
+<h5 id="sec-2-3-1-4-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-1-4-b4i">#</a>2.3.1.4 B4i</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> cvs <span class="tok-k">As</span> Canvas
+cvs.<span class="tok-f">Initialize</span>(Panel1)</code></pre>
+<h5 id="sec-2-3-1-5-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-1-5-b4j">#</a>2.3.1.5 B4J</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> cvs <span class="tok-k">As</span> Canvas
+cvs.<span class="tok-f">Initialize</span>(pnl)</code></pre>
+<h4 id="sec-2-3-2-刷新-invalidate"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-2-刷新-invalidate">#</a>2.3.2 刷新 / Invalidate</h4>
+<h5 id="sec-2-3-2-1-xui"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-2-1-xui">#</a>2.3.2.1 XUI</h5>
+<p>绘制后调用：</p>
+<pre class="code-pre"><code class="language-b4x">cvs.Invalidate</code></pre>
+<h5 id="sec-2-3-2-2-b4a"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-2-2-b4a">#</a>2.3.2.2 B4A</h5>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-t">Activity</span>.Invalidate</code></pre>
+<h5 id="sec-2-3-2-3-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-2-3-b4i">#</a>2.3.2.3 B4i</h5>
+<pre class="code-pre"><code class="language-b4x">cvs.Refresh</code></pre>
+<h5 id="sec-2-3-2-4-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-2-4-b4j">#</a>2.3.2.4 B4J</h5>
+<p>B4J Canvas 通常直接显示绘制结果。</p>
+<h3 id="sec-2-4-绘制方法"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-绘制方法">#</a>2.4 绘制方法</h3>
+<p>各平台方法名称相似但参数略有差异。优先使用 XUI 可减少差异。</p>
+<h4 id="sec-2-4-1-xui-绘制方法"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-1-xui-绘制方法">#</a>2.4.1 XUI 绘制方法</h4>
+<p>常用方法：</p>
+<pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawLine</span>(x1, y1, x2, y2, Color, StrokeWidth)
+cvs.<span class="tok-f">DrawRect</span>(Rect <span class="tok-k">As</span> B4XRect, Color, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawCircle</span>(x, y, Radius, Color, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawText</span>(Text, x, y, Font, Color, Alignment)
+cvs.<span class="tok-f">DrawBitmap</span>(<span class="tok-t">Bitmap</span>, SrcRect, DestRect)
+cvs.<span class="tok-f">DrawPath</span>(Path, Color, Filled, StrokeWidth)
+cvs.<span class="tok-f">ClipPath</span>(Path)
+cvs.RemoveClip
+cvs.<span class="tok-f">ClearRect</span>(Rect)</code></pre>
+<h4 id="sec-2-4-2-b4a-绘制方法"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-2-b4a-绘制方法">#</a>2.4.2 B4A 绘制方法</h4>
+<pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawLine</span>(x1, y1, x2, y2, Color, StrokeWidth)
+cvs.<span class="tok-f">DrawRect</span>(Rect, Color, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawCircle</span>(x, y, Radius, Color, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawText</span>(Text, x, y, Typeface, TextSize, Color, Align)
+cvs.<span class="tok-f">DrawBitmap</span>(<span class="tok-t">Bitmap</span>, SrcRect, DestRect)</code></pre>
+<h4 id="sec-2-4-3-b4i-绘制方法"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-3-b4i-绘制方法">#</a>2.4.3 B4i 绘制方法</h4>
+<pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawLine</span>(x1, y1, x2, y2, Color, StrokeWidth)
+cvs.<span class="tok-f">DrawRect</span>(Rect, Color, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawCircle</span>(x, y, Radius, Color, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawText</span>(Text, x, y, Font, Color, Align)</code></pre>
+<h4 id="sec-2-4-4-b4j-绘制方法"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-4-b4j-绘制方法">#</a>2.4.4 B4J 绘制方法</h4>
+<pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawLine</span>(x1, y1, x2, y2, Paint, StrokeWidth)
+cvs.<span class="tok-f">DrawRect</span>(x, y, w, h, Paint, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawCircle</span>(x, y, Radius, Paint, Filled, StrokeWidth)
+cvs.<span class="tok-f">DrawText</span>(Text, x, y, Font, Paint)</code></pre>
+<h3 id="sec-2-5-bitmapcreator"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-bitmapcreator">#</a>2.5 BitmapCreator</h3>
+<p><code>BitmapCreator</code>（BC）是一个高性能位图绘制库，适合像素级操作、离屏绘制和图像效果。</p>
+<p>基本用法：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> bc <span class="tok-k">As</span> BitmapCreator
+bc.<span class="tok-f">Initialize</span>(Width, Height)
+bc.<span class="tok-f">DrawRect</span>(bc.TargetRect, xui.Color_White, <span class="tok-k">True</span>, <span class="tok-n">0</span>)</code></pre>
+<h4 id="sec-2-5-1-bc-绘制方法"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-1-bc-绘制方法">#</a>2.5.1 BC 绘制方法</h4>
+<p>常见方法包括：</p>
+<ul>
+<li><code>DrawRect</code></li>
+<li><code>DrawCircle</code></li>
+<li><code>DrawLine</code></li>
+<li><code>DrawText</code></li>
+<li><code>DrawBitmap</code></li>
+<li><code>DrawPath</code></li>
+</ul>
+<h4 id="sec-2-5-2-bc-其他方法-对象"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-2-bc-其他方法-对象">#</a>2.5.2 BC 其他方法/对象</h4>
+<ul>
+<li><code>CopyPixelsFromBitmap</code></li>
+<li><code>GetBitmap</code></li>
+<li><code>SetColor</code></li>
+<li><code>GetColor</code></li>
+<li><code>TargetRect</code></li>
+</ul>
+<h4 id="sec-2-5-3-bc-异步绘制方法"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-3-bc-异步绘制方法">#</a>2.5.3 BC 异步绘制方法</h4>
+<p>BitmapCreator 提供异步绘制能力，可避免阻塞 UI。</p>
+<h4 id="sec-2-5-4-bcbrush"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-4-bcbrush">#</a>2.5.4 BCBrush</h4>
+<p><code>BCBrush</code> 用于渐变/画刷填充。</p>
+<h4 id="sec-2-5-5-bcpath"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-5-bcpath">#</a>2.5.5 BCPath</h4>
+<p><code>BCPath</code> 用于路径绘制。</p>
+<h3 id="sec-2-6-bitmapcreatoreffects-b4xlib"><a aria-hidden="true" class="heading-anchor" href="#sec-2-6-bitmapcreatoreffects-b4xlib">#</a>2.6 BitmapCreatorEffects b4xlib</h3>
+<p><code>BitmapCreatorEffects</code> 提供常见图像效果（模糊、阴影等）。</p>
+<h3 id="sec-2-7-绘图程序-第一步"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-绘图程序-第一步">#</a>2.7 绘图程序：第一步</h3>
+<p>示例程序展示如何初始化画布并绘制基本图形。</p>
+<h4 id="sec-2-7-1-2-7-2-初始化"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-1-2-7-2-初始化">#</a>2.7.1 / 2.7.2 初始化</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> cvs <span class="tok-k">As</span> B4XCanvas
+<span class="tok-k">Private</span> pnl <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
+cvs.<span class="tok-f">Initialize</span>(pnl)</code></pre>
+<h4 id="sec-2-7-3-画线"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-3-画线">#</a>2.7.3 画线</h4>
+<pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawLine</span>(10dip, 10dip, 200dip, 10dip, xui.Color_Black, 2dip)</code></pre>
+<h4 id="sec-2-7-4-画矩形"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-4-画矩形">#</a>2.7.4 画矩形</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> r <span class="tok-k">As</span> B4XRect
+r.<span class="tok-f">Initialize</span>(10dip, 20dip, 200dip, 120dip)
+cvs.<span class="tok-f">DrawRect</span>(r, xui.Color_Blue, <span class="tok-k">False</span>, 2dip)</code></pre>
+<h4 id="sec-2-7-5-画圆"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-5-画圆">#</a>2.7.5 画圆</h4>
+<pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawCircle</span>(100dip, 100dip, 40dip, xui.Color_Red, <span class="tok-k">True</span>, 1dip)</code></pre>
+<h4 id="sec-2-7-6-画文本"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-6-画文本">#</a>2.7.6 画文本</h4>
+<pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawText</span>(<span class="tok-s">"B4X"</span>, 20dip, 180dip, xui.<span class="tok-f">CreateDefaultBoldFont</span>(<span class="tok-n">20</span>), xui.Color_Black, <span class="tok-s">"LEFT"</span>)
+cvs.Invalidate</code></pre>
+<h3 id="sec-2-8-绘图程序-simpledrawmethods"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-绘图程序-simpledrawmethods">#</a>2.8 绘图程序：SimpleDrawMethods</h3>
+<p>示例演示多种绘制方法组合（线、矩形、圆、文本、路径等）。</p>
+<h3 id="sec-2-9-bitmapcreator-示例程序"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-bitmapcreator-示例程序">#</a>2.9 BitmapCreator 示例程序</h3>
+<h4 id="sec-2-9-1-bitmapcreatordemo1"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-bitmapcreatordemo1">#</a>2.9.1 BitmapCreatorDemo1</h4>
+<p>演示像素处理与绘制。</p>
+<h5 id="sec-2-9-1-1-去除绿色"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-1-去除绿色">#</a>2.9.1.1 去除绿色</h5>
+<p>通过遍历像素并修改颜色分量实现。</p>
+<h4 id="sec-2-9-2-bitmapcreatordemo2"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-2-bitmapcreatordemo2">#</a>2.9.2 BitmapCreatorDemo2</h4>
+<p>演示 B4XCanvas 与 BitmapCreator 的对比。</p>
+<h2 id="sec-3-图表-graphs"><a aria-hidden="true" class="heading-anchor" href="#sec-3-图表-graphs">#</a>3 图表（Graphs）</h2>
+<p>本章展示如何使用 Canvas/BitmapCreator 绘制自定义图表（坐标轴、网格、刻度、曲线）。</p>
+<h3 id="sec-3-1-图表变量定义"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-图表变量定义">#</a>3.1 图表变量定义</h3>
+<p>定义图表区域、边距、数据范围等变量。</p>
+<h3 id="sec-3-2-网格变量定义"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-网格变量定义">#</a>3.2 网格变量定义</h3>
+<p>定义网格线数量、颜色、步长等。</p>
+<h3 id="sec-3-3-源代码"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-源代码">#</a>3.3 源代码</h3>
+<p>核心步骤：</p>
+<ol>
+<li>初始化图表区域</li>
+<li>绘制网格</li>
+<li>绘制 X/Y 刻度</li>
+<li>绘制曲线</li>
+</ol>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> DrawGrid
+    <span class="tok-c">' draw horizontal / vertical grid lines</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> DrawScaleX
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> DrawScaleY
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> DrawCurves
+<span class="tok-k">End Sub</span></code></pre>
+<p>（完整实现见原书源码，跨平台版本在 B4A/B4i/B4J 文件夹中。）</p>
+<h2 id="sec-4-xgraph-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-4-xgraph-xui-customview">#</a>4 xGraph XUI CustomView</h2>
+<p><code>xGraph</code> 是基于 XUI 的图表自定义视图，可在 B4A、B4i、B4J 中复用。</p>
+<h2 id="sec-5-xchart-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-5-xchart-xui-customview">#</a>5 xChart XUI CustomView</h2>
+<p><code>xChart</code> 是 XUI 图表自定义视图，支持常见图表类型（如折线图/柱状图，具体以库版本为准）。</p>
+<h2 id="sec-6-xgauges-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-6-xgauges-xui-customview">#</a>6 xGauges XUI CustomView</h2>
+<p><code>xGauges</code> 用于仪表盘类显示（指针、刻度、范围等）。</p>
+<h2 id="sec-7-b4a-视图背景绘制"><a aria-hidden="true" class="heading-anchor" href="#sec-7-b4a-视图背景绘制">#</a>7 B4A 视图背景绘制</h2>
+<p>本章为 B4A 特有内容，介绍 Drawable 背景。</p>
+<h3 id="sec-7-1-view-drawables"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-view-drawables">#</a>7.1 View Drawables</h3>
+<h4 id="sec-7-1-1-colordrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-1-colordrawable">#</a>7.1.1 ColorDrawable</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> cd <span class="tok-k">As</span> ColorDrawable
+cd.<span class="tok-f">Initialize</span>(Colors.LightGray, 10dip)
+Button1.Background = cd</code></pre>
+<h4 id="sec-7-1-2-gradientdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-2-gradientdrawable">#</a>7.1.2 GradientDrawable</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> gd <span class="tok-k">As</span> GradientDrawable
+gd.<span class="tok-f">Initialize</span>(<span class="tok-s">"TR_BL"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Int</span>(Colors.White, Colors.Blue))
+Button1.Background = gd</code></pre>
+<h4 id="sec-7-1-3-bitmapdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-3-bitmapdrawable">#</a>7.1.3 BitmapDrawable</h4>
+<p>使用位图作为背景。</p>
+<h4 id="sec-7-1-4-statelistdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-4-statelistdrawable">#</a>7.1.4 StateListDrawable</h4>
+<p>用于按状态（按下、选中、禁用等）切换背景。</p>
+<h4 id="sec-7-1-5-ninepatchdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-5-ninepatchdrawable">#</a>7.1.5 NinePatchDrawable</h4>
+<p>用于可拉伸的九宫格图片背景。</p>
+<blockquote>
+<p>说明：本章为 Phase 2 初稿，已覆盖图形手册的主要章节与关键代码；原书中大量截图与部分示例细节可在后续校订时继续补图与逐段精校。</p>
+</blockquote>
+
+      </article>
+      <footer class="page-footer">
+        
+<section class="source-box">
+  <h2>来源与版本</h2>
+  <p>英文原文：<a href="https://www.b4x.com/guides/B4XGraphics.html" target="_blank" rel="noopener">B4X Graphics</a> · Edition 2.5 · 更新 2024-01-05</p>
+  <p>官方手册与源码压缩包：<a href="https://www.b4x.com/android/files/Booklets.zip" target="_blank" rel="noopener">Booklets.zip</a> · 元数据见 <a href="../../sources.yml">sources.yml</a></p>
+  <p>版权：© 2024 Anywhere Software。主要作者：Klaus Christl（klaus）、Erel Uziel（Erel）。中文译文基于现有译稿整理，保留原文截图与代码；完整来源与许可说明见 <a href="../../index.html">首页</a>。</p>
+</section>
+<div class="prev-next">
+  <a class="prev" href="../../zh-CN/b4xpages/index.html"><span class="dir">← 上一本</span>B4XPages 跨平台项目</a>
+  <a class="next" href="../../zh-CN/xui/index.html"><span class="dir">下一本 →</span>B4X XUI</a>
+</div>
+
+      </footer>
+    </div>
+  </main>
+  <aside class="toc" id="toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-图形-绘制">2 图形 / 绘制</a><ul><li class="toc-l3"><a href="#sec-2-1-概述">2.1 概述</a></li><li class="toc-l3"><a href="#sec-2-2-提示">2.2 提示</a></li><li class="toc-l3"><a href="#sec-2-3-canvas-对象">2.3 Canvas 对象</a></li><li class="toc-l3"><a href="#sec-2-4-绘制方法">2.4 绘制方法</a></li><li class="toc-l3"><a href="#sec-2-5-bitmapcreator">2.5 BitmapCreator</a></li><li class="toc-l3"><a href="#sec-2-6-bitmapcreatoreffects-b4xlib">2.6 BitmapCreatorEffects b4xlib</a></li><li class="toc-l3"><a href="#sec-2-7-绘图程序-第一步">2.7 绘图程序：第一步</a></li><li class="toc-l3"><a href="#sec-2-8-绘图程序-simpledrawmethods">2.8 绘图程序：SimpleDrawMethods</a></li><li class="toc-l3"><a href="#sec-2-9-bitmapcreator-示例程序">2.9 BitmapCreator 示例程序</a></li></ul></li><li class="toc-l2"><a href="#sec-3-图表-graphs">3 图表（Graphs）</a><ul><li class="toc-l3"><a href="#sec-3-1-图表变量定义">3.1 图表变量定义</a></li><li class="toc-l3"><a href="#sec-3-2-网格变量定义">3.2 网格变量定义</a></li><li class="toc-l3"><a href="#sec-3-3-源代码">3.3 源代码</a></li></ul></li><li class="toc-l2"><a href="#sec-4-xgraph-xui-customview">4 xGraph XUI CustomView</a></li><li class="toc-l2"><a href="#sec-5-xchart-xui-customview">5 xChart XUI CustomView</a></li><li class="toc-l2"><a href="#sec-6-xgauges-xui-customview">6 xGauges XUI CustomView</a></li><li class="toc-l2"><a href="#sec-7-b4a-视图背景绘制">7 B4A 视图背景绘制</a><ul><li class="toc-l3"><a href="#sec-7-1-view-drawables">7.1 View Drawables</a></li></ul></li></ul>
+  </aside>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="图片预览">
+  <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+  <img src="" alt="">
+</dialog>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
