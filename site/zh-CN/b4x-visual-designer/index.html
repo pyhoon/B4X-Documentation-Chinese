@@ -236,20 +236,18 @@ MainForm.RootPane.<span class="tok-f">AddNode</span>(btn, <span class="tok-n">10
 <p>（实际项目中建议优先使用 B4XPages 与 B4XView。）</p>
 <h3 id="sec-3-13-锚点-anchors"><a aria-hidden="true" class="heading-anchor" href="#sec-3-13-锚点-anchors">#</a>3.13 锚点（Anchors）</h3>
 <p><img alt="Anchors" decoding="async" loading="lazy" src="images/img-052-193.png"/></p>
-<p>锚点控制视图在父容器尺寸变化时如何调整位置和大小。</p>
+<p>锚点（Horizontal/Vertical Anchor）用于让布局适配不同屏幕尺寸。</p>
 <h4 id="sec-3-13-1-horizontal-anchor-水平锚点"><a aria-hidden="true" class="heading-anchor" href="#sec-3-13-1-horizontal-anchor-水平锚点">#</a>3.13.1 Horizontal Anchor（水平锚点）</h4>
-<p>常见选项：Left、Right、Both。</p>
 <ul>
-<li>Left：保持左边距</li>
-<li>Right：保持右边距</li>
-<li>Both：左右都固定，宽度随容器变化</li>
+<li><strong>LEFT</strong>（默认）：左边缘相对父容器左边固定，使用 <code>Left</code>。</li>
+<li><strong>RIGHT</strong>：右边缘相对父容器右边固定（<code>Left</code> 不再直接可用，由宽度和右锚点决定）。</li>
+<li><strong>BOTH</strong>：左右两边都固定，宽度随父容器变化（类似 Designer Script 的 <code>SetLeftAndRight</code>）。</li>
 </ul>
 <h4 id="sec-3-13-2-vertical-anchor-垂直锚点"><a aria-hidden="true" class="heading-anchor" href="#sec-3-13-2-vertical-anchor-垂直锚点">#</a>3.13.2 Vertical Anchor（垂直锚点）</h4>
-<p>常见选项：Top、Bottom、Both。</p>
 <ul>
-<li>Top：保持上边距</li>
-<li>Bottom：保持下边距</li>
-<li>Both：上下都固定，高度随容器变化</li>
+<li><strong>TOP</strong>（默认）：顶部相对父容器顶部固定，使用 <code>Top</code>。</li>
+<li><strong>BOTTOM</strong>：底部相对父容器底部固定。</li>
+<li><strong>BOTH</strong>：上下两边都固定，高度随父容器变化（类似 <code>SetTopAndBottom</code>）。</li>
 </ul>
 <h4 id="sec-3-13-3-anchorchecker"><a aria-hidden="true" class="heading-anchor" href="#sec-3-13-3-anchorchecker">#</a>3.13.3 AnchorChecker</h4>
 <p>AnchorChecker 用于检查锚点设置是否合理，帮助发现布局缩放问题。</p>

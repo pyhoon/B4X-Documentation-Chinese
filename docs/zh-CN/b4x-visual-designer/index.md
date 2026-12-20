@@ -268,23 +268,19 @@ MainForm.RootPane.AddNode(btn, 10, 10, 100, 50)
 
 ![Anchors](images/img-052-193.png)
 
-锚点控制视图在父容器尺寸变化时如何调整位置和大小。
+锚点（Horizontal/Vertical Anchor）用于让布局适配不同屏幕尺寸。
 
 #### 3.13.1 Horizontal Anchor（水平锚点）
 
-常见选项：Left、Right、Both。
-
-- Left：保持左边距
-- Right：保持右边距
-- Both：左右都固定，宽度随容器变化
+- **LEFT**（默认）：左边缘相对父容器左边固定，使用 `Left`。
+- **RIGHT**：右边缘相对父容器右边固定（`Left` 不再直接可用，由宽度和右锚点决定）。
+- **BOTH**：左右两边都固定，宽度随父容器变化（类似 Designer Script 的 `SetLeftAndRight`）。
 
 #### 3.13.2 Vertical Anchor（垂直锚点）
 
-常见选项：Top、Bottom、Both。
-
-- Top：保持上边距
-- Bottom：保持下边距
-- Both：上下都固定，高度随容器变化
+- **TOP**（默认）：顶部相对父容器顶部固定，使用 `Top`。
+- **BOTTOM**：底部相对父容器底部固定。
+- **BOTH**：上下两边都固定，高度随父容器变化（类似 `SetTopAndBottom`）。
 
 #### 3.13.3 AnchorChecker
 
