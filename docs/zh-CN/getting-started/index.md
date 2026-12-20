@@ -433,7 +433,7 @@ B4R 需要 Arduino IDE（原文要求 2.2.1+，以官方最新说明为准）。
 
 ### 8.4 选择开发板
 
-在 B4R 中使用 Board Selector（开发板选择器）选择正确的板卡与端口。
+在 B4R 中使用 Board Selector（开发板选择器）选择正确的板卡、串口（Serial Port）和波特率（Baud Rate）。若只连接了一块板，通常会自动识别。
 
 ### 8.5 Arduino UNO 开发板
 
