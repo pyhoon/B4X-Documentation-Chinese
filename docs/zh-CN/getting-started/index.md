@@ -316,6 +316,32 @@ End Sub
 - 对照 PDF 修正术语与 UI 文案首次出现的中英对照格式。
 
 
+
+## 详细章节目录（按原书）
+
+以下为原书主要小节（用于对照与后续补全）：
+
+- 1.1 B4A Android
+- 1.2 B4i Apple iOS
+- 1.3 B4J Java / Windows / Mac / Linux / Raspberry PI
+- 1.4 B4R Arduino / ESP8266
+- 1.5 B4XPages
+- 2.1 Installation of the platforms（B4A/B4i/B4J）
+- 2.2 Setup for Additional Libraries
+- 2.3 Configure paths（B4J/B4A/B4i）
+- 2.4 Select the IDE language
+- 2.5 Connect to a real device
+- 3.1 Project setup
+- 3.2 My first program - B4J version（Package Name / Form size / Layout / Write the code）
+- 3.3 My first program - B4A version（ApplicationLabel / Package name / Layout）
+- 3.4 My first program - B4i version（ApplicationLabel / Package name / Layout）
+- 4 SecondProgram（B4A/B4i/B4J）
+- 5 Getting started B4A（安装 SDK、路径、语言、USB/B4A-Bridge、MyFirstProgram、SecondProgram）
+- 6 Getting started B4i（安装、Mac Builder、证书/Provisioning、B4i-Bridge、MyFirstProgram、SecondProgram）
+- 7 Getting started B4J（安装、B4JPackager11、路径、MyFirstProgram、SecondProgram）
+- 8 Getting started B4R（Arduino IDE、配置、连板、选板、UNO 引脚/基础函数、Button/LedGreen/LedGreenNoSwitchBounce/TraficLight 等示例）
+
+> 后续补全建议：优先补 3.x/5.x/6.x/7.x 的逐步截图与代码说明（对应本页附录截图），再补 8.x B4R 示例接线与代码细节。
 ## 附录：原文截图（按页补充）
 以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
 
