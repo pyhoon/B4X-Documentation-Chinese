@@ -115,7 +115,8 @@ guides:
     edition: "2.5"
     updated: "2024-01"
     source_url: https://www.b4x.com/guides/B4XXUI.html
-    status: planned
+    status: published
+    path: zh-CN/xui/index.md
 
   - slug: b4r-example-projects
     order: 9
