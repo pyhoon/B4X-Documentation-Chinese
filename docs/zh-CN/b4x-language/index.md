@@ -4206,3 +4206,149 @@ Dim sci As String = NumberFormat(num, 1, 2) ' 有限支持
 - 使用 `Log("测试: " & NumberFormat(123.456, 3, 2))` 验证格式结果
 - 在不同平台上测试边界情况（如 0、负数、非常大/小的数值）
 - 注意三进制和其他进制的转换需求
+
+### 4.12 计时器
+
+计时器 Timer 对象以指定的间隔生成 Tick 事件。使用计时器是长循环的一个很好的替代方案，因为它允许 UI 线程处理其他事件和消息。
+
+请注意，当 UI 线程忙于运行其他代码时，计时器事件不会触发。
+
+当活动暂停时，或者当阻塞对话框（如 Msgbox）可见时，计时器事件不会触发。
+
+在 B4A 中，在活动暂停时禁用计时器，然后在活动恢复时启用它也很重要。这将节省 CPU 和电池。
+
+计时器具有：
+
+- 三个参数：
+  - **Initialize** 使用两个参数初始化计时器，即 EventName 和间隔。例如：Timer1.Initialize("Timer1", 1000)
+  - **Interval** 以毫秒为单位的计时器间隔。Timer 事件每 Interval 毫秒触发一次。
+  - **Tag** 可选的变量，可以在 Timer_Event 中使用，以区分不同的计时器实例。
+
+- **Tick 事件**
+  计时器触发时执行的事件。在此事件中执行需要定期发生的任务，例如更新 UI、检查传感器或发送网络请求。
+
+```b4x
+Private Sub Timer1_Tick
+   ' 例如：更新时间显示
+   Dim now As String = DateTime.Time(DateTime.Now)
+   Label1.Text = "当前时间: " & now
+End Sub
+```
+
+- **Start 和 Stop 方法**
+  - **Start**：启动计时器。如果计时器已启动，则重置间隔。
+  - **Stop**：停止计时器并停止触发 Tick 事件。
+
+```b4x
+' 启动计时器，每 1000ms (1秒) 触发一次
+Timer1.Interval = 1000
+Timer1.Start
+
+' 停止计时器
+Timer1.Stop
+```
+
+- **Pause 和 Resume (B4A/B4i特有)**
+  - **Pause**：暂停计时器。计时器当前的时间将被保留，并且可以通过 Resume 继续。
+  - **Resume**：恢复已暂停的计时器。
+
+```b4x
+' 暂停计时器
+Timer1.Pause
+
+' 继续计时器
+Timer1.Resume
+```
+
+- **重置**
+  - 可以通过重新初始化或设置新的 Interval 来重置计时器。
+  - Timer1.Interval = 2000 ' 将间隔更改为 2 秒
+  - Timer1.Start ' 重新启动计时器
+
+- **实际应用示例**
+
+1. **倒计时**
+```b4x
+Private count As Int = 10
+
+Private Sub Timer1_Tick
+   count = count - 1
+   If count <= 0 Then
+      Timer1.Stop
+      Msgbox("时间到!", "倒计时")
+   Else
+      Label1.Text = "剩余: " & count
+   End If
+End Sub
+
+' 启动 10 秒倒计时
+Timer1.Interval = 1000
+Timer1.Start
+```
+
+2. **心跳检测**
+```b4x
+Private Sub Timer1_Tick
+   ' 发送心跳包或更新连接状态
+   Serial1.Write("P" & CRLF)
+   Log("心跳发送")
+End Sub
+
+' 每 5 秒发送一次心跳
+Timer1.Interval = 5000
+Timer1.Start
+```
+
+3. **UI 自动刷新**
+```b4x
+Private Sub Timer1_Tick
+   ' 刷新地图或数据显示
+   Dim data As List = FetchDataFromServer
+   ListView1.Items = data
+End Sub
+
+' 每 2 秒刷新一次
+Timer1.Interval = 2000
+Timer1.Start
+```
+
+- **最佳实践**
+
+1. **始终在活动恢复时启用计时器**：在 Activity_Resume 事件中启动计时器，在 Activity_Pause 事件中停止它。
+
+2. **使用合理的间隔**：避免使用过短的间隔（如 10ms），因为这会浪费 CPU 资源。通常 100ms-1000ms 更为合适。
+
+3. **在 Tick 事件中尽量快速执行**：Tick 事件应该尽可能快速返回，以免阻塞 UI 线程。将耗时操作移至后台线程或使用异步方法。
+
+4. **妥善管理计时器实例**：如果需要多个计时器，使用不同的 Name（如 Timer1, Timer2）和 Tag 属性以区分它们。
+
+5. **始终在 Activity_Pause 中停止计时器**：
+```b4x
+Sub Activity_Pause (UserClosed As Boolean)
+   Timer1.Stop
+End Sub
+```
+
+- **B4R 注意事项**
+
+在 B4R 中，计时器的使用与 B4A/B4i 类似，但由于硬件资源有限：
+
+```b4x
+' B4R 示例：每秒翻转 LED
+Timer1.Interval = 1000
+Timer1.Start
+
+Private Sub Timer1_Tick
+   ' 翻转 LED 状态
+   Pin11.Toggle
+End Sub
+```
+
+- **常见错误**
+
+1. **忘记在 Activity_Pause 中停止计时器** - 可能导致内存泄漏和意外的电池耗尽
+2. **在 Tick 事件中执行耗时操作** - 会阻塞 UI 线程导致应用无响应
+3. **多次启动同一计时器** - 可能导致重复的 Tick 事件触发
+4. **使用过短的 Interval** - 浪费资源，通常低于 50ms 没有实际意义
+
+计时器是 B4X 开发中处理定时任务的有力工具，掌握其用法可以显著提升应用的实时性和功能丰富度。
