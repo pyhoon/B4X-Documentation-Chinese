@@ -4769,7 +4769,15 @@ map1.MapType = Map.Normal
 '
 ```
 
-### 5 查找对象方法,属性,事件
+## 5 查找对象方法
+
+![查找对象方法示意 1](images/fig-024.png)
+![查找对象方法示意 2](images/fig-025.png)
+![查找对象方法示意 3](images/fig-026.png)
+![查找对象方法示意 4](images/fig-027.png)
+![查找对象方法示意 5](images/fig-028.png)
+![查找对象方法示意 6](images/fig-029.png)
+![查找对象方法示意 7](images/fig-030.png)
 
 在 B4X 开发中，经常需要在运行时或设计时查找对象、访问其属性或调用其事件。本节介绍查找对象的各种方法和技巧。
 
@@ -4970,7 +4978,15 @@ B4X 编辑器自带帮助查看器，可以快速查找对象的方法和属性�
    End Sub
    ```
 
-### 6 代码片段
+## 6 代码片段
+
+![代码片段示意 1](images/fig-031.png)
+![代码片段示意 2](images/fig-032.png)
+![代码片段示意 3](images/fig-033.png)
+![代码片段示意 4](images/fig-034.png)
+![代码片段示意 5](images/fig-035.png)
+![代码片段示意 6](images/fig-036.png)
+![代码片段示意 7](images/fig-037.png)
 
 代码片段是 B4X 开发中重用代码段的便利方式。它们可以存储在 IDE 中，并快速插入到项目中。
 
@@ -5090,7 +5106,15 @@ End Sub
 3. **团队共享** - 在团队中共享常用的代码片段，提高开发效率
 4. **定期清理** - 移除不再使用或过时的代码片段
 
-### 7 应避免的"代码异味"代码
+## 7 代码异味
+
+![代码异味示意 1](images/fig-038.png)
+![代码异味示意 2](images/fig-039.png)
+![代码异味示意 3](images/fig-040.png)
+![代码异味示意 4](images/fig-041.png)
+![代码异味示意 5](images/fig-042.png)
+![代码异味示意 6](images/fig-043.png)
+![代码异味示意 7](images/fig-044.png)
 
 "代码异味"是指代码的结构虽然能工作，但存在设计缺陷，可能导致维护困难、性能问题或 Bug。Klaus Christl (Erel) 在 B4X 手册中列出了一些常见的代码异味，本节进行了中文翻译和扩展。
 
@@ -5316,7 +5340,15 @@ Sub Calculate2
    Log("结果2: " & result)
 End Sub
 
-### 8 Erel建议避免的功能
+## 8 Erel 建议避免的功能
+
+![Erel 建议示意 1](images/fig-045.png)
+![Erel 建议示意 2](images/fig-046.png)
+![Erel 建议示意 3](images/fig-047.png)
+![Erel 建议示意 4](images/fig-048.png)
+![Erel 建议示意 5](images/fig-049.png)
+![Erel 建议示意 6](images/fig-050.png)
+![Erel 建议示意 7](images/fig-051.png)
 
 Erel Uziel (B4Xcreator) 在 B4X 手册中列出了一些应避免或谨慎使用的功能。这些功能虽然可能仍然可用，但可能带来性能问题、兼容性问题或设计缺陷。
 
@@ -5616,7 +5648,15 @@ Sub CrossPlatformSub
    End If
 End Sub
 
-### 9 提示
+## 9 提示
+
+![B4X 开发提示示意 1](images/fig-052.png)
+![B4X 开发提示示意 2](images/fig-053.png)
+![B4X 开发提示示意 3](images/fig-054.png)
+![B4X 开发提示示意 4](images/fig-055.png)
+![B4X 开发提示示意 5](images/fig-056.png)
+![B4X 开发提示示意 6](images/fig-057.png)
+![B4X 开发提示示意 7](images/fig-058.png)
 
 本节收集了一些 B4X 开发中的实用提示和技巧，帮助提高开发效率和代码质量。
 
