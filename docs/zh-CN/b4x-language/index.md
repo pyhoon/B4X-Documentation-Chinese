@@ -3737,20 +3737,27 @@ EndOffset - 结束索引。此字符不会被删除。
 
 “智能字符串”文字是标准字符串文字的更强大版本。
 
-它具有三个优点：
+它具有三个主要优点：
 
-1. 支持多行字符串。
+1. **支持多行字符串**：无需使用换行连接符，直接在 $"..."$ 中编写多行。
 
-2. 无需转义引号。
+2. **无需转义引号**：内部的双引号和单引号不需要转义，使含引号文本更易编写。
 
-3. 支持字符串插值。
+3. **支持字符串插值**：可以在字符串中直接嵌入 B4X 代码表达式，编译时会被替换为实际数值。
 
 智能字符串文字以 $" 开头，以 "$" 结尾。
 
-例子：
+**示例 - 基本用法**：
 
 ```b4x
-Dim s As String = $"Hello world"$ Dim query As String = $" SELECT value_id FROM table3 WHERE rowid >= random()%(SELECT max(rowid)FROM table3) AND second_value ISNOTNULL LIMIT 1"$ Log($"无需转义“引号”！ "$)
+Dim greeting As String = $"Hello, world!"
+Log($"The answer is: ${42}"$)
+```
+
+**示例 - 含引号文本**：
+
+```b4x
+Log($"他说：“不需要转义” $"$)
 ```
 
 ##### 4.10.4.1 字符串插值

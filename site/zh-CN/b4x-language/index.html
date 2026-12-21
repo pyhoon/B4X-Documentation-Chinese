@@ -2345,21 +2345,24 @@ txt = txt.<span class="tok-f">Replace</span>(<span class="tok-s">","</span>, <sp
 <p>将对象转换为字符串。</p>
 <h4 id="sec-4-10-4-智能字符串文字"><a aria-hidden="true" class="heading-anchor" href="#sec-4-10-4-智能字符串文字">#</a>4.10.4 智能字符串文字</h4>
 <p>“智能字符串”文字是标准字符串文字的更强大版本。</p>
-<p>它具有三个优点：</p>
+<p>它具有三个主要优点：</p>
 <ol>
 <li>
-<p>支持多行字符串。</p>
+<p><strong>支持多行字符串</strong>：无需使用换行连接符，直接在 $"..."$ 中编写多行。</p>
 </li>
 <li>
-<p>无需转义引号。</p>
+<p><strong>无需转义引号</strong>：内部的双引号和单引号不需要转义，使含引号文本更易编写。</p>
 </li>
 <li>
-<p>支持字符串插值。</p>
+<p><strong>支持字符串插值</strong>：可以在字符串中直接嵌入 B4X 代码表达式，编译时会被替换为实际数值。</p>
 </li>
 </ol>
 <p>智能字符串文字以 $" 开头，以 "$" 结尾。</p>
-<p>例子：</p>
-<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> s <span class="tok-k">As</span> <span class="tok-t">String</span> = $<span class="tok-s">"Hello world"</span>$ <span class="tok-k">Dim</span> query <span class="tok-k">As</span> <span class="tok-t">String</span> = $<span class="tok-s">" SELECT value_id FROM table3 WHERE rowid &gt;= random()%(SELECT max(rowid)FROM table3) AND second_value ISNOTNULL LIMIT 1"</span>$ <span class="tok-f">Log</span>($<span class="tok-s">"无需转义“引号”！ "</span>$)</code></pre>
+<p><strong>示例 - 基本用法</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> greeting <span class="tok-k">As</span> <span class="tok-t">String</span> = $<span class="tok-s">"Hello, world!"</span>
+<span class="tok-f">Log</span>($<span class="tok-s">"The answer is: ${42}"</span>$)</code></pre>
+<p><strong>示例 - 含引号文本</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-f">Log</span>($<span class="tok-s">"他说：“不需要转义” $"</span>$)</code></pre>
 <h5 id="sec-4-10-4-1-字符串插值"><a aria-hidden="true" class="heading-anchor" href="#sec-4-10-4-1-字符串插值">#</a>4.10.4.1 字符串插值</h5>
 <p>智能字符串可以保存零个或多个带有代码的占位符。占位符可以轻松格式化。</p>
 <p>占位符以 $[可选格式化程序]{ 开头，以 } 结尾：</p>
