@@ -56,9 +56,111 @@ Visual Designer 用于可视化地创建和编辑布局文件（`.bal`）。
 
 ### 3.1 菜单
 
-#### 3.1.1 File（文件）菜单
+The menu bar provides access to all major operations for your visual design project. 
+Each platform (B4A, B4i, B4J) has slight variations in available commands.
 
-常用命令包括新建布局、打开、保存、另存为等（具体项随平台略有差异）。
+#### 3.1.1 File Menu
+
+The File menu contains commands for creating, opening, and saving layout files.
+
+**New Layout**: Creates a new blank layout for the selected platform.
+**Open**: Opens an existing layout file (.abds files for B4A/B4J, .layout files for B4i).
+**Save**: Saves the current layout.
+**Save As**: Saves the current layout with a new name or location.
+**Import Layout**: Imports a layout from another project or from a .layout/.abds file.
+
+**Platform Differences**:
+- **B4A**: Can also create new .b4a layout files
+- **B4i**: Uses .layout format with iOS-specific considerations
+- **B4J**: Supports standard Java file operations
+
+**Shortcuts**:
+- **Ctrl+N** (Windows) / **Cmd+N** (macOS): New layout
+- **Ctrl+O** (Windows) / **Cmd+O** (macOS): Open layout
+- **Ctrl+S** (Windows) / **Cmd+S** (macOS): Save layout
+
+#### 3.1.2 AddView Menu
+
+Used to add visual views (views, panels, buttons, etc.) to your layout.
+
+**Common Additions**:
+- **Label**: Displays static text
+- **Button**: Clickable button
+- **EditText**: Text input field
+- **Panel**: Container view
+- **ImageView**: Displays images
+- **ListView**: List of items (B4A only)
+- **Map**: Map view (B4A with Google Maps library)
+
+**Insertion Method**:
+Views can be added by dragging from the Views Tree window or by selecting from the AddView menu.
+
+#### 3.1.3 View Menu
+
+Contains views-related operations and properties.
+
+**View Operations**:
+- **Bring to Front**: Moves the selected view to the front of the Z-order
+- **Send to Back**: Moves the selected view to the back of the Z-order
+- **Copy**: Copies the selected view
+- **Cut**: Cuts the selected view to clipboard
+- **Paste**: Pastes a copied/cut view
+- **Duplicate**: Creates a duplicate of the selected view
+
+**View Properties**:
+- **Size**: Width and height settings
+- **Position**: X and Y coordinates
+- **Background**: Background color or image
+- **Border**: Border settings
+
+#### 3.1.4 Tools Menu
+
+Contains tools for layout design and management.
+
+**Generate Members**: Generates member variables and subs for all views in the layout.
+**Change Grid**: Modifies the grid spacing in the design view.
+**Snap to Grid**: Enables/disables snapping views to the grid.
+
+#### 3.1.5 Windows Menu
+
+Shows/hides various designer windows.
+
+**Available Windows**:
+- **Views Tree**: Tree view of all layout views
+- **Files**: File management within the layout
+- **Variants**: Layout variants for different screen sizes
+- **Properties**: Properties panel for selected view
+- **Error List**: Compile errors and warnings
+
+#### 3.1.5 Context Menu (Right-Click)
+
+When you right-click a view in the design surface, a context menu appears with quick access to common operations:
+
+- **Add View**: Add a new view
+- **Copy**: Copy the selected view
+- **Cut**: Cut the selected view
+- **Paste**: Paste from clipboard
+- **Duplicate**: Duplicate the selected view
+- **Bring to Front**: Move view to front
+- **Send to Back**: Move view to back
+- **Delete**: Delete the selected view
+- **Properties**: Open view properties dialog
+
+#### 3.1.6 Platform-Specific Menu Items
+
+**B4A-specific**:
+- Additional Android-specific view types
+- Theme-related menu items
+
+**B4i-specific**:
+- iOS-specific view types
+- Size class considerations
+
+**B4J-specific**:
+- Java Swing/AWT view types
+- Platform-specific layout considerations
+
+The menu structure may vary slightly depending on your B4X edition and version, but the core functionality remains consistent across platforms.
 
 ### 3.2 AddView（添加视图）菜单
 

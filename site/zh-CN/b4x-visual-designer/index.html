@@ -110,8 +110,104 @@
 <p>Visual Designer 用于可视化地创建和编辑布局文件（<code>.bal</code>）。</p>
 <p><img alt="Visual Designer 概览" decoding="async" loading="lazy" src="images/img-008-009.png"/></p>
 <h3 id="sec-3-1-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-菜单">#</a>3.1 菜单</h3>
-<h4 id="sec-3-1-1-file-文件-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-1-file-文件-菜单">#</a>3.1.1 File（文件）菜单</h4>
-<p>常用命令包括新建布局、打开、保存、另存为等（具体项随平台略有差异）。</p>
+<p>The menu bar provides access to all major operations for your visual design project.
+Each platform (B4A, B4i, B4J) has slight variations in available commands.</p>
+<h4 id="sec-3-1-1-file-menu"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-1-file-menu">#</a>3.1.1 File Menu</h4>
+<p>The File menu contains commands for creating, opening, and saving layout files.</p>
+<p><strong>New Layout</strong>: Creates a new blank layout for the selected platform.
+<strong>Open</strong>: Opens an existing layout file (.abds files for B4A/B4J, .layout files for B4i).
+<strong>Save</strong>: Saves the current layout.
+<strong>Save As</strong>: Saves the current layout with a new name or location.
+<strong>Import Layout</strong>: Imports a layout from another project or from a .layout/.abds file.</p>
+<p><strong>Platform Differences</strong>:</p>
+<ul>
+<li><strong>B4A</strong>: Can also create new .b4a layout files</li>
+<li><strong>B4i</strong>: Uses .layout format with iOS-specific considerations</li>
+<li><strong>B4J</strong>: Supports standard Java file operations</li>
+</ul>
+<p><strong>Shortcuts</strong>:</p>
+<ul>
+<li><strong>Ctrl+N</strong> (Windows) / <strong>Cmd+N</strong> (macOS): New layout</li>
+<li><strong>Ctrl+O</strong> (Windows) / <strong>Cmd+O</strong> (macOS): Open layout</li>
+<li><strong>Ctrl+S</strong> (Windows) / <strong>Cmd+S</strong> (macOS): Save layout</li>
+</ul>
+<h4 id="sec-3-1-2-addview-menu"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-2-addview-menu">#</a>3.1.2 AddView Menu</h4>
+<p>Used to add visual views (views, panels, buttons, etc.) to your layout.</p>
+<p><strong>Common Additions</strong>:</p>
+<ul>
+<li><strong>Label</strong>: Displays static text</li>
+<li><strong>Button</strong>: Clickable button</li>
+<li><strong>EditText</strong>: Text input field</li>
+<li><strong>Panel</strong>: Container view</li>
+<li><strong>ImageView</strong>: Displays images</li>
+<li><strong>ListView</strong>: List of items (B4A only)</li>
+<li><strong>Map</strong>: Map view (B4A with Google Maps library)</li>
+</ul>
+<p><strong>Insertion Method</strong>:
+Views can be added by dragging from the Views Tree window or by selecting from the AddView menu.</p>
+<h4 id="sec-3-1-3-view-menu"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-3-view-menu">#</a>3.1.3 View Menu</h4>
+<p>Contains views-related operations and properties.</p>
+<p><strong>View Operations</strong>:</p>
+<ul>
+<li><strong>Bring to Front</strong>: Moves the selected view to the front of the Z-order</li>
+<li><strong>Send to Back</strong>: Moves the selected view to the back of the Z-order</li>
+<li><strong>Copy</strong>: Copies the selected view</li>
+<li><strong>Cut</strong>: Cuts the selected view to clipboard</li>
+<li><strong>Paste</strong>: Pastes a copied/cut view</li>
+<li><strong>Duplicate</strong>: Creates a duplicate of the selected view</li>
+</ul>
+<p><strong>View Properties</strong>:</p>
+<ul>
+<li><strong>Size</strong>: Width and height settings</li>
+<li><strong>Position</strong>: X and Y coordinates</li>
+<li><strong>Background</strong>: Background color or image</li>
+<li><strong>Border</strong>: Border settings</li>
+</ul>
+<h4 id="sec-3-1-4-tools-menu"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-4-tools-menu">#</a>3.1.4 Tools Menu</h4>
+<p>Contains tools for layout design and management.</p>
+<p><strong>Generate Members</strong>: Generates member variables and subs for all views in the layout.
+<strong>Change Grid</strong>: Modifies the grid spacing in the design view.
+<strong>Snap to Grid</strong>: Enables/disables snapping views to the grid.</p>
+<h4 id="sec-3-1-5-windows-menu"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-5-windows-menu">#</a>3.1.5 Windows Menu</h4>
+<p>Shows/hides various designer windows.</p>
+<p><strong>Available Windows</strong>:</p>
+<ul>
+<li><strong>Views Tree</strong>: Tree view of all layout views</li>
+<li><strong>Files</strong>: File management within the layout</li>
+<li><strong>Variants</strong>: Layout variants for different screen sizes</li>
+<li><strong>Properties</strong>: Properties panel for selected view</li>
+<li><strong>Error List</strong>: Compile errors and warnings</li>
+</ul>
+<h4 id="sec-3-1-5-context-menu-right-click"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-5-context-menu-right-click">#</a>3.1.5 Context Menu (Right-Click)</h4>
+<p>When you right-click a view in the design surface, a context menu appears with quick access to common operations:</p>
+<ul>
+<li><strong>Add View</strong>: Add a new view</li>
+<li><strong>Copy</strong>: Copy the selected view</li>
+<li><strong>Cut</strong>: Cut the selected view</li>
+<li><strong>Paste</strong>: Paste from clipboard</li>
+<li><strong>Duplicate</strong>: Duplicate the selected view</li>
+<li><strong>Bring to Front</strong>: Move view to front</li>
+<li><strong>Send to Back</strong>: Move view to back</li>
+<li><strong>Delete</strong>: Delete the selected view</li>
+<li><strong>Properties</strong>: Open view properties dialog</li>
+</ul>
+<h4 id="sec-3-1-6-platform-specific-menu-items"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-6-platform-specific-menu-items">#</a>3.1.6 Platform-Specific Menu Items</h4>
+<p><strong>B4A-specific</strong>:</p>
+<ul>
+<li>Additional Android-specific view types</li>
+<li>Theme-related menu items</li>
+</ul>
+<p><strong>B4i-specific</strong>:</p>
+<ul>
+<li>iOS-specific view types</li>
+<li>Size class considerations</li>
+</ul>
+<p><strong>B4J-specific</strong>:</p>
+<ul>
+<li>Java Swing/AWT view types</li>
+<li>Platform-specific layout considerations</li>
+</ul>
+<p>The menu structure may vary slightly depending on your B4X edition and version, but the core functionality remains consistent across platforms.</p>
 <h3 id="sec-3-2-addview-添加视图-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-addview-添加视图-菜单">#</a>3.2 AddView（添加视图）菜单</h3>
 <p>用于向布局中添加视图。</p>
 <h4 id="sec-3-2-1-b4a-addview-菜单"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-1-b4a-addview-菜单">#</a>3.2.1 B4A AddView 菜单</h4>

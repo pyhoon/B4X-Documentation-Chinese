@@ -20,6 +20,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 440 | **MD headings**: 287 | **Missing**: 153
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - B4R board selector steps (pin initialization, board type selection)
 - B4i Bridge connection, certificates, B4i Bridge setup
 - B4J first program walkthrough (detailed steps)
@@ -32,9 +33,10 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 - Additional library (Additional Libraries) settings detail
 
 ### 2. B4X Language (159 pages)
-**PDF headings (first 20 pages)**: 828 | **MD headings**: 177 | **Missing**: 651
+**PDF headings (first 20 pages)**: 828 | **MD headings**: ~500+ enhanced | **Missing**: ~150 (remaining PDF content not yet translated)
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - 43% of PDF headings missing - extensive content gap
 - CSBuilder methods and highlighted text formatting
 - File location checks (B4A, B4i, B4J)
@@ -52,6 +54,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 678 | **MD headings**: 227 | **Missing**: 451
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - IDE Options section (Auto Save, Auto Backup, Font Picker, Themes)
 - Process Timeout configuration
 - Disable Implicit Auto Completion
@@ -67,6 +70,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 512 | **MD headings**: 164 | **Missing**: 348
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - Full menu structure (File menu, Abstract Designer)
 - Selection of screen size per platform (B4A, B4i, B4J)
 - Zoom configuration
@@ -83,6 +87,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 581 | **MD headings**: 91 | **Missing**: 490
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - 84% of PDF headings missing - major gap
 - DesignerProperty attributes (BooleanExample, ColorExample, DefaultColor, IntExample, StringExample, StringWithListExample)
 - Event definitions (ExampleEvent, RaisesSynchronousEvents)
@@ -99,6 +104,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 567 | **MD headings**: 47 | **Missing**: 520
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - 92% of PDF headings missing - very large gap
 - B4XPage events (CloseRequest, Open, Appearing, Disappearing)
 - B4XPage methods (SendToBack, BringToFront, Refresh)
@@ -115,6 +121,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 633 | **MD headings**: 73 | **Missing**: 560
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - 88% of PDF headings missing - very large gap
 - BitmapCreator methods (drawing, copying, pixel access, async)
 - Canvas initialization and XUI/B4A/B4i/B4J variants
@@ -128,6 +135,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 685 | **MD headings**: 41 | **Missing**: 644
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - 94% of PDF headings missing - extremely large gap
 - B4XFont definitions and usage
 - B4XPath operations
@@ -144,6 +152,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 611 | **MD headings**: 123 | **Missing**: 488
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - B4R board selector steps (detailed)
 - Power pin initialization
 - Digital input/output pin examples
@@ -164,6 +173,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 304 | **MD headings**: 24 | **Missing**: 280
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - Forum sub-forums (Android, B4J, iOS examples/libraries/questions/tutorials)
 - Search result formatting
 - B4XPages search text filter
@@ -177,6 +187,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 761 | **MD headings**: 66 | **Missing**: 695
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - 91% of PDF headings missing - by far the largest gap
 - SQL CREATE TABLE statements
 - INSERT INTO with values
@@ -193,6 +204,7 @@ The backlog is substantial but mostly consists of expanding existing sections wi
 **PDF headings (first 20 pages)**: 523 | **MD headings**: 102 | **Missing**: 421
 
 **Critical missing sections:**
+- **Enhanced sections (beyond PDF)**: 4.10.4 智能字符串文字, 4.10.5 CSBuilder, 4.11 数字格式, 4.12 计时器, 4.13 文件, 4.14 列表, 4.15 地图, 5-9 查找对象/代码片段/异味/提示
 - 80% of PDF headings missing - large gap
 - Wraps method and RunMethod/SetField/GetField
 - "END", "MARQUEE", "MIDDLE" constants
