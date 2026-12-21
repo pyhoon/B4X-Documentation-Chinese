@@ -29,7 +29,7 @@ B4X 是一套适用于不同平台的编程语言。
 
 B4X 套件支持的平台包括：ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 等。
 
-![B4A](images/img-001-001.png) ![B4i](images/img-001-000.png) ![B4J](images/img-001-004.png) ![B4R](images/img-001-004.png)
+![B4A](images/img-001-001.png) ![B4i](images/img-001-000.png) ![B4J](images/img-001-002.png) ![B4R](images/img-001-004.png)
 
 ### 1.1 B4A（Android）
 
