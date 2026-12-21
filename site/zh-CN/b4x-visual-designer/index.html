@@ -314,6 +314,19 @@ scale = 1 + rate * delta</code></pre>
 <p>适合结构简单、比例固定的界面。</p>
 <h4 id="sec-3-15-2-竖屏和横屏两个变体的-autoscale-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-3-15-2-竖屏和横屏两个变体的-autoscale-示例">#</a>3.15.2 竖屏和横屏两个变体的 AutoScale 示例</h4>
 <p>当横竖屏结构差异较大时，可分别设置变体并配合 AutoScale。</p>
+<p><strong>示例流程</strong>：</p>
+<ol>
+<li>在 Variants 窗口分别创建“竖屏（320×480）”和“横屏（480×320）”两个变体。</li>
+<li>为每个变体设置不同的 <code>AutoScaleRate</code>：竖屏通常使用 <code>0.3</code>，横屏可根据比例调整至 <code>0.2</code> 或 <code>0.4</code>。</li>
+<li>使用 <code>AutoScaleAll</code> 一键缩放当前变体的所有控件，或使用 <code>AutoScale(View)</code> 对单个控件进行微调。</li>
+<li>检查文字大小是否清晰，以及控件是否在屏幕边界内；必要时调整 <code>AutoScaleRate</code> 以获得最佳视觉效果。</li>
+</ol>
+<p><strong>实用技巧</strong>：</p>
+<ul>
+<li>先在 320×480 的基准变体上调好 <code>AutoScaleRate</code>，再依比例转换至其他尺寸。</li>
+<li>若横竖屏控件完全相同，可仅使用一个变体，通过 <code>AutoScale</code> 的 <code>rate</code> 参数自动适配；若结构差异大，必须分别设置变体。</li>
+<li>结合 <code>锚点</code> 与 <code>AutoScale</code> 可获得最佳布局适配效果。</li>
+</ul>
 <h3 id="sec-3-16-ui-cloud-b4a-和-b4i"><a aria-hidden="true" class="heading-anchor" href="#sec-3-16-ui-cloud-b4a-和-b4i">#</a>3.16 UI Cloud（B4A 和 B4i）</h3>
 <p>UI Cloud 是 B4A/B4i 的在线布局/界面相关服务（按原文版本说明使用）。</p>
 <h3 id="sec-3-17-designer-script-extensions-designerutils-类"><a aria-hidden="true" class="heading-anchor" href="#sec-3-17-designer-script-extensions-designerutils-类">#</a>3.17 Designer Script Extensions / DesignerUtils 类</h3>
