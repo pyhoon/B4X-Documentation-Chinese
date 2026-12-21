@@ -291,9 +291,11 @@ Label1.VerticalCenter = 50%y</code></pre>
 <p>在脚本中按住 Ctrl 点击视图名，可在 Designer 中定位对应视图。</p>
 <h4 id="sec-3-14-8-注意事项与技巧"><a aria-hidden="true" class="heading-anchor" href="#sec-3-14-8-注意事项与技巧">#</a>3.14.8 注意事项与技巧</h4>
 <ul>
-<li>优先少量规则解决适配</li>
-<li>变体脚本只放差异</li>
-<li>与锚点配合使用</li>
+<li>优先少量规则解决适配：每次只添加一个脚本规则，观察布局变化后再添加下一条，避免因多规则叠加导致的意外。</li>
+<li>变体脚本只放差异：<code>Script (General)</code> 中编写适用于所有变体的通用规则，<code>Script (Variant)</code> 中仅编写当前变体特有的偏移或隐藏规则。</li>
+<li>与锚点配合使用：锚点是自适应布局的基础，脚本应在锚点已生效的基础上进行微调，而非试图通过脚本完全替代锚点功能。</li>
+<li>调试技巧：使用 <code>AutoScaleRate(0.3)</code> 作为起点，根据实际设备比例微调 <code>rate</code> 参数；在脚本中使用 <code>Log()</code> 辅助定位问题。</li>
+<li>版本兼容性：部分 <code>Autocomplete</code> 和 <code>Ctrl+Click</code> 功能取决于 B4X IDE 版本，建议保持 IDE 更新至最新版。</li>
 </ul>
 <h3 id="sec-3-15-autoscale"><a aria-hidden="true" class="heading-anchor" href="#sec-3-15-autoscale">#</a>3.15 AutoScale</h3>
 <p>AutoScale 用于按屏幕物理尺寸缩放视图和文字（比单纯 <code>%x/%y</code> 更自然）。</p>
