@@ -2819,6 +2819,1362 @@ Timer1.Start
 <li><strong>使用过短的 Interval</strong> - 浪费资源，通常低于 50ms 没有实际意义</li>
 </ol>
 <p>计时器是 B4X 开发中处理定时任务的有力工具，掌握其用法可以显著提升应用的实时性和功能丰富度。</p>
+<h3 id="sec-4-13-文件b4a-b4i-b4j"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-文件b4a-b4i-b4j">#</a>4.13 文件B4A, B4i, B4J</h3>
+<p>文件操作是 B4X 开发中经常需要处理的任务，特别是在涉及数据持久化、配置文件读写或跨平台文件共享时。B4A、B4i 和 B4J 共享相同的文件 API，使得跨平台文件处理变得简单。</p>
+<h4 id="sec-4-13-1-文件对象"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-1-文件对象">#</a>4.13.1 文件对象</h4>
+<p><strong>File</strong> 对象提供了访问文件系统的方法。它可以用于创建、读取、写入和删除文件。</p>
+<p><strong>常用方法</strong>：</p>
+<ul>
+<li>
+<p><strong>Create</strong> - 创建新文件</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/file.txt"</span>, File.Create)</code></pre>
+</li>
+<li>
+<p><strong>Exists</strong> - 检查文件是否存在</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/file.txt"</span>, File.Read)
+<span class="tok-k">If</span> f.Exists <span class="tok-k">Then</span>
+    <span class="tok-f">Log</span>(<span class="tok-s">"文件存在"</span>)
+<span class="tok-k">End If</span></code></pre>
+</li>
+<li>
+<p><strong>Delete</strong> - 删除文件</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/old.txt"</span>, File.Read)
+f.Delete</code></pre>
+</li>
+<li>
+<p><strong>List Files</strong> - 列出目录下的文件</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> dir <span class="tok-k">As</span> File
+dir.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/folder"</span>, File.<span class="tok-t">List</span>)
+<span class="tok-k">For Each</span> f <span class="tok-k">As</span> File <span class="tok-k">In</span> dir.ListFiles
+    <span class="tok-f">Log</span>(f.Name)
+<span class="tok-k">Next</span></code></pre>
+</li>
+</ul>
+<h4 id="sec-4-13-2-读取文件内容"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-2-读取文件内容">#</a>4.13.2 读取文件内容</h4>
+<p>可以使用 <strong>ReadString、ReadStringArray、ReadBuffer</strong> 方法读取文件内容。</p>
+<ul>
+<li>
+<p><strong>ReadString</strong> - 逐行读取，返回字符串数组</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/file.txt"</span>, File.Read)
+<span class="tok-k">Dim</span> <span class="tok-f">lines</span>() <span class="tok-k">As</span> <span class="tok-t">String</span> = f.ReadString
+<span class="tok-k">For Each</span> line <span class="tok-k">As</span> <span class="tok-t">String</span> <span class="tok-k">In</span> lines
+    <span class="tok-f">Log</span>(line)
+<span class="tok-k">Next</span></code></pre>
+</li>
+<li>
+<p><strong>ReadString</strong> (一次性读取全部) - 返回整个文件内容作为单个字符串</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/file.txt"</span>, File.Read)
+<span class="tok-k">Dim</span> content <span class="tok-k">As</span> <span class="tok-t">String</span> = f.ReadString
+<span class="tok-f">Log</span>(<span class="tok-s">"文件内容: "</span> &amp; content)</code></pre>
+</li>
+<li>
+<p><strong>ReadBuffer</strong> - 以字节数组形式读取，适用于大文件或二进制文件</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/file.txt"</span>, File.Read)
+<span class="tok-k">Dim</span> <span class="tok-f">buffer</span>() <span class="tok-k">As</span> <span class="tok-t">Byte</span> = f.<span class="tok-f">ReadBuffer</span>(<span class="tok-n">1024</span>) <span class="tok-c">' 读取 1024 字节</span></code></pre>
+</li>
+</ul>
+<h4 id="sec-4-13-3-写入文件内容"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-3-写入文件内容">#</a>4.13.3 写入文件内容</h4>
+<p>可以使用 <strong>WriteString、WriteString、WriteBuffer</strong> 方法写入文件。</p>
+<ul>
+<li>
+<p><strong>WriteString</strong> - 写入字符串内容，会覆盖原有内容</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/file.txt"</span>, File.Write)
+f.<span class="tok-f">WriteString</span>(<span class="tok-s">"Hello, B4X World!"</span>)</code></pre>
+</li>
+<li>
+<p><strong>Append</strong> - 在文件末尾追加内容（需要使用 File.Append 模式）</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/file.txt"</span>, File.Append)
+f.<span class="tok-f">WriteString</span>(<span class="tok-s">"New line added"</span>)</code></pre>
+</li>
+<li>
+<p><strong>WriteBuffer</strong> - 以字节数组形式写入，适用于二进制文件</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+f.<span class="tok-f">Initialize</span>(<span class="tok-s">"path/to/image.png"</span>, File.Write)
+<span class="tok-k">Dim</span> <span class="tok-f">data</span>() <span class="tok-k">As</span> <span class="tok-t">Byte</span> = LoadBitmapFromDrawCanvas
+f.<span class="tok-f">WriteBuffer</span>(data)</code></pre>
+</li>
+</ul>
+<h4 id="sec-4-13-4-路径相关函数"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-4-路径相关函数">#</a>4.13.4 路径相关函数</h4>
+<p>B4A、B4i 和 B4J 使用相同的路径常量：</p>
+<ul>
+<li><strong>AppDataFolder</strong> - 应用数据文件夹（持久化存储）</li>
+<li><strong>DefaultExternalFolder</strong> - 外部存储设备根目录</li>
+<li><strong>DocumentsFolder</strong> - 文档文件夹</li>
+<li><strong>CacheFolder</strong> - 缓存文件夹（随应用一起清除）</li>
+<li><strong>TempFolder</strong> - 临时文件夹</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 获取文档文件夹路径</span>
+<span class="tok-k">Dim</span> docs <span class="tok-k">As</span> <span class="tok-t">String</span> = File.DocumentsFolder
+<span class="tok-c">' 例如: "/storage/emulated/0/Documents"</span>
+
+<span class="tok-c">' 拼接文件路径</span>
+<span class="tok-k">Dim</span> filePath <span class="tok-k">As</span> <span class="tok-t">String</span> = File.DocumentsFolder &amp; <span class="tok-s">"/config.txt"</span></code></pre>
+<h4 id="sec-4-13-5-跨平台文件注意事项"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-5-跨平台文件注意事项">#</a>4.13.5 跨平台文件注意事项</h4>
+<ol>
+<li><strong>路径分隔符</strong>：虽然 B4X 屏蔽了大部分平台差异，但仍需注意不同系统的路径格式</li>
+<li><strong>权限</strong>：
+<ul>
+<li>B4A: 需要在 AndroidManifest.xml 中声明读写外部存储权限</li>
+<li>B4i: 遵循 iOS Sandbox 规则，文件通常存储在 Documents 文件夹</li>
+<li>B4J: 遵循标准 Java 文件系统权限</li>
+</ul>
+</li>
+<li><strong>编码</strong>：建议始终使用 UTF-8 编码以确保跨平台兼容性</li>
+<li><strong>大文件处理</strong>：对于大于 1MB 的文件，建议使用 <strong>ReadBuffer</strong> 和 <strong>WriteBuffer</strong> 方法分块读写，避免内存溢出</li>
+</ol>
+<h4 id="sec-4-13-6-实际应用示例"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-6-实际应用示例">#</a>4.13.6 实际应用示例</h4>
+<ol>
+<li><strong>保存设置</strong></li>
+</ol>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> SaveSettings
+   <span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+   f.<span class="tok-f">Initialize</span>(File.DocumentsFolder &amp; <span class="tok-s">"/settings.txt"</span>, File.Write)
+   f.<span class="tok-f">WriteString</span>(<span class="tok-s">"font_size="</span> &amp; EditText1.Text &amp; CRLF)
+   f.<span class="tok-f">WriteString</span>(<span class="tok-s">"theme="</span> &amp; ComboBox1.SelectedItem &amp; CRLF)
+   <span class="tok-f">Log</span>(<span class="tok-s">"设置已保存"</span>)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> LoadSettings
+   <span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+   f.<span class="tok-f">Initialize</span>(File.DocumentsFolder &amp; <span class="tok-s">"/settings.txt"</span>, File.Read)
+   <span class="tok-k">If</span> f.Exists <span class="tok-k">Then</span>
+       <span class="tok-k">Dim</span> content <span class="tok-k">As</span> <span class="tok-t">String</span> = f.ReadString
+       <span class="tok-c">' 解析配置... </span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"已加载设置: "</span> &amp; content)
+   <span class="tok-k">Else</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"未找到设置文件，使用默认值"</span>)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<ol start="2">
+<li><strong>日志文件记录</strong></li>
+</ol>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">LogToFile</span>(Message <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   <span class="tok-k">Dim</span> f <span class="tok-k">As</span> File
+   f.<span class="tok-f">Initialize</span>(File.DocumentsFolder &amp; <span class="tok-s">"/log.txt"</span>, File.Append)
+   f.<span class="tok-f">WriteString</span>(DateTime.Now &amp; <span class="tok-s">": "</span> &amp; Message &amp; CRLF)
+<span class="tok-k">End Sub</span></code></pre>
+<h3 id="sec-4-14-列表"><a aria-hidden="true" class="heading-anchor" href="#sec-4-14-列表">#</a>4.14 列表</h3>
+<p>列表是 B4X 中用于显示可变数量项目的重要控件。B4A 中的 ListView、B4i 中的 TableView 以及 B4J 中的 List 控件都遵循相似的模型，但有一些平台特定的实现细节。</p>
+<h4 id="sec-4-14-1-基本概念"><a aria-hidden="true" class="heading-anchor" href="#sec-4-14-1-基本概念">#</a>4.14.1 基本概念</h4>
+<p>List 控件显示一项项的列表，每一项可以包含文本、图标和自定义布局。列表的数据源通常是一个字符串数组或对象数组。</p>
+<p><strong>关键属性</strong>：</p>
+<ul>
+<li><strong>ItemHeight</strong> - 列表项的高度</li>
+<li><strong>MultiSelect</strong> - 是否允许多选（B4A 特有）</li>
+<li><strong>Sorted</strong> - 是否自动排序</li>
+<li><strong>Header</strong> - 列表头部文本</li>
+</ul>
+<h4 id="sec-4-14-2-填充列表"><a aria-hidden="true" class="heading-anchor" href="#sec-4-14-2-填充列表">#</a>4.14.2 填充列表</h4>
+<p>可以通过几种方式向列表添加项目：</p>
+<ol>
+<li>
+<p><strong>Simple List</strong> - 使用字符串数组</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> <span class="tok-f">items</span>() <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-t">Array</span>(<span class="tok-s">"苹果"</span>, <span class="tok-s">"香蕉"</span>, <span class="tok-s">"橘子"</span>, <span class="tok-s">"葡萄"</span>)
+ListView1.Items = items</code></pre>
+</li>
+<li>
+<p><strong>List with Custom Cells</strong> - 使用自定义 Layout</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 先设计一个 Layout 文件（如 list_item.xml），包含 TextView 和 ImageView</span>
+ListView1.ItemHeight = <span class="tok-n">50</span>
+ListView1.SingleTapEnabled = <span class="tok-k">True</span>
+
+<span class="tok-c">' 填充数据</span>
+<span class="tok-k">Dim</span> <span class="tok-f">names</span>() <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-t">Array</span>(<span class="tok-s">"Tom"</span>, <span class="tok-s">"Jerry"</span>, <span class="tok-s">"Mike"</span>)
+ListView1.Items = names</code></pre>
+</li>
+<li>
+<p><strong>对象列表</strong> - 显示对象的特定属性</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Type</span> Player
+    Name <span class="tok-k">As</span> <span class="tok-t">String</span>
+    Score <span class="tok-k">As</span> <span class="tok-t">Int</span>
+<span class="tok-k">End Type</span>
+
+<span class="tok-k">Dim</span> <span class="tok-f">players</span>() <span class="tok-k">As</span> Player
+players.<span class="tok-f">Initialize</span>(<span class="tok-n">3</span>)
+<span class="tok-f">players</span>(<span class="tok-n">0</span>).Name = <span class="tok-s">"Alice"</span>: <span class="tok-f">players</span>(<span class="tok-n">0</span>).Score = <span class="tok-n">100</span>
+<span class="tok-f">players</span>(<span class="tok-n">1</span>).Name = <span class="tok-s">"Bob"</span>: <span class="tok-f">players</span>(<span class="tok-n">1</span>).Score = <span class="tok-n">200</span>
+<span class="tok-f">players</span>(<span class="tok-n">2</span>).Name = <span class="tok-s">"Charlie"</span>: <span class="tok-f">players</span>(<span class="tok-n">2</span>).Score = <span class="tok-n">150</span>
+
+<span class="tok-c">' 可以使用 Tag 属性将对象关联到列表项</span>
+ListView1.Items = players</code></pre>
+</li>
+</ol>
+<h4 id="sec-4-14-3-列表事件"><a aria-hidden="true" class="heading-anchor" href="#sec-4-14-3-列表事件">#</a>4.14.3 列表事件</h4>
+<ul>
+<li>
+<p><strong>ItemClick</strong> - 当用户点击列表项时触发</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">ListView1_ItemClick</span> (Position <span class="tok-k">As</span> <span class="tok-t">Int</span>, Value <span class="tok-k">As</span> <span class="tok-t">Object</span>)
+    <span class="tok-f">Log</span>(<span class="tok-s">"选中了项目 "</span> &amp; Position &amp; <span class="tok-s">": "</span> &amp; Value)
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+<li>
+<p><strong>SelectionChanged</strong> - 当选择改变时触发（多选时相关）</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">ListView1_SelectionChanged</span> (Position <span class="tok-k">As</span> <span class="tok-t">Int</span>, Selected <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+    <span class="tok-f">Log</span>(<span class="tok-s">"项目 "</span> &amp; Position &amp; <span class="tok-s">" "</span> &amp; <span class="tok-f">IIF</span>(Selected, <span class="tok-s">"被选中"</span>, <span class="tok-s">"未被选中"</span>))
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+<li>
+<p><strong>Refresh</strong> - 手动刷新列表显示</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> RefreshList
+    ListView1.Refresh
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+</ul>
+<h4 id="sec-4-14-4-高级用法"><a aria-hidden="true" class="heading-anchor" href="#sec-4-14-4-高级用法">#</a>4.14.4 高级用法</h4>
+<ol>
+<li>
+<p><strong>分页加载</strong></p>
+<ul>
+<li>对于大型数据集，使用分页而不是一次性加载所有项目</li>
+<li>实现 <code>ListView1_Scroll</code> 事件，当用户滚动到底部时自动加载更多项目</li>
+</ul>
+</li>
+<li>
+<p><strong>搜索过滤</strong></p>
+<ul>
+<li>实现搜索框，实时过滤列表项目</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">SearchTextChange</span> (OldText <span class="tok-k">As</span> <span class="tok-t">String</span>, NewText <span class="tok-k">As</span> <span class="tok-t">String</span>)
+    <span class="tok-k">Dim</span> <span class="tok-f">filtered</span>() <span class="tok-k">As</span> <span class="tok-t">String</span>
+    <span class="tok-c">' 根据 NewText 过滤 items 数组</span>
+    ListView1.Items = filtered
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+<li>
+<p><strong>自定义渲染</strong></p>
+<ul>
+<li>通过 CustomListView 实现复杂的列表项布局，包括图标、副标题、进度条等</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">ListView1_CustomDraw</span> (Cell <span class="tok-k">As</span> <span class="tok-t">B4XView</span>, Item <span class="tok-k">As</span> <span class="tok-t">Object</span>, Position <span class="tok-k">As</span> <span class="tok-t">Int</span>, Selected <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+    <span class="tok-c">' 自定义绘制逻辑</span>
+    Cell.Color = <span class="tok-f">IIF</span>(Selected, Colors.LightGray, Colors.White)
+    <span class="tok-c">' 在这里绘制图标和文本</span>
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+</ol>
+<h4 id="sec-4-14-5-b4r-注意事项"><a aria-hidden="true" class="heading-anchor" href="#sec-4-14-5-b4r-注意事项">#</a>4.14.5 B4R 注意事项</h4>
+<p>在 B4R（Arduino/ESP8266）中，列表的使用受限于内存：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' B4R 有限列表示例</span>
+<span class="tok-k">Dim</span> <span class="tok-f">items</span>() <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-t">Array</span>(<span class="tok-s">"项目1"</span>, <span class="tok-s">"项目2"</span>, <span class="tok-s">"项目3"</span>)
+<span class="tok-c">' 由于内存限制，项目数量应保持在合理范围内</span>
+<span class="tok-c">' 使用简单的文本显示而非复杂的 ListView</span></code></pre>
+<h3 id="sec-4-15-地图"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-地图">#</a>4.15 地图</h3>
+<p>地图功能在 B4X 中用于显示位置信息和创建地图应用。这在涉及物联网、外送服务、导航或位置-based 服务的应用中尤为重要。</p>
+<h4 id="sec-4-15-1-基本概念"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-1-基本概念">#</a>4.15.1 基本概念</h4>
+<p><strong>XUI Maps</strong> 是 B4X 中用于显示地图的主要组件。它基于 Google Maps API（Android）和 MapKit（iOS）的封装，提供跨平台的地图显示能力。</p>
+<p><strong>关键组件</strong>：</p>
+<ul>
+<li><strong>Map</strong> - 地图组件，显示地理位置</li>
+<li><strong>MapMarker</strong> - 地标标记，显示在地图上的位置</li>
+<li><strong>Polyline</strong> - 折线，用于绘制路线或边界</li>
+<li><strong>Polygon</strong> - 多边形，用于标记区域</li>
+<li><strong>Circle</strong> - 圆形标记，用于表示半径覆盖区域</li>
+</ul>
+<h4 id="sec-4-15-2-初始化地图"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-2-初始化地图">#</a>4.15.2 初始化地图</h4>
+<p>在地面上显示地图需要初始化 Map 组件并设置中心点和缩放级别。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 初始化地图</span>
+<span class="tok-k">Dim</span> map1 <span class="tok-k">As</span> <span class="tok-t">Map</span>
+map1.<span class="tok-f">Initialize</span>(<span class="tok-s">"map1"</span>, <span class="tok-n">19.9154</span>, <span class="tok-n">102.3397</span>, <span class="tok-n">15</span>) <span class="tok-c">' 北京坐标, 缩放级别15</span>
+
+<span class="tok-c">' 或者在 B4J 中</span>
+<span class="tok-k">Dim</span> map2 <span class="tok-k">As</span> <span class="tok-t">Map</span>
+map2.<span class="tok-f">Initialize</span>(<span class="tok-s">"map2"</span>, <span class="tok-n">37.7749</span>, -<span class="tok-n">122.4194</span>, <span class="tok-n">12</span>) <span class="tok-c">' 旧金山坐标</span></code></pre>
+<p><strong>参数</strong>：</p>
+<ul>
+<li><strong>EventName</strong> - 事件处理程序的名称</li>
+<li><strong>Latitude</strong> - 中心点的纬度</li>
+<li><strong>Longitude</strong> - 中心点的经度</li>
+<li><strong>Zoom</strong> - 初始缩放级别（取决于地图类型，通常 3-20）</li>
+</ul>
+<h4 id="sec-4-15-3-添加标记"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-3-添加标记">#</a>4.15.3 添加标记</h4>
+<p>可以在地图上添加标记以表示特定位置。</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 添加一个标记</span>
+<span class="tok-k">Dim</span> marker1 <span class="tok-k">As</span> MapMarker
+marker1.<span class="tok-f">Initialize</span>(<span class="tok-s">"marker1"</span>, <span class="tok-n">19.9154</span>, <span class="tok-n">102.3397</span>)
+marker1.Title = <span class="tok-s">"北京站"</span>
+marker1.Snippet = <span class="tok-s">"首都城市"</span>
+map1.<span class="tok-f">AddMarker</span>(marker1)
+
+<span class="tok-c">' 自定义标记图标</span>
+marker1.Icon = <span class="tok-s">"map_pin_red.png"</span>
+map1.<span class="tok-f">AddMarker</span>(marker1)</code></pre>
+<h4 id="sec-4-15-4-绘制路线和区域"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-4-绘制路线和区域">#</a>4.15.4 绘制路线和区域</h4>
+<ol>
+<li>
+<p><strong>绘制折线 (Polyline)</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> <span class="tok-f">points</span>() <span class="tok-k">As</span> LatLng
+points.Initialize
+points.<span class="tok-f">Add</span>(<span class="tok-n">19.9154</span>, <span class="tok-n">102.3397</span>) <span class="tok-c">' 北京</span>
+points.<span class="tok-f">Add</span>(<span class="tok-n">39.9208</span>, <span class="tok-n">116.4039</span>) <span class="tok-c">' 天安门</span>
+
+<span class="tok-k">Dim</span> polyline <span class="tok-k">As</span> Polyline
+polyline.<span class="tok-f">Initialize</span>(<span class="tok-s">"polyline1"</span>, points)
+map1.<span class="tok-f">AddPolyline</span>(polyline)</code></pre>
+</li>
+<li>
+<p><strong>绘制多边形 (Polygon)</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> <span class="tok-f">points</span>() <span class="tok-k">As</span> LatLng
+points.Initialize
+points.<span class="tok-f">Add</span>(<span class="tok-n">19.9154</span>, <span class="tok-n">102.3397</span>)
+points.<span class="tok-f">Add</span>(<span class="tok-n">31.2269</span>, <span class="tok-n">121.4767</span>) <span class="tok-c">' 上海</span>
+points.<span class="tok-f">Add</span>(<span class="tok-n">30.6668</span>, <span class="tok-n">104.0669</span>) <span class="tok-c">' 成都</span>
+points.<span class="tok-f">Add</span>(<span class="tok-n">19.9154</span>, <span class="tok-n">102.3397</span>) <span class="tok-c">' 返回北京</span>
+
+<span class="tok-k">Dim</span> polygon <span class="tok-k">As</span> Polygon
+polygon.<span class="tok-f">Initialize</span>(<span class="tok-s">"polygon1"</span>, points)
+map1.<span class="tok-f">AddPolygon</span>(polygon)</code></pre>
+</li>
+<li>
+<p><strong>绘制圆形</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> circle <span class="tok-k">As</span> Circle
+circle.<span class="tok-f">Initialize</span>(<span class="tok-s">"circle1"</span>, <span class="tok-n">19.9154</span>, <span class="tok-n">102.3397</span>, <span class="tok-n">5000</span>) <span class="tok-c">' 5km半径</span>
+map1.<span class="tok-f">AddCircle</span>(circle)</code></pre>
+</li>
+</ol>
+<h4 id="sec-4-15-5-事件和交互"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-5-事件和交互">#</a>4.15.5 事件和交互</h4>
+<ul>
+<li>
+<p><strong>MapClick</strong> - 当用户点击地图时触发</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">Map1_MapClick</span> (Lat <span class="tok-k">As</span> <span class="tok-t">Long</span>, Lng <span class="tok-k">As</span> <span class="tok-t">Long</span>)
+    <span class="tok-f">Log</span>(<span class="tok-s">"点击地图: "</span> &amp; Lat &amp; <span class="tok-s">", "</span> &amp; Lng)
+    <span class="tok-c">' 在点击位置添加新标记</span>
+    <span class="tok-k">Dim</span> m <span class="tok-k">As</span> MapMarker
+    m.<span class="tok-f">Initialize</span>(<span class="tok-s">"new_marker"</span>, Lat, Lng)
+    map1.<span class="tok-f">AddMarker</span>(m)
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+<li>
+<p><strong>MarkerClick</strong> - 当用户点击标记时触发</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">Map1_MarkerClick</span> (Marker <span class="tok-k">As</span> MapMarker)
+    <span class="tok-f">Log</span>(<span class="tok-s">"点击标记: "</span> &amp; Marker.Title)
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+<li>
+<p><strong>PolygonEnter/Exit</strong> - 当鼠标进入/离开多边形区域时触发</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">Map1_PolygonEnter</span> (Polygon <span class="tok-k">As</span> Polygon)
+    <span class="tok-f">Log</span>(<span class="tok-s">"鼠标进入多边形区域"</span>)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> <span class="tok-f">Map1_PolygonExit</span> (Polygon <span class="tok-k">As</span> Polygon)
+    <span class="tok-f">Log</span>(<span class="tok-s">"鼠标离开多边形区域"</span>)
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+</ul>
+<h4 id="sec-4-15-5-地图类型"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-5-地图类型">#</a>4.15.5 地图类型</h4>
+<ul>
+<li><strong>Normal</strong> - 标准地图视图（默认）</li>
+<li><strong>Satellite</strong> - 卫星图像视图</li>
+<li><strong>Hybrid</strong> - 混合视图（卫星图+道路标记）</li>
+<li><strong>Terrain</strong> - 地形视图（显示海拔信息）</li>
+</ul>
+<pre class="code-pre"><code class="language-b4x">map1.MapType = <span class="tok-t">Map</span>.Normal</code></pre>
+<h4 id="sec-4-15-6-b4r-注意事项"><a aria-hidden="true" class="heading-anchor" href="#sec-4-15-6-b4r-注意事项">#</a>4.15.6 B4R 注意事项</h4>
+<p>在 B4R（Arduino/ESP8266）中，地图功能受限，但可以用于基本位置显示：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' B4R 有限地图使用</span>
+<span class="tok-c">' 由于内存和处理能力限制，B4R 主要用于：</span>
+<span class="tok-c">' - 简单的 GPS 坐标显示</span>
+<span class="tok-c">' - 基本的距离计算</span>
+<span class="tok-c">' - 与其他设备通过串口/网络共享位置数据</span>
+
+### <span class="tok-n">5</span> 查找对象方法,属性,事件
+
+在 B4X 开发中，经常需要在运行时或设计时查找对象、访问其属性或调用其事件。本节介绍查找对象的各种方法和技巧。
+
+#### <span class="tok-n">5.1</span> B4X 帮助查看器
+
+B4X 编辑器自带帮助查看器，可以快速查找对象的方法和属性。
+
+**使用方法**：
+
+<span class="tok-n">1</span>. **搜索对象** - 在帮助窗口中输入对象名称（如 <span class="tok-t">Button</span>, <span class="tok-t">EditText</span>, ListView）
+<span class="tok-n">2</span>. **查看方法列表** - 展示所有可用的方法和事件
+<span class="tok-n">3</span>. **查看属性** - 显示对象的可读/可写属性
+
+```b4x
+<span class="tok-c">' 例如：查找 Button 的 Click 事件</span>
+<span class="tok-c">' 在帮助查看器中搜索 "Button"，可以看到:</span>
+<span class="tok-c">' - Click (事件)</span>
+<span class="tok-c">' - SetFocus</span>
+<span class="tok-c">' - BringToFront</span>
+<span class="tok-c">' - SendToBack</span>
+<span class="tok-c">' 等</span></code></pre>
+<h4 id="sec-5-2-设计时查找对象"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-设计时查找对象">#</a>5.2 设计时查找对象</h4>
+<p>在 B4A/B4i/B4J 设计器中，可以通过以下方式查找对象：</p>
+<ol>
+<li>
+<p><strong>对象名称</strong> - 通过 <code>Name</code> 属性识别对象</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 例如：访问名为 "Panel1" 的面板</span>
+Panel1.Visible = <span class="tok-k">False</span></code></pre>
+</li>
+<li>
+<p><strong>容器中的对象</strong> - 通过容器查找子对象</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 在 Panel 中查找按钮</span>
+<span class="tok-k">Dim</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span> = Panel1.<span class="tok-f">GetComponent</span>(<span class="tok-s">"btnSubmit"</span>)
+<span class="tok-k">If</span> btn Is Nothing <span class="tok-k">Then</span>
+    <span class="tok-f">Log</span>(<span class="tok-s">"在 Panel 中未找到 btnSubmit"</span>)
+<span class="tok-k">Else</span>
+    btn.Visible = <span class="tok-k">True</span>
+<span class="tok-k">End If</span></code></pre>
+</li>
+<li>
+<p><strong>所有对象列表</strong> - 获取容器中的所有子对象</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> allComponents <span class="tok-k">As</span> <span class="tok-t">List</span>
+allComponents = Panel1.GetAllComponents
+<span class="tok-k">For Each</span> comp <span class="tok-k">As</span> Component <span class="tok-k">In</span> allComponents
+    <span class="tok-f">Log</span>(comp.Name &amp; <span class="tok-s">": "</span> &amp; comp.ClassName)
+<span class="tok-k">Next</span></code></pre>
+</li>
+</ol>
+<h4 id="sec-5-3-运行时查找对象"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-运行时查找对象">#</a>5.3 运行时查找对象</h4>
+<p>在代码中，可以通过多种方式在运行时查找对象：</p>
+<ol>
+<li>
+<p><strong>直接引用</strong> - 设计时就确定的对象</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Form1_Initialize
+    Button1.Text = <span class="tok-s">"点击我"</span>
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+<li>
+<p><strong>查找带前缀的对象</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 查找名称以 "btn" 开头的所有按钮</span>
+<span class="tok-k">Dim</span> btns <span class="tok-k">As</span> <span class="tok-t">List</span>
+btns = Form1.GetAllComponents
+<span class="tok-k">For Each</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span> <span class="tok-k">In</span> btns
+    <span class="tok-k">If</span> btn.Name.<span class="tok-f">StartsWith</span>(<span class="tok-s">"btn"</span>) <span class="tok-k">Then</span>
+        <span class="tok-f">Log</span>(<span class="tok-s">"找到按钮: "</span> &amp; btn.Name)
+    <span class="tok-k">End If</span>
+<span class="tok-k">Next</span></code></pre>
+</li>
+<li>
+<p><strong>使用 Tag 属性进行查找</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 通过 Tag 属性组织对象</span>
+<span class="tok-k">Sub</span> Form1_Initialize
+    Button1.Tag = <span class="tok-s">"main_menu"</span>
+    Button2.Tag = <span class="tok-s">"settings"</span>
+    Button3.Tag = <span class="tok-s">"help"</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> <span class="tok-f">FindButtonByTag</span>(tag <span class="tok-k">As</span> <span class="tok-t">String</span>) <span class="tok-k">As</span> <span class="tok-t">Button</span>
+    <span class="tok-k">Dim</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span>
+    <span class="tok-k">For Each</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span> <span class="tok-k">In</span> Form1.GetAllComponents
+        <span class="tok-k">If</span> btn.Tag = tag <span class="tok-k">Then</span>
+            <span class="tok-k">Return</span> btn
+        <span class="tok-k">End If</span>
+    <span class="tok-k">Next</span>
+    <span class="tok-k">Return</span> None
+<span class="tok-k">End Sub</span>
+
+<span class="tok-c">' 使用</span>
+<span class="tok-k">Dim</span> myBtn <span class="tok-k">As</span> <span class="tok-t">Button</span> = <span class="tok-f">FindButtonByTag</span>(<span class="tok-s">"main_menu"</span>)
+<span class="tok-k">If</span> myBtn Is Nothing <span class="tok-k">Then</span>
+    <span class="tok-f">Log</span>(<span class="tok-s">"未找到标记为 main_menu 的按钮"</span>)
+<span class="tok-k">Else</span>
+    myBtn.Visible = <span class="tok-k">True</span>
+<span class="tok-k">End If</span></code></pre>
+</li>
+</ol>
+<h4 id="sec-5-4-常用对象的属性和方法速查"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-常用对象的属性和方法速查">#</a>5.4 常用对象的属性和方法速查</h4>
+<p><strong>Button 对象</strong>：</p>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>属性/方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td>按钮显示的文本</td>
+</tr>
+<tr>
+<td>Visible</td>
+<td>是否可见</td>
+</tr>
+<tr>
+<td>Enabled</td>
+<td>是否启用</td>
+</tr>
+<tr>
+<td>TextColor</td>
+<td>文字颜色</td>
+</tr>
+<tr>
+<td>TextSize</td>
+<td>文字大小</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>自定义标签</td>
+</tr>
+<tr>
+<td>Click (事件)</td>
+<td>点击事件</td>
+</tr>
+<tr>
+<td>Top, Left, Width, Height</td>
+<td>位置和尺寸</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>EditText (TextField) 对象</strong>：</p>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>属性/方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td>当前文本内容</td>
+</tr>
+<tr>
+<td>MaxLength</td>
+<td>最大字符数</td>
+</tr>
+<tr>
+<td>InputType</td>
+<td>输入类型（数字、密码等）</td>
+</tr>
+<tr>
+<td>TextColor, BackColor</td>
+<td>颜色设置</td>
+</tr>
+<tr>
+<td>ReturnKeyType</td>
+<td>键盘返回键类型</td>
+</tr>
+<tr>
+<td>TextChanged (事件)</td>
+<td>内容改变事件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ListView 对象</strong>：</p>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>属性/方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Items</td>
+<td>项目列表</td>
+</tr>
+<tr>
+<td>ItemHeight</td>
+<td>项目高度</td>
+</tr>
+<tr>
+<td>SelectedItem</td>
+<td>当前选中项</td>
+</tr>
+<tr>
+<td>MultiSelect</td>
+<td>是否多选</td>
+</tr>
+<tr>
+<td>ItemClick (事件)</td>
+<td>点击事件</td>
+</tr>
+<tr>
+<td>Refresh</td>
+<td>刷新显示</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Panel 对象</strong>：</p>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>属性/方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visible</td>
+<td>是否可见</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>背景颜色</td>
+</tr>
+<tr>
+<td>GetAllComponents</td>
+<td>获取所有子对象</td>
+</tr>
+<tr>
+<td>Top, Left, Width, Height</td>
+<td>位置和尺寸</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="sec-5-5-跨平台属性差异"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-跨平台属性差异">#</a>5.5 跨平台属性差异</h4>
+<p>虽然 B4A、B4i 和 B4J 共享大部分对象模型，但有一些平台特定的差异：</p>
+<div class="table-wrap"><table class="doc-table">
+<thead>
+<tr>
+<th>对象</th>
+<th>B4A</th>
+<th>B4i</th>
+<th>B4J</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Form/Window</strong></td>
+<td>Frame</td>
+<td>View Controller</td>
+<td>JFrame/Stage</td>
+</tr>
+<tr>
+<td><strong>ListView</strong></td>
+<td>原生 ListView</td>
+<td>TableView</td>
+<td>JList</td>
+</tr>
+<tr>
+<td><strong>Map</strong></td>
+<td>Google Maps API</td>
+<td>MapKit</td>
+<td>JMapView</td>
+</tr>
+<tr>
+<td><strong>Alert/Msgbox</strong></td>
+<td>原生对话框</td>
+<td>原生对话框</td>
+<td>JDialog</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>常见差异提示</strong>：</p>
+<ul>
+<li>iOS 的 Msgbox 样式与 Android 不同</li>
+<li>Android 的权限请求需要用户授权</li>
+<li>B4J 的某些组件需要导入额外的 Java 库</li>
+<li>触控事件的处理方式在不同平台有细微差别</li>
+</ul>
+<h4 id="sec-5-6-调试技巧"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-调试技巧">#</a>5.6 调试技巧</h4>
+<ol>
+<li>
+<p><strong>使用 Log 记录对象信息</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Form_Initialize
+    <span class="tok-f">Log</span>(<span class="tok-s">"Form 对象创建: "</span> &amp; Form1)
+    <span class="tok-f">Log</span>(<span class="tok-s">"组件计数: "</span> &amp; Form1.GetAllComponents.Size)
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+<li>
+<p><strong>检查对象是否为 Nothing</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span> = <span class="tok-f">FindButton</span>(<span class="tok-s">"btn_test"</span>)
+<span class="tok-k">If</span> btn Is Nothing <span class="tok-k">Then</span>
+    <span class="tok-f">Log</span>(<span class="tok-s">"错误：未找到按钮"</span>)
+<span class="tok-k">Else</span>
+    <span class="tok-f">Log</span>(<span class="tok-s">"成功：找到按钮: "</span> &amp; btn.Name)
+<span class="tok-k">End If</span></code></pre>
+</li>
+<li>
+<p><strong>动态属性检查</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">CheckObjectProps</span>(o <span class="tok-k">As</span> <span class="tok-t">Object</span>)
+    <span class="tok-f">Log</span>(<span class="tok-s">"对象类型: "</span> &amp; o.ClassName)
+    <span class="tok-k">Try</span>
+        <span class="tok-f">Log</span>(<span class="tok-s">"Text 属性: "</span> &amp; o.Text)
+    <span class="tok-k">Catch</span>
+        <span class="tok-f">Log</span>(<span class="tok-s">"对象无 Text 属性"</span>)
+    <span class="tok-k">End Try</span>
+<span class="tok-k">End Sub</span></code></pre>
+</li>
+</ol>
+<h3 id="sec-6-代码片段"><a aria-hidden="true" class="heading-anchor" href="#sec-6-代码片段">#</a>6 代码片段</h3>
+<p>代码片段是 B4X 开发中重用代码段的便利方式。它们可以存储在 IDE 中，并快速插入到项目中。</p>
+<h4 id="sec-6-1-在-ide-中复制代码片段"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-在-ide-中复制代码片段">#</a>6.1 在 IDE 中复制代码片段</h4>
+<p>B4X 提供了内置的代码片段管理器，可以通过菜单访问。</p>
+<p><strong>访问位置</strong>：</p>
+<ul>
+<li><strong>B4A</strong>：工具 -&gt; 代码片段管理器</li>
+<li><strong>B4i</strong>：工具 -&gt; 代码片段管理器</li>
+<li><strong>B4J</strong>：工具 -&gt; 代码片段管理器</li>
+</ul>
+<h4 id="sec-6-2-代码片段文件位置"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-代码片段文件位置">#</a>6.2 代码片段文件位置</h4>
+<p>代码片段存储在特定的文件夹中，具体取决于平台：</p>
+<ol>
+<li><strong>B4A</strong>: <code>Documents\B4X\B4A\Snippets</code></li>
+<li><strong>B4i</strong>: <code>Documents\B4X\B4i\Snippets</code></li>
+<li><strong>B4J</strong>: <code>Documents\B4X\B4J\Snippets</code></li>
+</ol>
+<p><strong>片段文件格式</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 这是一个代码片段的示例</span>
+<span class="tok-c">' 片段标题：Button_Click_事件</span>
+<span class="tok-c">' 描述：按钮点击事件的基本实现</span>
+
+<span class="tok-k">Sub</span> Button1_Click
+   <span class="tok-c">' 在这里编写按钮点击时执行的代码</span>
+   <span class="tok-f">Log</span>(<span class="tok-s">"按钮被点击了"</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>片段元数据</strong>：</p>
+<p>每个片段文件可以包含以下元数据：</p>
+<pre class="code-pre"><code class="language-text">#Button_Click_事件
+Descrizione: Button 点击事件处理
+Autore: Sviluppatore B4X
+Data: 2024-01-15</code></pre>
+<h4 id="sec-6-3-代码片段示例"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-代码片段示例">#</a>6.3 代码片段示例</h4>
+<p><strong>1. 基本 Hello World</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> AppStart
+   <span class="tok-f">Log</span>(<span class="tok-s">"Hello World!"</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>2. 打开新网页</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">OpenWebPage</span>(URL <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   <span class="tok-c">' 打开默认浏览器访问指定 URL</span>
+   <span class="tok-k">If</span> URL.<span class="tok-f">Contains</span>(<span class="tok-s">"http://"</span>) <span class="tok-k">Or</span> URL.<span class="tok-f">Contains</span>(<span class="tok-s">"https://"</span>) <span class="tok-k">Then</span>
+       Activity1.<span class="tok-f">AddMenuItem3</span>(<span class="tok-s">"打开"</span>, <span class="tok-s">""</span>, <span class="tok-k">False</span>)
+       Activity1.<span class="tok-f">OpenBrowser</span>(URL)
+   <span class="tok-k">Else</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"无效的 URL 格式"</span>)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>3. 显示消息框</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">ShowMessage</span>(Title <span class="tok-k">As</span> <span class="tok-t">String</span>, Message <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   <span class="tok-k">If</span> <span class="tok-f">Msgbox</span>(Message, Title, <span class="tok-k">True</span>) = DialogResponse.Positive <span class="tok-k">Then</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"用户点击了确定"</span>)
+   <span class="tok-k">Else</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"用户点击了取消"</span>)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>4. 网络请求 (GET)</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">DownloadFile</span>(URL <span class="tok-k">As</span> <span class="tok-t">String</span>, SavePath <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   <span class="tok-k">Dim</span> http1 <span class="tok-k">As</span> HTTPJob
+   http1.<span class="tok-f">Initialize</span>(<span class="tok-s">"http_job"</span>, Me)
+   http1.<span class="tok-f">Download</span>(URL, SavePath)
+   <span class="tok-k">Wait For</span> <span class="tok-f">http_job</span> (Success <span class="tok-k">As</span> <span class="tok-t">Boolean</span>, Response <span class="tok-k">As</span> <span class="tok-t">String</span>)
+   <span class="tok-k">If</span> Success <span class="tok-k">Then</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"下载成功: "</span> &amp; SavePath)
+   <span class="tok-k">Else</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"下载失败: "</span> &amp; LastErrorMessage)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>5. 字符串反转</strong></p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> <span class="tok-f">ReverseString</span>(Text <span class="tok-k">As</span> <span class="tok-t">String</span>) <span class="tok-k">As</span> <span class="tok-t">String</span>
+   <span class="tok-k">Dim</span> reversed <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-s">""</span>
+   <span class="tok-k">For</span> i = Text.Length - <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">0</span> <span class="tok-k">Step</span> -<span class="tok-n">1</span>
+       reversed = reversed &amp; <span class="tok-f">Mid</span>(Text, i + <span class="tok-n">1</span>, <span class="tok-n">1</span>)
+   <span class="tok-k">Next</span>
+   <span class="tok-k">Return</span> reversed
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-6-4-代码片段最佳实践"><a aria-hidden="true" class="heading-anchor" href="#sec-6-4-代码片段最佳实践">#</a>6.4 代码片段最佳实践</h4>
+<ol>
+<li><strong>命名规范</strong> - 使用有意义的片段标题，便于搜索</li>
+<li><strong>包含注释</strong> - 在片段中添加清晰的注释，解释代码作用</li>
+<li><strong>合理的长度</strong> - 片段不宜过长，建议 50-100 行以内</li>
+<li><strong>跨平台兼容</strong> - 尽可能编写兼容 B4A、B4i、B4J 的代码</li>
+<li><strong>定期备份</strong> - 将重要的代码片段进行备份，防止丢失</li>
+</ol>
+<h4 id="sec-6-5-管理代码片段"><a aria-hidden="true" class="heading-anchor" href="#sec-6-5-管理代码片段">#</a>6.5 管理代码片段</h4>
+<ol>
+<li><strong>分类管理</strong> - 将片段按功能分类（如：UI、网络、文件处理等）</li>
+<li><strong>版本控制</strong> - 对重要片段进行版本管理，记录修改历史</li>
+<li><strong>团队共享</strong> - 在团队中共享常用的代码片段，提高开发效率</li>
+<li><strong>定期清理</strong> - 移除不再使用或过时的代码片段</li>
+</ol>
+<h3 id="sec-7-应避免的-代码异味-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-7-应避免的-代码异味-代码">#</a>7 应避免的"代码异味"代码</h3>
+<p>"代码异味"是指代码的结构虽然能工作，但存在设计缺陷，可能导致维护困难、性能问题或 Bug。Klaus Christl (Erel) 在 B4X 手册中列出了一些常见的代码异味，本节进行了中文翻译和扩展。</p>
+<h4 id="sec-7-1-初始化一个对象-然后将不同的对象赋给同一个变量"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-初始化一个对象-然后将不同的对象赋给同一个变量">#</a>7.1 初始化一个对象，然后将不同的对象赋给同一个变量</h4>
+<p>这种做法可能导致对象引用混淆，内存泄漏或意外行为。</p>
+<p><strong>问题描述</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐的写法</span>
+<span class="tok-k">Dim</span> p <span class="tok-k">As</span> <span class="tok-t">Panel</span>
+p = Button1 <span class="tok-c">' 将 Button 赋给 Panel 变量</span>
+p.Show <span class="tok-c">' 现在 p 是 Button，而不是 Panel！</span>
+
+<span class="tok-c">' 这会导致：</span>
+<span class="tok-c">' 1. 类型不匹配</span>
+<span class="tok-c">' 2. 内存管理混乱</span>
+<span class="tok-c">' 3. 难以追踪对象生命周期</span></code></pre>
+<p><strong>推荐的写法</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐的写法 - 使用不同的变量名</span>
+<span class="tok-k">Dim</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span> = Button1
+<span class="tok-k">Dim</span> p <span class="tok-k">As</span> <span class="tok-t">Panel</span> = <span class="tok-f">LoadPanel</span>(<span class="tok-s">"panel_layout"</span>)
+
+<span class="tok-c">' 或者如果需要复用，先复制对象</span>
+<span class="tok-k">Dim</span> p2 <span class="tok-k">As</span> <span class="tok-t">Panel</span>
+p2.Initialize <span class="tok-c">' 初始化新的 Panel</span>
+<span class="tok-c">' 然后复制所需的属性</span>
+p2.Visible = btn.Visible</code></pre>
+<h4 id="sec-7-2-已弃用的方法-doevents-msgbox"><a aria-hidden="true" class="heading-anchor" href="#sec-7-2-已弃用的方法-doevents-msgbox">#</a>7.2 已弃用的方法 - DoEvents，Msgbox</h4>
+<p>旧方法可能仍能工作，但建议改用现代替代方案。</p>
+<p><strong>DoEvents</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：DoEvents 会阻塞 UI 线程</span>
+<span class="tok-k">Sub</span> LongRunningTask
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000000</span>
+       DoEvents <span class="tok-c">' 会让出 CPU 控制权，但会带来不确定性</span>
+   <span class="tok-k">Next</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用 Sleep 和异步处理</span>
+<span class="tok-k">Sub</span> LongRunningTask
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000000</span>
+       <span class="tok-f">Sleep</span>(<span class="tok-n">0</span>) <span class="tok-c">' 让出控制权而不产生 DoEvents 的副作用</span>
+   <span class="tok-k">Next</span>
+   <span class="tok-c">' 或使用定时器/异步任务</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>Msgbox</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：Msgbox 是同步的，会阻塞 UI</span>
+<span class="tok-k">Sub</span> ShowOldMessage
+   <span class="tok-f">Msgbox</span>(<span class="tok-s">"消息"</span>, <span class="tok-s">"标题"</span>, <span class="tok-k">True</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用自定义对话框或 Toast</span>
+<span class="tok-k">Sub</span> ShowNewMessage
+   <span class="tok-c">' 使用 Toast 消息</span>
+   <span class="tok-f">ToastMessageShow</span>(<span class="tok-s">"消息内容"</span>, <span class="tok-k">True</span>)
+   
+   <span class="tok-c">' 或创建自定义对话框</span>
+   <span class="tok-c">' (此处省略具体实现，视平台而如)</span>
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-7-3-已弃用的方法-map-getkeyat-getvalueat"><a aria-hidden="true" class="heading-anchor" href="#sec-7-3-已弃用的方法-map-getkeyat-getvalueat">#</a>7.3 已弃用的方法 - Map.GetKeyAt / GetValueAt</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：这些方法在较新的 B4A 版本中可能不再工作或行为不一致</span>
+<span class="tok-k">Dim</span> m <span class="tok-k">As</span> <span class="tok-t">Map</span>
+<span class="tok-k">Dim</span> key <span class="tok-k">As</span> <span class="tok-t">String</span> = m.<span class="tok-f">GetKeyAt</span>(<span class="tok-n">0</span>)
+<span class="tok-k">Dim</span> value <span class="tok-k">As</span> <span class="tok-t">String</span> = m.<span class="tok-f">GetValueAt</span>(<span class="tok-n">0</span>)</code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用 For Each 循环</span>
+<span class="tok-k">Dim</span> m <span class="tok-k">As</span> <span class="tok-t">Map</span>
+<span class="tok-k">Dim</span> k <span class="tok-k">As</span> <span class="tok-t">String</span>
+<span class="tok-k">Dim</span> v <span class="tok-k">As</span> <span class="tok-t">String</span>
+<span class="tok-k">For Each</span> k <span class="tok-k">In</span> m.Keys
+    v = m.<span class="tok-f">Get</span>(k)
+    <span class="tok-f">Log</span>(k &amp; <span class="tok-s">" = "</span> &amp; v)
+<span class="tok-k">Next</span></code></pre>
+<h4 id="sec-7-4-不使用参数化查询"><a aria-hidden="true" class="heading-anchor" href="#sec-7-4-不使用参数化查询">#</a>7.4 不使用参数化查询</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：直接拼接 SQL 字符串，易受 SQL 注入攻击</span>
+<span class="tok-k">Dim</span> sql <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-s">"SELECT * FROM users WHERE username = '"</span> &amp; username &amp; <span class="tok-s">"'"</span>
+<span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = sql1.<span class="tok-f">ExecQuery</span>(sql)</code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用参数化查询</span>
+<span class="tok-k">Dim</span> sql <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-s">"SELECT * FROM users WHERE username = ?"</span>
+<span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = sql1.<span class="tok-f">ExecQuery</span>(sql, <span class="tok-t">Array</span>(username))</code></pre>
+<h4 id="sec-7-5-使用-cursor-代替-resultset-cursor"><a aria-hidden="true" class="heading-anchor" href="#sec-7-5-使用-cursor-代替-resultset-cursor">#</a>7.5 使用 Cursor 代替 ResultSet-Cursor</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：直接使用 ResultSet 可能在某些平台上性能较差</span>
+<span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = sql1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM table"</span>)
+<span class="tok-k">Dim</span> cursor <span class="tok-k">As</span> <span class="tok-t">Cursor</span> = rs.<span class="tok-t">Cursor</span>
+<span class="tok-k">Dim</span> rowId <span class="tok-k">As</span> <span class="tok-t">Int</span> = cursor.GetRow</code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用游标更高效的方式</span>
+<span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = sql1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM table"</span>)
+<span class="tok-k">Dim</span> i <span class="tok-k">As</span> <span class="tok-t">Int</span>
+<span class="tok-k">For</span> i = <span class="tok-n">0</span> <span class="tok-k">To</span> rs.RowCount - <span class="tok-n">1</span>
+    rs.Position = i
+    <span class="tok-f">Log</span>(<span class="tok-s">"ID: "</span> &amp; rs.<span class="tok-f">GetInt</span>(<span class="tok-s">"id"</span>) &amp; <span class="tok-s">", 名称: "</span> &amp; rs.<span class="tok-f">GetString</span>(<span class="tok-s">"name"</span>))
+<span class="tok-k">Next</span></code></pre>
+<h4 id="sec-7-6-使用-cursor-代替-resultset-cursor-进阶"><a aria-hidden="true" class="heading-anchor" href="#sec-7-6-使用-cursor-代替-resultset-cursor-进阶">#</a>7.6 使用 Cursor 代替 ResultSet-Cursor (进阶)</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 更高效的游标用法</span>
+<span class="tok-k">Dim</span> rs <span class="tok-k">As</span> <span class="tok-t">ResultSet</span> = sql1.<span class="tok-f">ExecQuery</span>(<span class="tok-s">"SELECT * FROM large_table"</span>)
+<span class="tok-k">Dim</span> cursor <span class="tok-k">As</span> <span class="tok-t">Cursor</span> = rs.<span class="tok-t">Cursor</span>
+
+<span class="tok-c">' 逐行遍历，仅在需要时访问特定列</span>
+<span class="tok-k">Dim</span> i <span class="tok-k">As</span> <span class="tok-t">Int</span> = <span class="tok-n">0</span>
+<span class="tok-k">Do While</span> cursor.EOF = <span class="tok-k">False</span>
+    <span class="tok-f">Log</span>(<span class="tok-s">"处理第 "</span> &amp; i &amp; <span class="tok-s">" 行"</span>)
+    <span class="tok-c">' 只获取需要的列，避免不必要的数据读取</span>
+    <span class="tok-f">Log</span>(<span class="tok-s">"名称: "</span> &amp; cursor.<span class="tok-f">GetString</span>(<span class="tok-s">"name"</span>))
+    cursor.<span class="tok-k">Next</span> <span class="tok-c">' 移动到下一行</span>
+    i = i + <span class="tok-n">1</span>
+<span class="tok-k">Loop</span></code></pre>
+<h4 id="sec-7-7-以编程方式构建完整布局"><a aria-hidden="true" class="heading-anchor" href="#sec-7-7-以编程方式构建完整布局">#</a>7.7 以编程方式构建完整布局</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：仅通过代码构建复杂布局可能难以维护</span>
+<span class="tok-k">Sub</span> BuildLayoutProgrammatically
+   <span class="tok-k">Dim</span> p <span class="tok-k">As</span> <span class="tok-t">Panel</span>
+   p.<span class="tok-f">Initialize</span>(<span class="tok-s">"panel1"</span>)
+   <span class="tok-k">Dim</span> btn1 <span class="tok-k">As</span> <span class="tok-t">Button</span> = Button1
+   btn1.Text = <span class="tok-s">"按钮1"</span>
+   p.<span class="tok-f">AddView</span>(btn1, <span class="tok-n">10</span>, <span class="tok-n">10</span>, <span class="tok-n">100</span>, <span class="tok-n">30</span>)
+   <span class="tok-c">' ... 更多控件</span>
+   Form1.<span class="tok-f">AddView</span>(p, <span class="tok-n">0</span>, <span class="tok-n">0</span>, Form1.Width, Form1.Height)
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用布局文件 + 少量代码微调</span>
+<span class="tok-k">Sub</span> BuildLayoutFromFile
+   <span class="tok-c">' 使用设计器创建的 Layout</span>
+   <span class="tok-f">LoadLayout</span>(<span class="tok-s">"main_layout"</span>, Form1)
+   <span class="tok-c">' 仅在需要时进行微调</span>
+   <span class="tok-k">Dim</span> btn <span class="tok-k">As</span> <span class="tok-t">Button</span> = Form1.Controls.<span class="tok-f">Get</span>(<span class="tok-s">"btn_submit"</span>)
+   <span class="tok-k">If</span> btn Is Nothing <span class="tok-k">Then</span>
+       btn = Button1
+       btn.Text = <span class="tok-s">"提交"</span>
+       Form1.<span class="tok-f">AddView</span>(btn, <span class="tok-n">100</span>, <span class="tok-n">100</span>, <span class="tok-n">100</span>, <span class="tok-n">30</span>)
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-7-8-重复代码"><a aria-hidden="true" class="heading-anchor" href="#sec-7-8-重复代码">#</a>7.8 重复代码</h4>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：代码复制粘贴导致维护困难</span>
+<span class="tok-k">Sub</span> Calculate1
+   <span class="tok-c">' 复杂的计算逻辑</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> Calculate2
+   <span class="tok-c">' 几乎相同的计算逻辑</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：提取公共函数</span>
+Function <span class="tok-f">CalculateResult</span>(value1 <span class="tok-k">As</span> <span class="tok-t">Double</span>, value2 <span class="tok-k">As</span> <span class="tok-t">Double</span>) <span class="tok-k">As</span> <span class="tok-t">Double</span>
+   <span class="tok-c">' 统一的计算逻辑</span>
+   <span class="tok-k">Return</span> value1 + value2
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> Calculate1
+   <span class="tok-k">Dim</span> result <span class="tok-k">As</span> <span class="tok-t">Double</span> = <span class="tok-f">CalculateResult</span>(<span class="tok-n">10</span>, <span class="tok-n">20</span>)
+   <span class="tok-f">Log</span>(<span class="tok-s">"结果1: "</span> &amp; result)
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> Calculate2
+   <span class="tok-k">Dim</span> result <span class="tok-k">As</span> <span class="tok-t">Double</span> = <span class="tok-f">CalculateResult</span>(<span class="tok-n">30</span>, <span class="tok-n">40</span>)
+   <span class="tok-f">Log</span>(<span class="tok-s">"结果2: "</span> &amp; result)
+<span class="tok-k">End Sub</span>
+
+### <span class="tok-n">8</span> Erel建议避免的功能
+
+Erel <span class="tok-f">Uziel</span> (B4Xcreator) 在 B4X 手册中列出了一些应避免或谨慎使用的功能。这些功能虽然可能仍然可用，但可能带来性能问题、兼容性问题或设计缺陷。
+
+#### <span class="tok-n">8.1</span> 自动布局 (AutoLayout)
+
+**问题**：
+
+自动布局功能虽然便捷，但在复杂场景下可能导致意外的界面表现。
+
+**问题细节**：
+
+```b4x
+<span class="tok-c">' 可能的问题场景</span>
+Panel1.AutoLayout = <span class="tok-k">True</span>
+<span class="tok-c">' 当界面包含复杂的嵌套容器时，AutoLayout 可能无法正确计算尺寸，</span>
+<span class="tok-c">' 导致控件重叠或间距错误。</span></code></pre>
+<p><strong>替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用手动布局</span>
+Panel1.AutoLayout = <span class="tok-k">False</span>
+<span class="tok-c">' 或者使用具体的布局管理</span>
+Panel1.Left = <span class="tok-n">10</span>
+Panel1.Top = <span class="tok-n">20</span>
+Panel1.Width = <span class="tok-n">200</span>
+Panel1.Height = <span class="tok-n">100</span></code></pre>
+<p><strong>何时使用</strong>：</p>
+<ul>
+<li>简单的线性布局可以使用 AutoLayout</li>
+<li>复杂的自定义界面建议使用手动布局或 CustomListView</li>
+</ul>
+<h4 id="sec-8-2-低效的字符串连接"><a aria-hidden="true" class="heading-anchor" href="#sec-8-2-低效的字符串连接">#</a>8.2 低效的字符串连接</h4>
+<p><strong>问题</strong>：</p>
+<p>在循环中使用字符串连接会创建大量中间字符串对象，浪费内存。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：在循环中连接字符串</span>
+<span class="tok-k">Sub</span> inefficientConcat <span class="tok-k">As</span> <span class="tok-t">String</span>
+   <span class="tok-k">Dim</span> s <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-s">""</span>
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000</span>
+       s = s &amp; <span class="tok-s">"Item "</span> &amp; i &amp; CRLF
+   <span class="tok-k">Next</span>
+   <span class="tok-k">Return</span> s
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>性能影响</strong>：</p>
+<p>每次字符串连接 <code>s &amp; t</code> 都会创建一个新的字符串对象，旧的对象将成为垃圾需要 GC 回收。对于 1000 次迭代，这会创建 1000 多个临时字符串。</p>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐 1：使用 StringBuilder</span>
+<span class="tok-k">Sub</span> efficientConcat1 <span class="tok-k">As</span> <span class="tok-t">String</span>
+   <span class="tok-k">Dim</span> sb <span class="tok-k">As</span> <span class="tok-t">StringBuilder</span>
+   sb.Initialize
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000</span>
+       sb.<span class="tok-f">Append</span>(<span class="tok-s">"Item "</span> &amp; i &amp; CRLF)
+   <span class="tok-k">Next</span>
+   <span class="tok-k">Return</span> sb.ToString
+<span class="tok-k">End Sub</span>
+
+<span class="tok-c">' 推荐 2：使用数组和 Join</span>
+<span class="tok-k">Sub</span> efficientConcat2 <span class="tok-k">As</span> <span class="tok-t">String</span>
+   <span class="tok-k">Dim</span> <span class="tok-f">arr</span>() <span class="tok-k">As</span> <span class="tok-t">String</span>
+   ReDim <span class="tok-f">arr</span>(<span class="tok-n">1000</span>)
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000</span>
+       <span class="tok-f">arr</span>(i - <span class="tok-n">1</span>) = <span class="tok-s">"Item "</span> &amp; i &amp; CRLF
+   <span class="tok-k">Next</span>
+   <span class="tok-k">Return</span> <span class="tok-f">Join</span>(arr, CRLF)
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-8-3-过度使用全局变量"><a aria-hidden="true" class="heading-anchor" href="#sec-8-3-过度使用全局变量">#</a>8.3 过度使用全局变量</h4>
+<p><strong>问题</strong>：</p>
+<p>过度使用全局变量会导致代码难以维护、测试困难，并可能造成意外的副作用。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：大量使用全局变量</span>
+Global score <span class="tok-k">As</span> <span class="tok-t">Int</span>
+Global playerName <span class="tok-k">As</span> <span class="tok-t">String</span>
+Global gameState <span class="tok-k">As</span> <span class="tok-t">Int</span>
+
+<span class="tok-k">Sub</span> GameStart
+   score = <span class="tok-n">0</span>
+   playerName = <span class="tok-s">"Player1"</span>
+   gameState = <span class="tok-n">1</span>
+   <span class="tok-c">' ... 游戏逻辑</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>后果</strong>：</p>
+<ol>
+<li>变量在整个应用生命周期内都可访问，难以追踪修改</li>
+<li>多个模块中的意外修改</li>
+<li>单元测试困难（需要重置所有全局变量）</li>
+<li>并发问题（如果应用支持多线程）</li>
+</ol>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用局部变量和参数传递</span>
+<span class="tok-k">Sub</span> GameStart
+   <span class="tok-k">Dim</span> score <span class="tok-k">As</span> <span class="tok-t">Int</span> = <span class="tok-n">0</span> <span class="tok-c">' 局部变量</span>
+   <span class="tok-k">Dim</span> playerName <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-s">"Player1"</span> <span class="tok-c">' 局部变量</span>
+   <span class="tok-k">Dim</span> gameState <span class="tok-k">As</span> <span class="tok-t">Int</span> = <span class="tok-n">1</span> <span class="tok-c">' 局部变量</span>
+   <span class="tok-c">' ... 游戏逻辑</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-c">' 如果需要跨模块共享数据，考虑使用单例模式或配置类</span>
+<span class="tok-k">Sub</span> <span class="tok-f">ShowScore</span>(score <span class="tok-k">As</span> <span class="tok-t">Int</span>)
+   <span class="tok-f">Log</span>(<span class="tok-s">"当前得分: "</span> &amp; score)
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>更好的设计模式</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 单例模式</span>
+Global config <span class="tok-k">As</span> Config <span class="tok-c">' 单例配置对象</span>
+
+<span class="tok-k">Sub</span> InitializeConfig
+   config = New Config
+   config.ScreenWidth = <span class="tok-n">1080</span>
+   config.ScreenHeight = <span class="tok-n">1920</span>
+   config.Theme = <span class="tok-s">"dark"</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> GetConfig <span class="tok-k">As</span> Config
+   <span class="tok-k">Return</span> config
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-8-4-避免使用-canvas-进行复杂绘图"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-避免使用-canvas-进行复杂绘图">#</a>8.4 避免使用 Canvas 进行复杂绘图</h4>
+<p><strong>问题</strong>：</p>
+<p>直接使用 Canvas 进行复杂绘图可能性能较差，特别是在 iOS 设备上。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：在 Paint 事件中进行复杂绘图</span>
+<span class="tok-k">Sub</span> <span class="tok-f">Panel1_Paint</span> (Canvas <span class="tok-k">As</span> Canvas)
+   <span class="tok-c">' 复杂的绘图逻辑</span>
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000</span>
+       Canvas.<span class="tok-f">DrawCircle</span>(Rnd * Width, Rnd * Height, <span class="tok-n">5</span>, Colors.<span class="tok-f">RGB</span>(Rnd * <span class="tok-n">255</span>, Rnd * <span class="tok-n">255</span>, Rnd * <span class="tok-n">255</span>))
+   <span class="tok-k">Next</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用 XUI 绘图或图片资源</span>
+<span class="tok-k">Sub</span> <span class="tok-f">Panel1_Paint</span> (Canvas <span class="tok-k">As</span> Canvas)
+   <span class="tok-c">' 使用预先加载的图片</span>
+   Canvas.<span class="tok-f">DrawImage</span>(dotImage, x, y)
+   
+   <span class="tok-c">' 或者使用 XUI 方法</span>
+   Canvas.<span class="tok-f">DrawCircle</span>(x, y, radius, Colors.Red)
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-8-5-避免在主线程进行长时间操作"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-避免在主线程进行长时间操作">#</a>8.5 避免在主线程进行长时间操作</h4>
+<p><strong>问题</strong>：</p>
+<p>在主线程（UI线程）中进行长时间操作会导致应用无响应（ANR - Application Not Responding）。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：主线程进行网络请求或大量计算</span>
+<span class="tok-k">Sub</span> PoorDesign
+   <span class="tok-k">Dim</span> result <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-s">""</span>
+   <span class="tok-k">For</span> i = <span class="tok-n">1</span> <span class="tok-k">To</span> <span class="tok-n">1000000</span>
+       result = result &amp; i &amp; CRLF
+   <span class="tok-k">Next</span>
+   <span class="tok-c">' UI 将会卡顿数秒</span>
+   <span class="tok-f">Msgbox</span>(<span class="tok-s">"处理完成"</span>, <span class="tok-s">"提示"</span>, <span class="tok-k">True</span>)
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用后台任务或定时器</span>
+<span class="tok-k">Sub</span> GoodDesign
+   <span class="tok-c">' 使用定时器分批处理</span>
+   Timer1.Interval = <span class="tok-n">100</span>
+   Timer1.Tag = <span class="tok-n">0</span>
+   <span class="tok-k">Sub</span> Timer1_Tick
+       Timer1.Tag = Timer1.Tag + <span class="tok-n">1</span>
+       <span class="tok-k">If</span> Timer1.Tag &gt; <span class="tok-n">1000000</span> <span class="tok-k">Then</span>
+           Timer1.Stop
+           <span class="tok-f">Msgbox</span>(<span class="tok-s">"处理完成"</span>, <span class="tok-s">"提示"</span>, <span class="tok-k">True</span>)
+       <span class="tok-k">End If</span>
+   <span class="tok-k">End Sub</span>
+   Timer1.Start
+<span class="tok-k">End Sub</span>
+
+<span class="tok-c">' 或者使用 HTTP Job 进行网络操作</span>
+<span class="tok-k">Sub</span> DownloadData
+   <span class="tok-k">Dim</span> job <span class="tok-k">As</span> HTTPJob
+   job.<span class="tok-f">Initialize</span>(<span class="tok-s">"http_job"</span>, Me)
+   job.<span class="tok-f">Download</span>(<span class="tok-s">"https://example.com/large_data"</span>)
+   <span class="tok-c">' 等待异步完成，UI 保持响应</span>
+<span class="tok-k">End Sub</span></code></pre>
+<h4 id="sec-8-6-硬编码尺寸和坐标"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-硬编码尺寸和坐标">#</a>8.6 硬编码尺寸和坐标</h4>
+<p><strong>问题</strong>：</p>
+<p>硬编码尺寸和坐标会导致界面在不同设备/屏幕尺寸上显示异常。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：硬编码尺寸</span>
+Button1.Left = <span class="tok-n">10</span>
+Button1.Top = <span class="tok-n">50</span>
+Button1.Width = <span class="tok-n">320</span> <span class="tok-c">' 仅适配特定屏幕宽度</span>
+Button1.Height = <span class="tok-n">50</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：使用相对位置和百分比</span>
+Button1.Left = <span class="tok-n">10</span>% <span class="tok-c">' 百分比相对于父容件宽度</span>
+Button1.Top = <span class="tok-n">20</span>% <span class="tok-c">' 百分比相对于父容件高度</span>
+Button1.Width = <span class="tok-n">80</span>% <span class="tok-c">' 宽度占父容件的80%</span>
+Button1.Height = <span class="tok-n">8</span>% <span class="tok-c">' 高度占父容件的8%</span>
+
+<span class="tok-c">' 或者使用 Anchor (锚点) 系统</span>
+Panel1.AnchorSide = AnchorSideEnum.Left + AnchorSideEnum.Top
+<span class="tok-c">' 当父容件大小改变时，Panel1 会相应调整位置</span></code></pre>
+<h4 id="sec-8-6-版本特定的语法假设"><a aria-hidden="true" class="heading-anchor" href="#sec-8-6-版本特定的语法假设">#</a>8.6 版本特定的语法假设</h4>
+<p><strong>问题</strong>：</p>
+<p>编写代码时假设特定的 B4A/B4i/B4J 版本，可能在其他版本中出错。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 不推荐：假设特定版本的语法</span>
+<span class="tok-k">Sub</span> VersionSpecific
+   #<span class="tok-k">If</span> B4A <span class="tok-k">Then</span>
+       <span class="tok-c">' Android 专用代码</span>
+   #Elseif B4i <span class="tok-k">Then</span>
+       <span class="tok-c">' iOS 专用代码</span>
+   #Elseif B4J <span class="tok-k">Then</span>
+       <span class="tok-c">' Java 专用代码</span>
+   #<span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐替代方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 推荐：编写跨平台兼容的代码</span>
+<span class="tok-k">Sub</span> CrossPlatformSub
+   <span class="tok-c">' 使用平台检查但编写通用代码</span>
+   #<span class="tok-k">If</span> B4A <span class="tok-k">Then</span>
+       <span class="tok-c">' 仅执行的 Android 代码</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"Android 专用操作"</span>)
+   #<span class="tok-k">Else</span>
+       <span class="tok-c">' 其他平台的通用代码</span>
+       <span class="tok-f">Log</span>(<span class="tok-s">"其他平台操作"</span>)
+   #<span class="tok-k">End If</span>
+   
+   <span class="tok-c">' 或者使用功能检查而非版本检查</span>
+   <span class="tok-k">If</span> xui.IsB4A <span class="tok-k">Then</span>
+       <span class="tok-c">' B4A 专用</span>
+   <span class="tok-k">ElseIf</span> xui.IsB4i <span class="tok-k">Then</span>
+       <span class="tok-c">' B4i 专用</span>
+   <span class="tok-k">Else</span>
+       <span class="tok-c">' B4J 通用</span>
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span>
+
+### <span class="tok-n">9</span> 提示
+
+本节收集了一些 B4X 开发中的实用提示和技巧，帮助提高开发效率和代码质量。
+
+#### <span class="tok-n">9.1</span> 将数据与代码分离
+
+**问题**：
+
+将数据与代码混合会使代码难以维护，并增加出错的可能性。
+
+**问题代码**：
+
+```b4x
+<span class="tok-c">' 不推荐：数据与代码混合</span>
+<span class="tok-k">Sub</span> ProcessData
+   <span class="tok-k">Dim</span> config <span class="tok-k">As</span> <span class="tok-t">String</span> = <span class="tok-s">"dark"</span> <span class="tok-c">' 配置数据直接在代码中</span>
+   <span class="tok-k">If</span> config = <span class="tok-s">"dark"</span> <span class="tok-k">Then</span>
+       <span class="tok-c">' 处理深色主题逻辑</span>
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">' config.txt 中:
+' theme=dark
+' font_size=14
+' language=zh_CN
+
+Sub LoadConfig
+   Dim config As String = File.ReadString(File.DocumentsFolder &amp; "/config.txt")
+   ' 解析配置字符串
+   Dim params() As String = Split(config, CRLF)
+   Dim theme As String, fontSize As Int
+   For Each param As String In params
+       If param.StartsWith("theme=") Then
+           theme = param.Replace("theme=", "")
+       ElseIf param.StartsWith("font_size=") Then
+           fontSize = Int(param.Replace("font_size=", ""))
+       End If
+   Next
+   
+   ' 使用配置
+   If theme = "dark" Then
+       Form1.Color = Colors.Black
+   End If
+End Sub</code></pre>
+<h4 id="sec-9-2-使用常量而非魔法数字"><a aria-hidden="true" class="heading-anchor" href="#sec-9-2-使用常量而非魔法数字">#</a>9.2 使用常量而非魔法数字</h4>
+<p><strong>问题</strong>：</p>
+<p>代码中直接使用数字字面量会降低可读性，并增加修改时的出错风险。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub Process
+   If score &gt; 100 Then
+       Log("高分")
+   End If
+   If temperature &gt; 38 Then
+       Log("发烧")
+   End If
+End Sub</code></pre>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Global Config As Constants
+
+Sub InitializeConstants
+   Config.Initialize
+   Config.ScreenWidth = 1080
+   Config.ScreenHeight = 1920
+   Config.MaxScore = 100
+   Config.AlertTemperature = 38
+End Sub
+
+Sub Process
+   If score &gt; Config.MaxScore Then
+       Log("高分")
+   End If
+   If temperature &gt; Config.AlertTemperature Then
+       Log("发烧")
+   End If
+End Sub</code></pre>
+<h4 id="sec-9-3-及时清理资源"><a aria-hidden="true" class="heading-anchor" href="#sec-9-3-及时清理资源">#</a>9.3 及时清理资源</h4>
+<p><strong>问题</strong>：</p>
+<p>未及时释放资源（如文件、网络连接、图片）会导致内存泄漏或文件锁定。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub ReadFileOld
+   Dim f As File
+   f.Initialize("data.txt", File.Read)
+   Dim content As String = f.ReadString
+   ' 忘记调用 f.Close 或使用上下文管理
+   ' 文件可能长时间被锁定
+End Sub</code></pre>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub ReadFileGood
+   Dim f As File
+   f.Initialize("data.txt", File.Read)
+   Try
+       Dim content As String = f.ReadString
+       ' 处理内容
+   Finally
+       f.Close ' 确保文件被关闭
+   End Sub
+   
+   ' 或者使用 With 语句 (B4A/B4i)
+   With File.OpenRead("data.txt")
+       Dim content As String = .ReadString
+       ' 文件会在 With 代码块结束后自动关闭
+   End With
+End Sub</code></pre>
+<h4 id="sec-9-4-定期备份项目"><a aria-hidden="true" class="heading-anchor" href="#sec-9-4-定期备份项目">#</a>9.4 定期备份项目</h4>
+<p><strong>问题</strong>：</p>
+<p>不定期备份项目代码和配置文件，崩溃或丢失时无法恢复。</p>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub BackupProject
+   Dim sourceDir As String = "/sdcard/B4X/myproject"
+   Dim backupDir As String = "/sdcard/B4X/myproject_backup_" &amp; DateTime.DateTime
+   
+   ' 复制项目文件夹
+   File.CopyFolder(sourceDir, backupDir)
+   Log("项目已备份至: " &amp; backupDir)
+End Sub</code></pre>
+<p><strong>自动备份计划</strong>：</p>
+<ul>
+<li>每日备份：在项目退出时自动备份</li>
+<li>重要更新前：手动备份</li>
+<li>使用版本控制系统（如 Git）管理代码变更</li>
+</ul>
+<h4 id="sec-9-5-使用调试日志而非消息框"><a aria-hidden="true" class="heading-anchor" href="#sec-9-5-使用调试日志而非消息框">#</a>9.5 使用调试日志而非消息框</h4>
+<p><strong>问题</strong>：</p>
+<p>在生产环境频繁使用 Msgbox 会干扰用户体验，且仅在调试模式下有用。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub DebugOld
+   Log("步骤1完成")
+   Msgbox("步骤1完成", "调试", True)
+   Log("步骤2完成")
+   Msgbox("步骤2完成", "调试", True)
+   ' ... 多次弹出消息框
+End Sub</code></pre>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub DebugGood
+   ' 仅在调试模式下记录
+   #If DEBUG Then
+       Log("步骤1完成")
+       Log("步骤2完成")
+   #End If
+   
+   ' 生产环境可以通过设置调试开关控制
+   #If Not DEBUG Then
+       ' 生产环境不记录详细日志
+   #End If
+End Sub</code></pre>
+<h4 id="sec-9-6-internationally-化考虑"><a aria-hidden="true" class="heading-anchor" href="#sec-9-6-internationally-化考虑">#</a>9.6  internationally 化考虑</h4>
+<p><strong>问题</strong>：</p>
+<p>直接使用中文或特定语言的文字，会导致应用难以本地化。</p>
+<p><strong>问题代码</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub ShowMessage
+   Msgbox("欢迎使用本应用", "标题", True)
+End Sub</code></pre>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">' 创建资源文件 resources.txt
+' welcome_message=欢迎使用本应用
+' app_title=应用标题
+
+Sub ShowMessageGood
+   Dim messages As String = File.ReadString(File.DocumentsFolder &amp; "/resources.txt")
+   Dim title As String, msg As String
+   ' 解析资源
+   If messages.StartsWith("welcome_message=") Then
+       msg = messages.Replace("welcome_message=", "")
+   End If
+   If messages.StartsWith("app_title=") Then
+       title = messages.Replace("app_title=", "")
+   End If
+   
+   Msgbox(msg, title, True)
+End Sub</code></pre>
+<h4 id="sec-9-6-触摸事件最佳实践"><a aria-hidden="true" class="heading-anchor" href="#sec-9-6-触摸事件最佳实践">#</a>9.6 触摸事件最佳实践</h4>
+<p><strong>问题</strong>：</p>
+<p>触摸事件处理不当会导致界面响应延迟或误触。</p>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub Button1_Touch (Action As Int, X As Float, Y As Float)
+   Select Action
+       Case TouchAction.DOWN
+           ' 记录按下起始位置
+           TouchStartX = X
+           TouchStartY = Y
+           
+       Case TouchAction.UP
+           ' 检查是否为点击（位置未显著移动）
+           If Abs(X - TouchStartX) &lt; 10 And Abs(Y - TouchStartY) &lt; 10 Then
+               Log("点击事件")
+           End If
+           
+       Case TouchAction.MOVE
+           ' 处理拖动手势
+           Log("移动中: X=" &amp; X &amp; ", Y=" &amp; Y)
+   End Select
+End Sub</code></pre>
+<h4 id="sec-9-8-屏幕适配提醒"><a aria-hidden="true" class="heading-anchor" href="#sec-9-8-屏幕适配提醒">#</a>9.8 屏幕适配提醒</h4>
+<p><strong>问题</strong>：</p>
+<p>不考虑不同屏幕尺寸的适配会导致界面在不同设备上显示异常。</p>
+<p><strong>推荐方案</strong>：</p>
+<pre class="code-pre"><code class="language-b4x'">Sub Form_Resize (Width As Long, Height As Long)
+   ' 根据屏幕尺寸调整控件位置
+   Button1.Left = Width * 0.1 ' 宽度的10%
+   Button1.Top = Height * 0.1 ' 高度的10%
+   Button1.Width = Width * 0.3 ' 宽度的30%
+   Button1.Height = Height * 0.08 ' 高度的8%
+End Sub</code></pre>
+<h4 id="sec-9-10-定期代码审查"><a aria-hidden="true" class="heading-anchor" href="#sec-9-10-定期代码审查">#</a>9.10 定期代码审查</h4>
+<p><strong>建议</strong>：</p>
+<ul>
+<li>代码审查有助于发现潜在问题和共享最佳实践</li>
+<li>可以是同行评审、团队内部分享或使用自动化工具</li>
+<li>重点关注：代码复用性、错误处理、性能关键区域、安全性</li>
+</ul>
 
       </article>
       <footer class="page-footer">
@@ -2839,7 +4195,7 @@ Timer1.Start
   </main>
   <aside class="toc" id="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-变量与对象">2 变量与对象</a><ul><li class="toc-l3"><a href="#sec-2-1-变量类型">2.1 变量类型</a></li><li class="toc-l3"><a href="#sec-2-2-变量名称">2.2 变量名称</a></li><li class="toc-l3"><a href="#sec-2-3-声明变量">2.3 声明变量</a></li><li class="toc-l3"><a href="#sec-2-4-转换">2.4 转换</a></li><li class="toc-l3"><a href="#sec-2-5-作为方法">2.5 作为方法</a></li><li class="toc-l3"><a href="#sec-2-6-范围">2.6 范围</a></li><li class="toc-l3"><a href="#sec-2-7-提示">2.7 提示</a></li></ul></li><li class="toc-l2"><a href="#sec-3-程序流程-流程生命周期">3 程序流程 / 流程生命周期</a><ul><li class="toc-l3"><a href="#sec-3-1-b4xpages-程序流程">3.1 B4XPages 程序流程</a></li><li class="toc-l3"><a href="#sec-3-2-程序流程-b4a">3.2 程序流程 B4A</a></li><li class="toc-l3"><a href="#sec-3-3-程序流程-b4i">3.3 程序流程 B4i</a></li><li class="toc-l3"><a href="#sec-3-4-程序流程-b4j">3.4 程序流程 B4J</a></li><li class="toc-l3"><a href="#sec-3-5-程序流程-b4r">3.5 程序流程 B4R</a></li><li class="toc-l3"><a href="#sec-3-6-程序流程比较-b4a-b4i-b4j">3.6 程序流程比较 B4A / B4i / B4J</a></li></ul></li><li class="toc-l2"><a href="#sec-4-b4x-语言">4 B4X 语言</a><ul><li class="toc-l3"><a href="#sec-4-1-表达式">4.1 表达式</a></li><li class="toc-l3"><a href="#sec-4-2-标准关键字">4.2 标准关键字</a></li><li class="toc-l3"><a href="#sec-4-3-条件语句">4.3 条件语句</a></li><li class="toc-l3"><a href="#sec-4-4-循环结构">4.4 循环结构</a></li><li class="toc-l3"><a href="#sec-4-5-内联转换-as">4.5 内联转换 As</a></li><li class="toc-l3"><a href="#sec-4-6-子程序">4.6 子程序</a></li><li class="toc-l3"><a href="#sec-4-7-可恢复子程序">4.7 可恢复子程序</a></li><li class="toc-l3"><a href="#sec-4-8-事件">4.8 事件</a></li><li class="toc-l3"><a href="#sec-4-9-库">4.9 库</a></li><li class="toc-l3"><a href="#sec-4-10-字符串操作">4.10 字符串操作</a></li><li class="toc-l3"><a href="#sec-4-11-数字格式">4.11 数字格式</a></li><li class="toc-l3"><a href="#sec-4-12-计时器">4.12 计时器</a></li></ul></li></ul>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-变量与对象">2 变量与对象</a><ul><li class="toc-l3"><a href="#sec-2-1-变量类型">2.1 变量类型</a></li><li class="toc-l3"><a href="#sec-2-2-变量名称">2.2 变量名称</a></li><li class="toc-l3"><a href="#sec-2-3-声明变量">2.3 声明变量</a></li><li class="toc-l3"><a href="#sec-2-4-转换">2.4 转换</a></li><li class="toc-l3"><a href="#sec-2-5-作为方法">2.5 作为方法</a></li><li class="toc-l3"><a href="#sec-2-6-范围">2.6 范围</a></li><li class="toc-l3"><a href="#sec-2-7-提示">2.7 提示</a></li></ul></li><li class="toc-l2"><a href="#sec-3-程序流程-流程生命周期">3 程序流程 / 流程生命周期</a><ul><li class="toc-l3"><a href="#sec-3-1-b4xpages-程序流程">3.1 B4XPages 程序流程</a></li><li class="toc-l3"><a href="#sec-3-2-程序流程-b4a">3.2 程序流程 B4A</a></li><li class="toc-l3"><a href="#sec-3-3-程序流程-b4i">3.3 程序流程 B4i</a></li><li class="toc-l3"><a href="#sec-3-4-程序流程-b4j">3.4 程序流程 B4J</a></li><li class="toc-l3"><a href="#sec-3-5-程序流程-b4r">3.5 程序流程 B4R</a></li><li class="toc-l3"><a href="#sec-3-6-程序流程比较-b4a-b4i-b4j">3.6 程序流程比较 B4A / B4i / B4J</a></li></ul></li><li class="toc-l2"><a href="#sec-4-b4x-语言">4 B4X 语言</a><ul><li class="toc-l3"><a href="#sec-4-1-表达式">4.1 表达式</a></li><li class="toc-l3"><a href="#sec-4-2-标准关键字">4.2 标准关键字</a></li><li class="toc-l3"><a href="#sec-4-3-条件语句">4.3 条件语句</a></li><li class="toc-l3"><a href="#sec-4-4-循环结构">4.4 循环结构</a></li><li class="toc-l3"><a href="#sec-4-5-内联转换-as">4.5 内联转换 As</a></li><li class="toc-l3"><a href="#sec-4-6-子程序">4.6 子程序</a></li><li class="toc-l3"><a href="#sec-4-7-可恢复子程序">4.7 可恢复子程序</a></li><li class="toc-l3"><a href="#sec-4-8-事件">4.8 事件</a></li><li class="toc-l3"><a href="#sec-4-9-库">4.9 库</a></li><li class="toc-l3"><a href="#sec-4-10-字符串操作">4.10 字符串操作</a></li><li class="toc-l3"><a href="#sec-4-11-数字格式">4.11 数字格式</a></li><li class="toc-l3"><a href="#sec-4-12-计时器">4.12 计时器</a></li><li class="toc-l3"><a href="#sec-4-13-文件b4a-b4i-b4j">4.13 文件B4A, B4i, B4J</a></li><li class="toc-l3"><a href="#sec-4-14-列表">4.14 列表</a></li><li class="toc-l3"><a href="#sec-4-15-地图">4.15 地图</a></li><li class="toc-l3"><a href="#sec-6-代码片段">6 代码片段</a></li><li class="toc-l3"><a href="#sec-7-应避免的-代码异味-代码">7 应避免的&quot;代码异味&quot;代码</a></li></ul></li></ul>
   </aside>
 </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">
