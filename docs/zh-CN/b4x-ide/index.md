@@ -95,6 +95,90 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 
 常见项（按平台略有差异）：Add New/Existing Module、Build Configurations、Compile to Library (Alt+5)、Libraries Manager、B4J Build Standalone Package 等。
 
+#### 3.5.1 Build Configurations
+
+- **Debug**：调试版本，包含调试信息，输出路径通常为 `Bin/Debug`。
+- **Release**：发行版本，已压缩和优化，输出路径通常为 `Bin/Release`。
+- 自定义配置：可通过 `Configure` 创建自定义 Build Configurations，并设置不同的 Packager 属性。
+
+#### 3.5.2 Packager 属性（重要）
+
+Build Configurations 中的 `Packager` 标签页提供以下关键属性：
+
+- **ExeName**：可执行文件名称（B4J 默认为 `project.exe`）。
+- **IconFile**：图标文件路径（如 `..\Files\app.ico`）。
+- **IncludedModules**：包含的模块列表，用于控制哪些模块被打包。
+- **AdditionalModuleInfoString**：附加模块信息字符串，通常用于记录版权或其他元数据。
+
+> 示例：`PackagerProperty: ExeName = MyApp`、`PackagerProperty: IconFile = ..\\Files\\app.ico`。
+
+#### 3.5.3 Libraries Manager
+
+用于管理和浏览已安装的附加库。可查看库版本、来源和依赖关系。
+
+### 3.6 Tools（工具）菜单
+
+#### 3.6.1 IDE Options（IDE 选项）
+
+##### 3.6.1.1 Language（语言）
+
+在 `Tools > IDE Options > Language` 中选择界面显示语言（简体中文、English 等）。更改后需重启 IDE 生效。
+
+##### 3.6.1.2 Themes（主题）
+
+可选的视觉主题，控制 IDE 界面的颜色方案。目前主要有浅色和深色两种模式。
+
+##### 3.6.1.3 Font Picker（字体选择）
+
+自定义 IDE 编辑器的字体和大小。修改后将应用于所有打开的文档。
+
+##### 3.6.1.4 Auto Save（自动保存）
+
+启用后，IDE 每隔指定间隔自动保存打开的文件。默认间隔为 5 分钟，可在设置中自定义。
+
+##### 3.6.1.5 Auto Backup（自动备份）
+
+每次保存时自动创建备份文件，保留最近 N 个备份（默认 5 个）。备份文件存储在项目的 `.backup` 目录下。
+
+##### 3.6.1.6 Configure Process Timeout（配置进程超时）
+
+设置 IDE 等待后台进程（如编译、打包）的最大时间。若进程超时，IDE 会终止该操作并报错。默认值因平台而异。
+
+##### 3.6.1.7 Disable Implicit Auto Completion（禁用隐式自动完成）
+
+关闭编辑器中的隐式自动完成功能。即使未启用 `Auto Complete`（显式自动完成），某些键入行为仍可能受隐式完成影响。勾选此选项可完全禁用此类行为。
+
+#### 3.6.2 Take Screenshot（B4A）
+使用 `Tools > Take Screenshot` 可快速截取当前设备屏幕或模拟器画面，图片将保存在项目的 `Screenshots` 文件夹。
+
+#### 3.6.3 Create Video（B4A）
+记录编译过程或设备操作视频。可导出为 MP4 格式，便于制作教程或调试录像。
+
+#### 3.6.4 Clean Files Folder (unused files)
+清理项目中长时间未使用的文件。IDE 会扫描 `Additional Libraries` 文件夹，移除不再引用的库文件，释放磁盘空间。
+
+#### 3.6.5 Clean Project
+清理编译生成的缓存和中间文件（如 `.class`、`.jar`、`.exe` 等），确保下次编译从干净状态开始。
+
+#### 3.6.6 Configure Paths（配置路径）
+
+需要正确配置 javac、SDK、附加库等路径（按平台不同）。
+
+- **javac.exe**（B4A/B4i/B4J）：指向 JDK 的 javac 可执行文件路径。
+- **Additional Libraries（附加库）**：建议使用独立目录，按平台分类（`B4A`, `B4i`, `B4J`, `B4R`, `B4X`），避免 IDE 升级时覆盖。
+- **B4A**：配置 Android SDK 路径、`javac.exe` 位置和附加库文件夹。
+- **B4i**：配置 `javac.exe` 路径和 Keys 文件夹。
+- **B4J**：配置 `javac.exe` 路径和 Java 运行环境。
+- **B4R**：配置 Arduino IDE 路径和串口设置。
+
+#### 3.6.7 SDK Manager（B4A）
+
+打开 Android SDK 管理器，查看和管理已安装的 SDK 版本、平台和工具。可用于下载缺失的平台版本或更新现有 SDK。
+
+#### 3.6.8 Jetifier / AndroidX（B4A）
+
+自动将旧的 Android 支持库迁移到 AndroidX。勾选后 IDE 会在编译时自动转换，避免兼容性问题。
+
 #### 3.5.1 添加新模块
 
 可添加 Standard Class、Service、Code Module、B4XPage 等（按平台）。

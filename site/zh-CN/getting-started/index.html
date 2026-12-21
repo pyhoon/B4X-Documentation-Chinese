@@ -220,7 +220,51 @@
 <h3 id="sec-4-1-b4a-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-b4a-版本">#</a>4.1 B4A 版本</h3>
 <h3 id="sec-4-2-b4i-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-b4i-版本">#</a>4.2 B4i 版本</h3>
 <h3 id="sec-4-3-b4j-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-b4j-版本">#</a>4.3 B4J 版本</h3>
-<p>三个平台保持相似的界面与逻辑，体现 B4X 代码复用思路。</p>
+<p>B4J 版本的 SecondProgram 与 B4A/B4i 保持相似的逻辑，演示代码复用的思想。</p>
+<h4 id="sec-4-3-1-项目设置"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-1-项目设置">#</a>4.3.1 项目设置</h4>
+<ul>
+<li>创建新的 B4J 项目，保留默认结构。</li>
+<li>确保 <code>B4JMain</code> 模块已生成。</li>
+</ul>
+<h4 id="sec-4-3-2-设置窗体尺寸"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-2-设置窗体尺寸">#</a>4.3.2 设置窗体尺寸</h4>
+<p>在设计器中设置主窗体的宽度和高度（如 <code>800dip</code> × <code>600dip</code>）。</p>
+<h4 id="sec-4-3-3-创建布局"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-3-创建布局">#</a>4.3.3 创建布局</h4>
+<p>使用 Visual Designer 添加控件：</p>
+<ul>
+<li><code>Label1</code>：显示 “Enter the result:”</li>
+<li><code>EditText1</code>：用户输入结果的文本框</li>
+<li><code>Button1</code>：按钮，标签设为 “Check”</li>
+<li><code>Label2</code>：显示计算结果（GOOD RESULT / WRONG RESULT）</li>
+</ul>
+<h4 id="sec-4-3-4-编写代码"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-4-编写代码">#</a>4.3.4 编写代码</h4>
+<p>返回代码编辑区，输入以下模块代码：</p>
+<pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
+   <span class="tok-k">Private</span> EditText1 <span class="tok-k">As</span> <span class="tok-t">EditText</span>
+   <span class="tok-k">Private</span> Button1 <span class="tok-k">As</span> <span class="tok-t">Button</span>
+   <span class="tok-k">Private</span> Label1 <span class="tok-k">As</span> <span class="tok-t">Label</span>
+   <span class="tok-k">Private</span> Label2 <span class="tok-k">As</span> <span class="tok-t">Label</span>
+   <span class="tok-k">Private</span> Number1 <span class="tok-k">As</span> <span class="tok-t">Int</span>
+   <span class="tok-k">Private</span> Number2 <span class="tok-k">As</span> <span class="tok-t">Int</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Sub</span> <span class="tok-f">Activity_Create</span> (FirstTime <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
+   <span class="tok-t">Activity</span>.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"Main"</span>)
+   Number1 = <span class="tok-f">Rnd</span>(<span class="tok-n">1</span>, <span class="tok-n">9</span>) <span class="tok-c">' 生成 1 到 9 的随机数</span>
+   Number2 = <span class="tok-f">Rnd</span>(<span class="tok-n">1</span>, <span class="tok-n">9</span>)
+   Label1.Text = <span class="tok-s">"Enter the result:"</span>
+   Label2.Text = <span class="tok-s">""</span>
+<span class="tok-k">End Sub</span>
+
+<span class="tok-k">Private</span> <span class="tok-k">Sub</span> Button1_Click
+   <span class="tok-k">If</span> EditText1.Text = (Number1 + Number2) <span class="tok-k">Then</span>
+      Label2.Text = <span class="tok-s">"GOOD RESULT"</span>
+   <span class="tok-k">Else</span>
+      Label2.Text = <span class="tok-s">"WRONG RESULT"</span>
+   <span class="tok-k">End If</span>
+<span class="tok-k">End Sub</span></code></pre>
+<blockquote>
+<p>说明：控件名称需与布局文件（<code>Main</code>）中的名称一致。完整的逐步截图请参考本页附录截图。</p>
+</blockquote>
 <h2 id="sec-5-b4a-入门"><a aria-hidden="true" class="heading-anchor" href="#sec-5-b4a-入门">#</a>5 B4A 入门</h2>
 <h3 id="sec-5-1-安装-b4a-和-android-sdk"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-安装-b4a-和-android-sdk">#</a>5.1 安装 B4A 和 Android SDK</h3>
 <p>按官方安装文档安装 B4A 与 Android SDK（或所需工具链）。</p>
@@ -365,7 +409,19 @@
 <h3 id="sec-8-3-连接开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-8-3-连接开发板">#</a>8.3 连接开发板</h3>
 <p>用 USB 连接开发板后，系统会加载驱动并分配串口（COM 端口）。</p>
 <h3 id="sec-8-4-选择开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-选择开发板">#</a>8.4 选择开发板</h3>
-<p>在 B4R 中使用 Board Selector（开发板选择器）选择正确的板卡、串口（Serial Port）和波特率（Baud Rate）。若只连接了一块板，通常会自动识别。</p>
+<p>在 B4R 中使用 Board Selector（开发板选择器）选择正确的板卡、串口（Serial Port）和波特率（Baud Rate）。</p>
+<ul>
+<li><strong>板卡型号</strong>：选择与实际硬件相符的型号（如 Arduino UNO、Arduino Mega、ESP8266, 等）。</li>
+<li><strong>串口</strong>：
+<ul>
+<li>Windows：查看 <code>设备管理器</code> &gt; <code>端口</code> (COMxx)。</li>
+<li>macOS/Linux：使用 <code>ls /dev/tty.*</code> 查找设备路径（通常是 <code>/dev/tty.usbmodem*</code> 或 <code>/dev/ttyUSB*</code>）。</li>
+<li>若只连接了一块板，通常会自动识别并列出可选项。</li>
+</ul>
+</li>
+<li><strong>波特率</strong>：常用值为 <code>57600</code> 或 <code>115200</code>，取决于开发板类型和固件设置。</li>
+<li><strong>连接确认</strong>：选择无误后，点击 <code>OK</code>。B4R IDE 会尝试连接并显示连接状态；若失败，请检查驱动、USB 线和电源。</li>
+</ul>
 <h3 id="sec-8-5-arduino-uno-开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-arduino-uno-开发板">#</a>8.5 Arduino UNO 开发板</h3>
 <h4 id="sec-8-5-1-电源"><a aria-hidden="true" class="heading-anchor" href="#sec-8-5-1-电源">#</a>8.5.1 电源</h4>
 <p>可通过 USB 或外部电源供电（按板卡规格）。</p>

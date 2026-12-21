@@ -224,7 +224,58 @@ End Sub
 ### 4.2 B4i 版本
 ### 4.3 B4J 版本
 
-三个平台保持相似的界面与逻辑，体现 B4X 代码复用思路。
+B4J 版本的 SecondProgram 与 B4A/B4i 保持相似的逻辑，演示代码复用的思想。
+
+#### 4.3.1 项目设置
+
+- 创建新的 B4J 项目，保留默认结构。
+- 确保 `B4JMain` 模块已生成。
+
+#### 4.3.2 设置窗体尺寸
+
+在设计器中设置主窗体的宽度和高度（如 `800dip` × `600dip`）。
+
+#### 4.3.3 创建布局
+
+使用 Visual Designer 添加控件：
+
+- `Label1`：显示 “Enter the result:”
+- `EditText1`：用户输入结果的文本框
+- `Button1`：按钮，标签设为 “Check”
+- `Label2`：显示计算结果（GOOD RESULT / WRONG RESULT）
+
+#### 4.3.4 编写代码
+
+返回代码编辑区，输入以下模块代码：
+
+```b4x
+Sub Process_Globals
+   Private EditText1 As EditText
+   Private Button1 As Button
+   Private Label1 As Label
+   Private Label2 As Label
+   Private Number1 As Int
+   Private Number2 As Int
+End Sub
+
+Sub Activity_Create (FirstTime As Boolean)
+   Activity.LoadLayout("Main")
+   Number1 = Rnd(1, 9) ' 生成 1 到 9 的随机数
+   Number2 = Rnd(1, 9)
+   Label1.Text = "Enter the result:"
+   Label2.Text = ""
+End Sub
+
+Private Sub Button1_Click
+   If EditText1.Text = (Number1 + Number2) Then
+      Label2.Text = "GOOD RESULT"
+   Else
+      Label2.Text = "WRONG RESULT"
+   End If
+End Sub
+```
+
+> 说明：控件名称需与布局文件（`Main`）中的名称一致。完整的逐步截图请参考本页附录截图。
 
 ## 5 B4A 入门
 
@@ -433,7 +484,15 @@ B4R 需要 Arduino IDE（原文要求 2.2.1+，以官方最新说明为准）。
 
 ### 8.4 选择开发板
 
-在 B4R 中使用 Board Selector（开发板选择器）选择正确的板卡、串口（Serial Port）和波特率（Baud Rate）。若只连接了一块板，通常会自动识别。
+在 B4R 中使用 Board Selector（开发板选择器）选择正确的板卡、串口（Serial Port）和波特率（Baud Rate）。
+
+- **板卡型号**：选择与实际硬件相符的型号（如 Arduino UNO、Arduino Mega、ESP8266, 等）。
+- **串口**：
+  - Windows：查看 `设备管理器` > `端口` (COMxx)。
+  - macOS/Linux：使用 `ls /dev/tty.*` 查找设备路径（通常是 `/dev/tty.usbmodem*` 或 `/dev/ttyUSB*`）。
+  - 若只连接了一块板，通常会自动识别并列出可选项。
+- **波特率**：常用值为 `57600` 或 `115200`，取决于开发板类型和固件设置。
+- **连接确认**：选择无误后，点击 `OK`。B4R IDE 会尝试连接并显示连接状态；若失败，请检查驱动、USB 线和电源。
 
 ### 8.5 Arduino UNO 开发板
 

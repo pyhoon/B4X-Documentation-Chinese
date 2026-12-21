@@ -5941,16 +5941,16 @@ B4A，B4i，B4J 共享相同的语言，相同的概念和大部分相同的 API
 
 ![编码](images/fig-060.png)
 
+![编码](images/fig-061.png)
+
+![编码](images/fig-062.png)
+
+![编码](images/fig-063.png)
+
 当您使用 Excel 生成的 csv 文件以 ANSI 编码进行编码，但 B4X 使用 UTF-8 编码时，这会很有用。
 
 原始文件：
 
-![编码](images/fig-061.png)
-
 更改编码并使用另一个文件名保存文件。
 
-![编码](images/fig-062.png)
-
 当你重新加载此文件并检查编码时，你会看到以下内容：
-
-![编码](images/fig-063.png)
