@@ -27,6 +27,18 @@ B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R），B
 
 ![B4X 平台](images/img-001-000.png)
 
+![第 1 页截图](images/img-001-001.png)
+
+![第 1 页截图](images/img-001-002.png)
+
+![第 5 页截图](images/img-005-004.png)
+
+![第 5 页截图](images/img-005-005.png)
+
+![第 5 页截图](images/img-005-006.png)
+
+![第 5 页截图](images/img-005-007.png)
+
 ## 2 SQLite 数据库
 
 ### 2.1 一般信息
@@ -404,6 +416,8 @@ Wait For (SenderFilter) SQL_NonQueryComplete (Success As Boolean)
 Log("Success = " & Success)
 ```
 
+![第 32 页截图](images/img-032-008.png)
+
 ### 2.3 多表
 
 数据库可以包含多个表。示例（SQLiteLight4）使用 3 个表：`Stock`、`Products`、`Suppliers`。
@@ -443,6 +457,12 @@ SQL1.EndTransaction
 #### 2.5.1 引用 SQLite 库
 
 在 IDE 的 Libs（库）选项卡中勾选 SQL/SQLite 相关库（按平台而定）。
+
+![第 34 页截图](images/img-034-009.png)
+
+![第 34 页截图](images/img-034-010.png)
+
+![第 34 页截图](images/img-034-011.png)
 
 #### 2.5.2 声明 SQLite
 
@@ -500,9 +520,23 @@ Sub DeleteEntry(ID As Int)
 End Sub
 ```
 
+![第 38 页截图](images/img-038-012.png)
+
+![第 38 页截图](images/img-038-013.png)
+
+![第 38 页截图](images/img-038-014.png)
+
 ### 2.7 第二个简单示例：SQLiteLight2
 
 在 SQLiteLight1 基础上增加界面展示（如表格显示、筛选、选中行编辑等）。核心数据库逻辑仍然是 SQL 查询 + `ResultSet` 读取。
+
+![第 45 页截图](images/img-045-016.png)
+
+![第 46 页截图](images/img-046-018.png)
+
+![第 51 页截图](images/img-051-023.png)
+
+![第 51 页截图](images/img-051-022.png)
 
 ### 2.8 第三个简单示例：SQLiteLight3
 
@@ -512,9 +546,15 @@ End Sub
 
 更完整的示例，包含更多实际操作场景（示例项目见源码）。
 
+![第 55 页截图](images/img-055-024.png)
+
 ### 2.10 SQLite Viewer
 
 SQLite Viewer 是一个 B4J 工具程序，可用于查看/调试 SQLite 数据库（表、数据、结构）。当数据库行为异常时，可用它检查实际内容。
+
+![第 56 页截图](images/img-056-026.png)
+
+![第 56 页截图](images/img-056-025.png)
 
 ## 3 DBUtils 版本 2
 
@@ -555,55 +595,12 @@ DBUtils.InsertMaps(SQL1, "persons", Array(m))
 
 DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作。不同平台代码差异较小，主要是数据库路径与 UI 控件差异；数据库逻辑可复用。
 
-## 附录：原文截图（按页补充）
-以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
-
-### 第 1 页
-![第 1 页截图](images/img-001-001.png)
-![第 1 页截图](images/img-001-002.png)
-
-### 第 5 页
-![第 5 页截图](images/img-005-004.png)
-![第 5 页截图](images/img-005-005.png)
-![第 5 页截图](images/img-005-006.png)
-![第 5 页截图](images/img-005-007.png)
-
-### 第 32 页
-![第 32 页截图](images/img-032-008.png)
-
-### 第 34 页
-![第 34 页截图](images/img-034-009.png)
-![第 34 页截图](images/img-034-010.png)
-![第 34 页截图](images/img-034-011.png)
-
-### 第 38 页
-![第 38 页截图](images/img-038-012.png)
-![第 38 页截图](images/img-038-013.png)
-![第 38 页截图](images/img-038-014.png)
-
-### 第 45 页
-![第 45 页截图](images/img-045-016.png)
-
-### 第 46 页
-![第 46 页截图](images/img-046-018.png)
-
-### 第 51 页
-![第 51 页截图](images/img-051-022.png)
-![第 51 页截图](images/img-051-023.png)
-
-### 第 55 页
-![第 55 页截图](images/img-055-024.png)
-
-### 第 56 页
-![第 56 页截图](images/img-056-025.png)
-![第 56 页截图](images/img-056-026.png)
-
-### 第 57 页
 ![第 57 页截图](images/img-057-027.png)
+
 ![第 57 页截图](images/img-057-028.png)
 
-### 第 65 页
-![第 65 页截图](images/img-065-030.png)
-![第 65 页截图](images/img-065-031.png)
 ![第 65 页截图](images/img-065-032.png)
 
+![第 65 页截图](images/img-065-030.png)
+
+![第 65 页截图](images/img-065-031.png)

@@ -88,6 +88,12 @@
 <h2 id="sec-1-b4x-平台"><a aria-hidden="true" class="heading-anchor" href="#sec-1-b4x-平台">#</a>1 B4X 平台</h2>
 <p>B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R），B4XPages 可用于跨平台项目。</p>
 <p><img alt="B4X 平台" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-001.png"/></p>
+<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-002.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-004.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-005.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-006.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-007.png"/></p>
 <h2 id="sec-2-sqlite-数据库"><a aria-hidden="true" class="heading-anchor" href="#sec-2-sqlite-数据库">#</a>2 SQLite 数据库</h2>
 <h3 id="sec-2-1-一般信息"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-一般信息">#</a>2.1 一般信息</h3>
 <p>本指南介绍在 B4X 语言（B4A、B4i、B4J）中使用 SQLite 数据库。</p>
@@ -294,6 +300,7 @@ SQL1.EndTransaction</code></pre>
 <span class="tok-k">Dim</span> SenderFilter <span class="tok-k">As</span> <span class="tok-t">Object</span> = SQL1.<span class="tok-f">ExecNonQueryBatch</span>(<span class="tok-s">"SQL"</span>)
 <span class="tok-k">Wait For</span> (SenderFilter) <span class="tok-f">SQL_NonQueryComplete</span> (Success <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
 <span class="tok-f">Log</span>(<span class="tok-s">"Success = "</span> &amp; Success)</code></pre>
+<p><img alt="第 32 页截图" decoding="async" loading="lazy" src="images/img-032-008.png"/></p>
 <h3 id="sec-2-3-多表"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-多表">#</a>2.3 多表</h3>
 <p>数据库可以包含多个表。示例（SQLiteLight4）使用 3 个表：<code>Stock</code>、<code>Products</code>、<code>Suppliers</code>。</p>
 <pre class="code-pre"><code class="language-b4x">Query = <span class="tok-s">"SELECT Stock.Number, Products.Name AS Product, Suppliers.Name AS Supplier, "</span> &amp; _
@@ -322,6 +329,9 @@ SQL1.EndTransaction</code></pre>
 <h3 id="sec-2-5-第一步"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-第一步">#</a>2.5 第一步</h3>
 <h4 id="sec-2-5-1-引用-sqlite-库"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-1-引用-sqlite-库">#</a>2.5.1 引用 SQLite 库</h4>
 <p>在 IDE 的 Libs（库）选项卡中勾选 SQL/SQLite 相关库（按平台而定）。</p>
+<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-009.png"/></p>
+<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-010.png"/></p>
+<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-011.png"/></p>
 <h4 id="sec-2-5-2-声明-sqlite"><a aria-hidden="true" class="heading-anchor" href="#sec-2-5-2-声明-sqlite">#</a>2.5.2 声明 SQLite</h4>
 <p>建议在公共位置声明：</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -361,14 +371,24 @@ SQL1.<span class="tok-f">Initialize</span>(SQLDataBasePath, SQLDataBaseName, <sp
 <span class="tok-k">Sub</span> <span class="tok-f">DeleteEntry</span>(ID <span class="tok-k">As</span> <span class="tok-t">Int</span>)
     SQL1.<span class="tok-f">ExecNonQuery2</span>(<span class="tok-s">"DELETE FROM persons WHERE ID = ?"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(ID))
 <span class="tok-k">End Sub</span></code></pre>
+<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-012.png"/></p>
+<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-013.png"/></p>
+<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-014.png"/></p>
 <h3 id="sec-2-7-第二个简单示例-sqlitelight2"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-第二个简单示例-sqlitelight2">#</a>2.7 第二个简单示例：SQLiteLight2</h3>
 <p>在 SQLiteLight1 基础上增加界面展示（如表格显示、筛选、选中行编辑等）。核心数据库逻辑仍然是 SQL 查询 + <code>ResultSet</code> 读取。</p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-016.png"/></p>
+<p><img alt="第 46 页截图" decoding="async" loading="lazy" src="images/img-046-018.png"/></p>
+<p><img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-023.png"/></p>
+<p><img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-022.png"/></p>
 <h3 id="sec-2-8-第三个简单示例-sqlitelight3"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-第三个简单示例-sqlitelight3">#</a>2.8 第三个简单示例：SQLiteLight3</h3>
 <p>进一步完善界面与数据库操作流程（示例项目见源码）。</p>
 <h3 id="sec-2-9-第四个示例-sqlitelight4"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-第四个示例-sqlitelight4">#</a>2.9 第四个示例：SQLiteLight4</h3>
 <p>更完整的示例，包含更多实际操作场景（示例项目见源码）。</p>
+<p><img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-024.png"/></p>
 <h3 id="sec-2-10-sqlite-viewer"><a aria-hidden="true" class="heading-anchor" href="#sec-2-10-sqlite-viewer">#</a>2.10 SQLite Viewer</h3>
 <p>SQLite Viewer 是一个 B4J 工具程序，可用于查看/调试 SQLite 数据库（表、数据、结构）。当数据库行为异常时，可用它检查实际内容。</p>
+<p><img alt="第 56 页截图" decoding="async" loading="lazy" src="images/img-056-026.png"/></p>
+<p><img alt="第 56 页截图" decoding="async" loading="lazy" src="images/img-056-025.png"/></p>
 <h2 id="sec-3-dbutils-版本-2"><a aria-hidden="true" class="heading-anchor" href="#sec-3-dbutils-版本-2">#</a>3 DBUtils 版本 2</h2>
 <p>DBUtils 是一个代码模块（非库），封装了常见 SQLite 操作，减少重复代码。它有 B4A/B4i/B4J 版本，接口基本一致。</p>
 <h3 id="sec-3-1-dbutils-函数-常用"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-dbutils-函数-常用">#</a>3.1 DBUtils 函数（常用）</h3>
@@ -400,45 +420,11 @@ SQL1.<span class="tok-f">Initialize</span>(SQLDataBasePath, SQLDataBaseName, <sp
 DBUtils.<span class="tok-f">InsertMaps</span>(SQL1, <span class="tok-s">"persons"</span>, <span class="tok-t">Array</span>(m))</code></pre>
 <h3 id="sec-3-2-dbutilsdemo-示例-b4xpages-项目"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-dbutilsdemo-示例-b4xpages-项目">#</a>3.2 DBUtilsDemo 示例（B4XPages 项目）</h3>
 <p>DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作。不同平台代码差异较小，主要是数据库路径与 UI 控件差异；数据库逻辑可复用。</p>
-<h2 id="附录-原文截图-按页补充"><a aria-hidden="true" class="heading-anchor" href="#附录-原文截图-按页补充">#</a>附录：原文截图（按页补充）</h2>
-<p>以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。</p>
-<h3 id="第-1-页"><a aria-hidden="true" class="heading-anchor" href="#第-1-页">#</a>第 1 页</h3>
-<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-001.png"/>
-<img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-002.png"/></p>
-<h3 id="第-5-页"><a aria-hidden="true" class="heading-anchor" href="#第-5-页">#</a>第 5 页</h3>
-<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-004.png"/>
-<img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-005.png"/>
-<img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-006.png"/>
-<img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-007.png"/></p>
-<h3 id="第-32-页"><a aria-hidden="true" class="heading-anchor" href="#第-32-页">#</a>第 32 页</h3>
-<p><img alt="第 32 页截图" decoding="async" loading="lazy" src="images/img-032-008.png"/></p>
-<h3 id="第-34-页"><a aria-hidden="true" class="heading-anchor" href="#第-34-页">#</a>第 34 页</h3>
-<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-009.png"/>
-<img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-010.png"/>
-<img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-011.png"/></p>
-<h3 id="第-38-页"><a aria-hidden="true" class="heading-anchor" href="#第-38-页">#</a>第 38 页</h3>
-<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-012.png"/>
-<img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-013.png"/>
-<img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-014.png"/></p>
-<h3 id="第-45-页"><a aria-hidden="true" class="heading-anchor" href="#第-45-页">#</a>第 45 页</h3>
-<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-016.png"/></p>
-<h3 id="第-46-页"><a aria-hidden="true" class="heading-anchor" href="#第-46-页">#</a>第 46 页</h3>
-<p><img alt="第 46 页截图" decoding="async" loading="lazy" src="images/img-046-018.png"/></p>
-<h3 id="第-51-页"><a aria-hidden="true" class="heading-anchor" href="#第-51-页">#</a>第 51 页</h3>
-<p><img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-022.png"/>
-<img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-023.png"/></p>
-<h3 id="第-55-页"><a aria-hidden="true" class="heading-anchor" href="#第-55-页">#</a>第 55 页</h3>
-<p><img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-024.png"/></p>
-<h3 id="第-56-页"><a aria-hidden="true" class="heading-anchor" href="#第-56-页">#</a>第 56 页</h3>
-<p><img alt="第 56 页截图" decoding="async" loading="lazy" src="images/img-056-025.png"/>
-<img alt="第 56 页截图" decoding="async" loading="lazy" src="images/img-056-026.png"/></p>
-<h3 id="第-57-页"><a aria-hidden="true" class="heading-anchor" href="#第-57-页">#</a>第 57 页</h3>
-<p><img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-027.png"/>
-<img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-028.png"/></p>
-<h3 id="第-65-页"><a aria-hidden="true" class="heading-anchor" href="#第-65-页">#</a>第 65 页</h3>
-<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-030.png"/>
-<img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-031.png"/>
-<img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-032.png"/></p>
+<p><img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-027.png"/></p>
+<p><img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-028.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-032.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-030.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-031.png"/></p>
 
       </article>
     <footer class="page-footer">
@@ -460,7 +446,7 @@ DBUtils.<span class="tok-f">InsertMaps</span>(SQL1, <span class="tok-s">"persons
       
   <aside class="toc" id="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-sqlite-数据库">2 SQLite 数据库</a><ul><li class="toc-l3"><a href="#sec-2-1-一般信息">2.1 一般信息</a></li><li class="toc-l3"><a href="#sec-2-2-sqlite-数据库基础">2.2 SQLite 数据库基础</a></li><li class="toc-l3"><a href="#sec-2-3-多表">2.3 多表</a></li><li class="toc-l3"><a href="#sec-2-4-事务速度">2.4 事务速度</a></li><li class="toc-l3"><a href="#sec-2-5-第一步">2.5 第一步</a></li><li class="toc-l3"><a href="#sec-2-6-第一个简单示例-sqlitelight1">2.6 第一个简单示例：SQLiteLight1</a></li><li class="toc-l3"><a href="#sec-2-7-第二个简单示例-sqlitelight2">2.7 第二个简单示例：SQLiteLight2</a></li><li class="toc-l3"><a href="#sec-2-8-第三个简单示例-sqlitelight3">2.8 第三个简单示例：SQLiteLight3</a></li><li class="toc-l3"><a href="#sec-2-9-第四个示例-sqlitelight4">2.9 第四个示例：SQLiteLight4</a></li><li class="toc-l3"><a href="#sec-2-10-sqlite-viewer">2.10 SQLite Viewer</a></li></ul></li><li class="toc-l2"><a href="#sec-3-dbutils-版本-2">3 DBUtils 版本 2</a><ul><li class="toc-l3"><a href="#sec-3-1-dbutils-函数-常用">3.1 DBUtils 函数（常用）</a></li><li class="toc-l3"><a href="#sec-3-2-dbutilsdemo-示例-b4xpages-项目">3.2 DBUtilsDemo 示例（B4XPages 项目）</a></li></ul></li><li class="toc-l2"><a href="#附录-原文截图-按页补充">附录：原文截图（按页补充）</a><ul><li class="toc-l3"><a href="#第-1-页">第 1 页</a></li><li class="toc-l3"><a href="#第-5-页">第 5 页</a></li><li class="toc-l3"><a href="#第-32-页">第 32 页</a></li><li class="toc-l3"><a href="#第-34-页">第 34 页</a></li><li class="toc-l3"><a href="#第-38-页">第 38 页</a></li><li class="toc-l3"><a href="#第-45-页">第 45 页</a></li><li class="toc-l3"><a href="#第-46-页">第 46 页</a></li><li class="toc-l3"><a href="#第-51-页">第 51 页</a></li><li class="toc-l3"><a href="#第-55-页">第 55 页</a></li><li class="toc-l3"><a href="#第-56-页">第 56 页</a></li><li class="toc-l3"><a href="#第-57-页">第 57 页</a></li><li class="toc-l3"><a href="#第-65-页">第 65 页</a></li></ul></li></ul>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-sqlite-数据库">2 SQLite 数据库</a><ul><li class="toc-l3"><a href="#sec-2-1-一般信息">2.1 一般信息</a></li><li class="toc-l3"><a href="#sec-2-2-sqlite-数据库基础">2.2 SQLite 数据库基础</a></li><li class="toc-l3"><a href="#sec-2-3-多表">2.3 多表</a></li><li class="toc-l3"><a href="#sec-2-4-事务速度">2.4 事务速度</a></li><li class="toc-l3"><a href="#sec-2-5-第一步">2.5 第一步</a></li><li class="toc-l3"><a href="#sec-2-6-第一个简单示例-sqlitelight1">2.6 第一个简单示例：SQLiteLight1</a></li><li class="toc-l3"><a href="#sec-2-7-第二个简单示例-sqlitelight2">2.7 第二个简单示例：SQLiteLight2</a></li><li class="toc-l3"><a href="#sec-2-8-第三个简单示例-sqlitelight3">2.8 第三个简单示例：SQLiteLight3</a></li><li class="toc-l3"><a href="#sec-2-9-第四个示例-sqlitelight4">2.9 第四个示例：SQLiteLight4</a></li><li class="toc-l3"><a href="#sec-2-10-sqlite-viewer">2.10 SQLite Viewer</a></li></ul></li><li class="toc-l2"><a href="#sec-3-dbutils-版本-2">3 DBUtils 版本 2</a><ul><li class="toc-l3"><a href="#sec-3-1-dbutils-函数-常用">3.1 DBUtils 函数（常用）</a></li><li class="toc-l3"><a href="#sec-3-2-dbutilsdemo-示例-b4xpages-项目">3.2 DBUtilsDemo 示例（B4XPages 项目）</a></li></ul></li></ul>
   </aside>
   </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">

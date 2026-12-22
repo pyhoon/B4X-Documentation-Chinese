@@ -102,6 +102,8 @@
 <li>Arduino UNO 官方信息：<a href="https://www.arduino.cc/en/Main/ArduinoBoardUno" rel="noopener" target="_blank">https://www.arduino.cc/en/Main/ArduinoBoardUno</a></li>
 <li>Arduino 语言参考：<a href="https://www.arduino.cc/reference/en/" rel="noopener" target="_blank">https://www.arduino.cc/reference/en/</a></li>
 </ul>
+<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<p><img alt="第 79 页截图" decoding="async" loading="lazy" src="images/img-079-070.png"/></p>
 <h2 id="sec-2-arduino-uno-开发板"><a aria-hidden="true" class="heading-anchor" href="#sec-2-arduino-uno-开发板">#</a>2 Arduino UNO 开发板</h2>
 <p>本章介绍 Arduino UNO 的基本功能。</p>
 <h3 id="sec-2-1-电源"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-电源">#</a>2.1 电源</h3>
@@ -138,6 +140,15 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    // C code
 }
 #end if</code></pre>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-002.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-004.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-006.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-007.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-009.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-011.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-013.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-017.png"/></p>
+<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-015.png"/></p>
 <h2 id="sec-3-b4r-与-b4a-b4j-b4i-的差异"><a aria-hidden="true" class="heading-anchor" href="#sec-3-b4r-与-b4a-b4j-b4i-的差异">#</a>3 B4R 与 B4A/B4J/B4i 的差异</h2>
 <h3 id="sec-3-1-无用户界面"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-无用户界面">#</a>3.1 无用户界面</h3>
 <p>B4R 程序运行在微控制器上，通常没有屏幕 UI。</p>
@@ -179,7 +190,9 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <h3 id="sec-3-10-变量类型"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-变量类型">#</a>3.10 变量类型</h3>
 <p>B4R 常用类型包括 <code>Byte</code>、<code>Int</code>、<code>UInt</code>、<code>ULong</code>、<code>Double</code>、<code>Boolean</code>、<code>Pin</code> 等。</p>
 <h4 id="sec-3-10-1-数组变量"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-1-数组变量">#</a>3.10.1 数组变量</h4>
+<p><img alt="第 23 页截图" decoding="async" loading="lazy" src="images/img-023-019.png"/></p>
 <h4 id="sec-3-10-2-对象数组"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-2-对象数组">#</a>3.10.2 对象数组</h4>
+<p><img alt="第 24 页截图" decoding="async" loading="lazy" src="images/img-024-020.png"/></p>
 <h4 id="sec-3-10-3-type-变量"><a aria-hidden="true" class="heading-anchor" href="#sec-3-10-3-type-变量">#</a>3.10.3 Type 变量</h4>
 <h3 id="sec-3-11-类型转换-casting"><a aria-hidden="true" class="heading-anchor" href="#sec-3-11-类型转换-casting">#</a>3.11 类型转换（Casting）</h3>
 <p>在 B4R 中经常需要显式类型转换以避免溢出或类型不匹配。</p>
@@ -188,6 +201,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <p>使用按钮控制 Arduino UNO 板载 LED（Pin 13）。按钮接 A5，使用内部上拉。</p>
 <h4 id="sec-4-1-1-接线图"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-1-接线图">#</a>4.1.1 接线图</h4>
 <p>见本页附录截图/原书示意图（按钮一端接 GND，另一端接 A5）。</p>
+<p><img alt="第 28 页截图" decoding="async" loading="lazy" src="images/img-028-021.png"/></p>
 <h4 id="sec-4-1-2-代码"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-2-代码">#</a>4.1.2 代码</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
    <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
@@ -211,8 +225,10 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    <span class="tok-c">'state will be False when the button is clicked because of the PULLUP mode.</span>
    pinLED13.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">Not</span>(State))
 <span class="tok-k">End Sub</span></code></pre>
+<p><img alt="第 29 页截图" decoding="async" loading="lazy" src="images/img-029-022.png"/></p>
 <h3 id="sec-4-2-ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-ledgreen-b4r">#</a>4.2 LedGreen.b4r</h3>
 <p>在 Button 示例基础上增加外接绿色 LED。LED 阳极接数字引脚（示例为 7），阴极经 220Ω 电阻接 GND；按钮仍使用上拉输入。</p>
+<p><img alt="第 30 页截图" decoding="async" loading="lazy" src="images/img-030-023.png"/></p>
 <h3 id="sec-4-3-ledgreennoswitchbounce-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-ledgreennoswitchbounce-b4r">#</a>4.3 LedGreenNoSwitchBounce.b4r</h3>
 <p>机械按键会产生抖动（bouncing）。可通过时间窗口过滤抖动：</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -242,6 +258,8 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
       <span class="tok-k">End If</span>
    <span class="tok-k">End If</span>
 <span class="tok-k">End Sub</span></code></pre>
+<p><img alt="第 32 页截图" decoding="async" loading="lazy" src="images/img-032-024.png"/></p>
+<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-025.png"/></p>
 <h2 id="sec-5-更高级的-arduino-uno-程序"><a aria-hidden="true" class="heading-anchor" href="#sec-5-更高级的-arduino-uno-程序">#</a>5 更高级的 Arduino UNO 程序</h2>
 <p>本章包含多个硬件示例项目：</p>
 <h3 id="sec-5-1-trafficlight-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-trafficlight-b4r">#</a>5.1 TrafficLight.b4r</h3>
@@ -286,6 +304,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    TimerYellow.Enabled = <span class="tok-k">False</span>
 <span class="tok-k">End Sub</span></code></pre>
 <p>按钮按下后启停交通灯定时器；黄灯由 <code>TimerYellow</code> 控制短暂亮起后切换到红灯。</p>
+<p><img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-026.png"/></p>
 <h3 id="sec-5-2-lightdimmer-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-lightdimmer-b4r">#</a>5.2 LightDimmer.b4r</h3>
 <p>用按钮开关调光状态，用电位器读取模拟值并通过 PWM 调节 LED 亮度。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -311,6 +330,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    pinLedBlue.<span class="tok-f">AnalogWrite</span>(Value / <span class="tok-n">4</span>) <span class="tok-c">' 0..1023 -&gt; 0..255</span>
 <span class="tok-k">End Sub</span></code></pre>
 <p>说明：模拟输入最大 1023（10 位），模拟输出（PWM）最大 255（8 位），因此需要除以 4。</p>
+<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-027.png"/></p>
 <h3 id="sec-5-3-dcmotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-dcmotor-b4r">#</a>5.3 DCMotor.b4r</h3>
 <p>基于 LightDimmer 思路：按钮开关电机，电位器通过 PWM 调速。电机由 9V 电池供电，MOSFET（如 IRF520）作为开关，二极管（如 1N4007）保护。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -336,6 +356,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    pinMotor.<span class="tok-f">AnalogWrite</span>(Value / <span class="tok-n">4</span>)
 <span class="tok-k">End Sub</span></code></pre>
 <p>注意：Arduino GND 与外部电源 GND 必须共地。</p>
+<p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-028.png"/></p>
 <h3 id="sec-5-4-dcmotorhbridge-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-dcmotorhbridge-b4r">#</a>5.4 DCMotorHBridge.b4r</h3>
 <p>使用 H 桥（L293D）控制直流电机方向与速度：</p>
 <ul>
@@ -359,6 +380,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    <span class="tok-k">Private</span> pinSwitchMotorONOFF, pinSwitchMotorDirection, pinMotorSpeed, pinMotorControl1, pinMotorControl2, pinPot <span class="tok-k">As</span> Pin
 <span class="tok-k">End Sub</span></code></pre>
 <p>方向控制逻辑：两控制脚一个 HIGH 一个 LOW；同为 LOW/HIGH 时停止（按 L293D 逻辑）。</p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-029.png"/></p>
 <h3 id="sec-5-5-servomotor-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-5-servomotor-b4r">#</a>5.5 ServoMotor.b4r</h3>
 <p>使用电位器控制舵机角度（示例中将模拟输入映射到较稳定的 PWM 范围）。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -378,6 +400,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    pinMotor.<span class="tok-f">AnalogWrite</span>(Angle)
 <span class="tok-k">End Sub</span></code></pre>
 <p>说明：原书指出不同舵机有效范围可能不同，示例中 40..225 比 0..180/0..255 更稳定。</p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-030.png"/></p>
 <h3 id="sec-5-6-pulsewidthmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-6-pulsewidthmodulation-b4r">#</a>5.6 PulseWidthModulation.b4r</h3>
 <p>脉宽调制（PWM 原理演示）：周期固定，脉宽随电位器变化。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -415,6 +438,10 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">EndPulse</span>(Tag <span class="tok-k">As</span> <span class="tok-t">Byte</span>)
    pinLED.<span class="tok-f">DigitalWrite</span>(<span class="tok-k">False</span>)
 <span class="tok-k">End Sub</span></code></pre>
+<p><img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-031.png"/></p>
+<p><img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-037.png"/></p>
+<p><img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-033.png"/></p>
+<p><img alt="第 52 页截图" decoding="async" loading="lazy" src="images/img-052-039.png"/></p>
 <h3 id="sec-5-7-pulseperiodmodulation-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-7-pulseperiodmodulation-b4r">#</a>5.7 PulsePeriodModulation.b4r</h3>
 <p>脉冲周期调制：脉宽固定，周期随电位器变化（可用于低速电机控制）。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -428,6 +455,10 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    <span class="tok-k">Private</span> BounceDelay = <span class="tok-n">10</span> <span class="tok-k">As</span> ULong
 <span class="tok-k">End Sub</span></code></pre>
 <p>核心思路：在 <code>NextPulse</code> 中用 <code>MapRange</code> 计算 <code>PulsePeriod</code>，点亮 LED 后用 <code>CallSubPlus("EndPulse", PulseWidth, 0)</code> 关灯，并用 <code>CallSubPlus("NextPulse", PulsePeriod, 0)</code> 安排下一次脉冲。</p>
+<p><img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-040.png"/></p>
+<p><img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-044.png"/></p>
+<p><img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-042.png"/></p>
+<p><img alt="第 56 页截图" decoding="async" loading="lazy" src="images/img-056-048.png"/></p>
 <h3 id="sec-5-8-dcmotor-slow-motion"><a aria-hidden="true" class="heading-anchor" href="#sec-5-8-dcmotor-slow-motion">#</a>5.8 DCMotor slow motion</h3>
 <p>结合 DCMotorHBridge 与 PulsePeriodModulation：按钮控制开关/方向，电位器通过脉冲周期调制实现极慢速运动。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -440,6 +471,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    <span class="tok-k">Private</span> pinSwitchMotorONOFF, pinSwitchMotorDirection, pinMotorSpeed, pinMotorControl1, pinMotorControl2, pinPot <span class="tok-k">As</span> Pin
 <span class="tok-k">End Sub</span></code></pre>
 <p>核心差异：用 <code>NextPulse</code> / <code>EndPulse</code>（<code>CallSubPlus</code>）替代固定定时器调速，适合慢速场景。</p>
+<p><img alt="第 59 页截图" decoding="async" loading="lazy" src="images/img-059-049.png"/></p>
 <h3 id="sec-5-9-lcddisplay-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-9-lcddisplay-b4r">#</a>5.9 LCDDisplay.b4r</h3>
 <p>在 TrafficLight 基础上增加 LCD 显示状态（使用 <code>rLiquidCrystal</code>）。</p>
 <p>常用方法：</p>
@@ -454,6 +486,13 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <li>D4~D7 -&gt; D5/D4/D3/D2</li>
 <li>Vo 接电位器滑动端调对比度</li>
 </ul>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-050.png"/></p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-051.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-052.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-053.png"/></p>
+<p><img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-054.png"/></p>
+<p><img alt="第 67 页截图" decoding="async" loading="lazy" src="images/img-067-055.png"/></p>
+<p><img alt="第 67 页截图" decoding="async" loading="lazy" src="images/img-067-056.png"/></p>
 <h3 id="sec-5-10-pulsewidthmeter"><a aria-hidden="true" class="heading-anchor" href="#sec-5-10-pulsewidthmeter">#</a>5.10 PulseWidthMeter</h3>
 <p>复用 LCDDisplay 电路测量按钮按下时长（毫秒）并显示在 LCD 上。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">pinButton_StateChanged</span> (State <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
@@ -467,6 +506,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
       lcdDisplay.<span class="tok-f">Write</span>(PulseWidth)
    <span class="tok-k">End If</span>
 <span class="tok-k">End Sub</span></code></pre>
+<p><img alt="第 69 页截图" decoding="async" loading="lazy" src="images/img-069-057.png"/></p>
 <h3 id="sec-5-11-objectarrays-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-5-11-objectarrays-b4r">#</a>5.11 ObjectArrays.b4r</h3>
 <p>使用对象数组管理多个按钮和 LED。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Public</span> NbLEDs = <span class="tok-n">4</span> <span class="tok-k">As</span> <span class="tok-t">Int</span>
@@ -482,6 +522,9 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    <span class="tok-f">pinLEDs</span>(i).<span class="tok-f">Initialize</span>(i + <span class="tok-n">7</span>, <span class="tok-f">pinLEDs</span>(i).MODE_OUTPUT)
 <span class="tok-k">Next</span></code></pre>
 <p>注意：B4R 中数组维度必须是数字字面量，不能用变量。</p>
+<p><img alt="第 71 页截图" decoding="async" loading="lazy" src="images/img-071-058.png"/></p>
+<p><img alt="第 72 页截图" decoding="async" loading="lazy" src="images/img-072-059.png"/></p>
+<p><img alt="第 79 页截图" decoding="async" loading="lazy" src="images/img-079-064.png"/></p>
 <h2 id="sec-6-hc-05-蓝牙"><a aria-hidden="true" class="heading-anchor" href="#sec-6-hc-05-蓝牙">#</a>6 HC-05 蓝牙</h2>
 <p>HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。项目通常包含两部分：B4R（Arduino 端）和 B4A（Android 端）。</p>
 <h3 id="sec-6-1-hc05ledonoff-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-hc05ledonoff-b4r">#</a>6.1 HC05LedOnOff.b4r</h3>
@@ -496,6 +539,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <blockquote>
 <p>注意：HC-05 RX 侧是 3.3V 逻辑，Arduino TX 的 5V 需分压。</p>
 </blockquote>
+<p><img alt="第 79 页截图" decoding="async" loading="lazy" src="images/img-079-076.png"/></p>
 <h4 id="sec-6-1-2-b4r-代码-arduino-uno"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-2-b4r-代码-arduino-uno">#</a>6.1.2 B4R 代码（Arduino UNO）</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
    <span class="tok-k">Public</span> Serial1 <span class="tok-k">As</span> Serial
@@ -541,8 +585,13 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    <span class="tok-k">If</span> Checked = <span class="tok-k">True</span> <span class="tok-k">Then</span> b = <span class="tok-n">1</span> <span class="tok-k">Else</span> b = <span class="tok-n">0</span>
    <span class="tok-k">CallSub2</span>(<span class="tok-t">Starter</span>, <span class="tok-s">"SendMessage"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Byte</span>(b))
 <span class="tok-k">End Sub</span></code></pre>
+<p><img alt="第 78 页截图" decoding="async" loading="lazy" src="images/img-078-062.png"/></p>
+<p><img alt="第 78 页截图" decoding="async" loading="lazy" src="images/img-078-063.png"/></p>
+<p><img alt="第 78 页截图" decoding="async" loading="lazy" src="images/img-078-061.png"/></p>
 <h3 id="sec-6-2-hc05lightdimmer"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-hc05lightdimmer">#</a>6.2 HC05LightDimmer</h3>
 <p>在 LED 开关基础上增加 PWM 调光控制（通过蓝牙发送亮度值）。</p>
+<p><img alt="第 83 页截图" decoding="async" loading="lazy" src="images/img-083-077.png"/></p>
+<p><img alt="第 84 页截图" decoding="async" loading="lazy" src="images/img-084-078.png"/></p>
 <h3 id="sec-6-3-hc05datalogger-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-6-3-hc05datalogger-b4r">#</a>6.3 HC05DataLogger.b4r</h3>
 <p>通过蓝牙将 Arduino 端电位器数据发送到 Android 端（示例每 100ms 发送一次）。</p>
 <h4 id="b4r-端"><a aria-hidden="true" class="heading-anchor" href="#b4r-端">#</a>B4R 端</h4>
@@ -588,6 +637,8 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
    <span class="tok-k">CallSub2</span>(<span class="tok-t">Starter</span>, <span class="tok-s">"SendMessage"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Byte</span>(b))
 <span class="tok-k">End Sub</span></code></pre>
 <p>Android 端接收 Arduino 发送的数值字符串，换算为电压并绘制曲线。</p>
+<p><img alt="第 86 页截图" decoding="async" loading="lazy" src="images/img-086-079.png"/></p>
+<p><img alt="第 87 页截图" decoding="async" loading="lazy" src="images/img-087-080.png"/></p>
 <h3 id="sec-6-4-hc-05-dcmotor"><a aria-hidden="true" class="heading-anchor" href="#sec-6-4-hc-05-dcmotor">#</a>6.4 HC-05 DCMotor</h3>
 <p>通过 Android（B4A）经 HC-05 控制直流电机（L293D）：开关、方向、速度。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -630,6 +681,10 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <span class="tok-k">End Sub</span></code></pre>
 <p>B4A 端发送示例：</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">CallSub2</span>(<span class="tok-t">Starter</span>, <span class="tok-s">"SendMessage"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Byte</span>(MsgMotorOnOff, b))</code></pre>
+<p><img alt="第 77 页截图" decoding="async" loading="lazy" src="images/img-077-060.png"/></p>
+<p><img alt="第 91 页截图" decoding="async" loading="lazy" src="images/img-091-082.png"/></p>
+<p><img alt="第 91 页截图" decoding="async" loading="lazy" src="images/img-091-081.png"/></p>
+<p><img alt="第 92 页截图" decoding="async" loading="lazy" src="images/img-092-083.png"/></p>
 <h2 id="sec-7-hc-sr04-超声波测距传感器"><a aria-hidden="true" class="heading-anchor" href="#sec-7-hc-sr04-超声波测距传感器">#</a>7 HC-SR04 超声波测距传感器</h2>
 <h3 id="sec-7-1-hc-sr04-简单演示项目"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-hc-sr04-简单演示项目">#</a>7.1 HC-SR04 简单演示项目</h3>
 <p>通过触发/回波引脚测量距离。</p>
@@ -643,6 +698,8 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 </ul>
 <p>代码思路：向 Trig 发送短脉冲，读取 Echo 高电平持续时间并换算为距离（cm）。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-c">' 典型思路：Trig 发脉冲，测 Echo 高电平时间，再换算距离</span></code></pre>
+<p><img alt="第 95 页截图" decoding="async" loading="lazy" src="images/img-095-084.png"/></p>
+<p><img alt="第 96 页截图" decoding="async" loading="lazy" src="images/img-096-085.png"/></p>
 <h2 id="sec-8-esp8266-wemos-d1-r2"><a aria-hidden="true" class="heading-anchor" href="#sec-8-esp8266-wemos-d1-r2">#</a>8 ESP8266 / WeMos D1 R2</h2>
 <p>ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目。WeMos D1 R2 采用 Arduino UNO 外形，很多 UNO 接线思路可复用，但<strong>引脚映射不同</strong>。</p>
 <p>相关库/类型（按原文）：</p>
@@ -652,12 +709,20 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 </ul>
 <h3 id="sec-8-1-引脚分配差异-arduino-uno-wemos"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-引脚分配差异-arduino-uno-wemos">#</a>8.1 引脚分配差异（Arduino Uno -&gt; WeMos）</h3>
 <p>使用 WeMos/ESP8266 时必须按实际板卡引脚映射接线与配置（不要直接套用 UNO 的 Dn 编号假设）。</p>
+<p><img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-099.png"/></p>
+<p><img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-100.png"/></p>
+<p><img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-102.png"/></p>
+<p><img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-101.png"/></p>
+<p><img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-103.png"/></p>
+<p><img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-104.png"/></p>
 <h3 id="sec-8-2-配置"><a aria-hidden="true" class="heading-anchor" href="#sec-8-2-配置">#</a>8.2 配置</h3>
 <ul>
 <li>在 Arduino/B4R 环境中安装 ESP8266 板卡支持包。</li>
 <li>在 B4R 中选择正确的开发板（WeMos D1 R2 / ESP8266 对应项）与串口。</li>
 <li>连接 USB 后编译下载。</li>
 </ul>
+<p><img alt="第 100 页截图" decoding="async" loading="lazy" src="images/img-100-105.png"/></p>
+<p><img alt="第 100 页截图" decoding="async" loading="lazy" src="images/img-100-106.png"/></p>
 <h3 id="sec-8-3-esd_ledgreen-b4r"><a aria-hidden="true" class="heading-anchor" href="#sec-8-3-esd_ledgreen-b4r">#</a>8.3 ESD_LEDGreen.b4r</h3>
 <p>ESP8266 板上的 LED 控制示例（验证板卡、引脚与下载配置）。注意 WeMos 为 3.3V，LED 限流电阻取值与 UNO 示例不同（原书示例使用 150Ω）。</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Sub</span> Process_Globals
@@ -681,21 +746,37 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
       pinLEDGreen.<span class="tok-f">DigitalWrite</span>(LightOn)
    <span class="tok-k">End If</span>
 <span class="tok-k">End Sub</span></code></pre>
+<p><img alt="第 103 页截图" decoding="async" loading="lazy" src="images/img-103-111.png"/></p>
 <h3 id="sec-8-4-wifi-远程配置"><a aria-hidden="true" class="heading-anchor" href="#sec-8-4-wifi-远程配置">#</a>8.4 WiFi 远程配置</h3>
 <p>原书该小节在当前版本中为空（<code>Empty.</code>），可结合 <code>rESP8266WiFi</code> 示例实现远程配置。</p>
+<p><img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-087.png"/></p>
+<p><img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-086.png"/></p>
+<p><img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-091.png"/></p>
+<p><img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-089.png"/></p>
+<p><img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-095.png"/></p>
+<p><img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-093.png"/></p>
+<p><img alt="第 101 页截图" decoding="async" loading="lazy" src="images/img-101-108.png"/></p>
+<p><img alt="第 101 页截图" decoding="async" loading="lazy" src="images/img-101-110.png"/></p>
+<p><img alt="第 101 页截图" decoding="async" loading="lazy" src="images/img-101-109.png"/></p>
 <h2 id="sec-9-faq"><a aria-hidden="true" class="heading-anchor" href="#sec-9-faq">#</a>9 FAQ</h2>
 <h3 id="sec-9-1-please-save-project-first-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-1-please-save-project-first-消息">#</a>9.1 “Please save project first” 消息</h3>
 <p>先保存项目再编译/运行。</p>
 <h3 id="sec-9-2-are-you-missing-a-library-reference-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-2-are-you-missing-a-library-reference-消息">#</a>9.2 “Are you missing a library reference” 消息</h3>
 <p>检查 Libraries Manager 中是否勾选了所需库。</p>
+<p><img alt="第 106 页截图" decoding="async" loading="lazy" src="images/img-106-113.png"/></p>
+<p><img alt="第 106 页截图" decoding="async" loading="lazy" src="images/img-106-112.png"/></p>
+<p><img alt="第 106 页截图" decoding="async" loading="lazy" src="images/img-106-114.png"/></p>
 <h3 id="sec-9-3-如何加载-更新库"><a aria-hidden="true" class="heading-anchor" href="#sec-9-3-如何加载-更新库">#</a>9.3 如何加载/更新库</h3>
 <p>下载库后放入附加库文件夹，并在 IDE 中刷新/勾选。</p>
+<p><img alt="第 107 页截图" decoding="async" loading="lazy" src="images/img-107-115.png"/></p>
 <h3 id="sec-9-4-如何将长行拆分为多行"><a aria-hidden="true" class="heading-anchor" href="#sec-9-4-如何将长行拆分为多行">#</a>9.4 如何将长行拆分为多行</h3>
 <p>在行尾使用空格 + 下划线 <code>_</code>：</p>
 <pre class="code-pre"><code class="language-b4x">pinButton.<span class="tok-f">Initialize</span>(pinButton.A5, pinButton.MODE_INPUT_PULLUP) _
 <span class="tok-c">'Using the internal pull up resistor to prevent the pin from floating.</span></code></pre>
 <h3 id="sec-9-5-process-has-timeout-消息"><a aria-hidden="true" class="heading-anchor" href="#sec-9-5-process-has-timeout-消息">#</a>9.5 “Process has timeout” 消息</h3>
 <p>可在 <code>Tools &gt; IDE Options &gt; Configure Process Timeout</code> 中调整超时时间；同时检查端口、驱动和开发板连接。</p>
+<p><img alt="第 108 页截图" decoding="async" loading="lazy" src="images/img-108-116.png"/></p>
+<p><img alt="第 108 页截图" decoding="async" loading="lazy" src="images/img-108-117.png"/></p>
 <h3 id="sec-9-6-如何向-sub-传递数组"><a aria-hidden="true" class="heading-anchor" href="#sec-9-6-如何向-sub-传递数组">#</a>9.6 如何向 Sub 传递数组</h3>
 <p>可传递数组（包括多维数组），需在参数中指定维度：</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-f">one</span>(<span class="tok-n">1</span>), <span class="tok-f">two</span>(<span class="tok-n">1</span>,<span class="tok-n">2</span>), <span class="tok-f">three</span>(<span class="tok-n">1</span>,<span class="tok-n">2</span>,<span class="tok-n">3</span>) <span class="tok-k">As</span> <span class="tok-t">String</span>
@@ -716,135 +797,6 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
 <p>电压、电流、电阻、接地、VCC/GND 等基本概念。</p>
 <h3 id="sec-10-2-pwm-脉宽调制"><a aria-hidden="true" class="heading-anchor" href="#sec-10-2-pwm-脉宽调制">#</a>10.2 PWM（脉宽调制）</h3>
 <p>PWM 通过改变高电平占空比来模拟不同输出功率，常用于调光和电机调速。</p>
-<h2 id="附录-原文截图-按页补充"><a aria-hidden="true" class="heading-anchor" href="#附录-原文截图-按页补充">#</a>附录：原文截图（按页补充）</h2>
-<p>以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。</p>
-<h3 id="第-1-页"><a aria-hidden="true" class="heading-anchor" href="#第-1-页">#</a>第 1 页</h3>
-<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
-<h3 id="第-7-页"><a aria-hidden="true" class="heading-anchor" href="#第-7-页">#</a>第 7 页</h3>
-<p><img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-002.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-004.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-006.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-007.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-009.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-011.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-013.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-015.png"/>
-<img alt="第 7 页截图" decoding="async" loading="lazy" src="images/img-007-017.png"/></p>
-<h3 id="第-23-页"><a aria-hidden="true" class="heading-anchor" href="#第-23-页">#</a>第 23 页</h3>
-<p><img alt="第 23 页截图" decoding="async" loading="lazy" src="images/img-023-019.png"/></p>
-<h3 id="第-24-页"><a aria-hidden="true" class="heading-anchor" href="#第-24-页">#</a>第 24 页</h3>
-<p><img alt="第 24 页截图" decoding="async" loading="lazy" src="images/img-024-020.png"/></p>
-<h3 id="第-28-页"><a aria-hidden="true" class="heading-anchor" href="#第-28-页">#</a>第 28 页</h3>
-<p><img alt="第 28 页截图" decoding="async" loading="lazy" src="images/img-028-021.png"/></p>
-<h3 id="第-29-页"><a aria-hidden="true" class="heading-anchor" href="#第-29-页">#</a>第 29 页</h3>
-<p><img alt="第 29 页截图" decoding="async" loading="lazy" src="images/img-029-022.png"/></p>
-<h3 id="第-30-页"><a aria-hidden="true" class="heading-anchor" href="#第-30-页">#</a>第 30 页</h3>
-<p><img alt="第 30 页截图" decoding="async" loading="lazy" src="images/img-030-023.png"/></p>
-<h3 id="第-32-页"><a aria-hidden="true" class="heading-anchor" href="#第-32-页">#</a>第 32 页</h3>
-<p><img alt="第 32 页截图" decoding="async" loading="lazy" src="images/img-032-024.png"/></p>
-<h3 id="第-33-页"><a aria-hidden="true" class="heading-anchor" href="#第-33-页">#</a>第 33 页</h3>
-<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-025.png"/></p>
-<h3 id="第-35-页"><a aria-hidden="true" class="heading-anchor" href="#第-35-页">#</a>第 35 页</h3>
-<p><img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-026.png"/></p>
-<h3 id="第-38-页"><a aria-hidden="true" class="heading-anchor" href="#第-38-页">#</a>第 38 页</h3>
-<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-027.png"/></p>
-<h3 id="第-41-页"><a aria-hidden="true" class="heading-anchor" href="#第-41-页">#</a>第 41 页</h3>
-<p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-028.png"/></p>
-<h3 id="第-45-页"><a aria-hidden="true" class="heading-anchor" href="#第-45-页">#</a>第 45 页</h3>
-<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-029.png"/></p>
-<h3 id="第-48-页"><a aria-hidden="true" class="heading-anchor" href="#第-48-页">#</a>第 48 页</h3>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-030.png"/></p>
-<h3 id="第-51-页"><a aria-hidden="true" class="heading-anchor" href="#第-51-页">#</a>第 51 页</h3>
-<p><img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-031.png"/>
-<img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-033.png"/>
-<img alt="第 51 页截图" decoding="async" loading="lazy" src="images/img-051-037.png"/></p>
-<h3 id="第-52-页"><a aria-hidden="true" class="heading-anchor" href="#第-52-页">#</a>第 52 页</h3>
-<p><img alt="第 52 页截图" decoding="async" loading="lazy" src="images/img-052-039.png"/></p>
-<h3 id="第-55-页"><a aria-hidden="true" class="heading-anchor" href="#第-55-页">#</a>第 55 页</h3>
-<p><img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-040.png"/>
-<img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-042.png"/>
-<img alt="第 55 页截图" decoding="async" loading="lazy" src="images/img-055-044.png"/></p>
-<h3 id="第-56-页"><a aria-hidden="true" class="heading-anchor" href="#第-56-页">#</a>第 56 页</h3>
-<p><img alt="第 56 页截图" decoding="async" loading="lazy" src="images/img-056-048.png"/></p>
-<h3 id="第-59-页"><a aria-hidden="true" class="heading-anchor" href="#第-59-页">#</a>第 59 页</h3>
-<p><img alt="第 59 页截图" decoding="async" loading="lazy" src="images/img-059-049.png"/></p>
-<h3 id="第-63-页"><a aria-hidden="true" class="heading-anchor" href="#第-63-页">#</a>第 63 页</h3>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-050.png"/>
-<img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-051.png"/></p>
-<h3 id="第-65-页"><a aria-hidden="true" class="heading-anchor" href="#第-65-页">#</a>第 65 页</h3>
-<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-052.png"/>
-<img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-053.png"/></p>
-<h3 id="第-66-页"><a aria-hidden="true" class="heading-anchor" href="#第-66-页">#</a>第 66 页</h3>
-<p><img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-054.png"/></p>
-<h3 id="第-67-页"><a aria-hidden="true" class="heading-anchor" href="#第-67-页">#</a>第 67 页</h3>
-<p><img alt="第 67 页截图" decoding="async" loading="lazy" src="images/img-067-055.png"/>
-<img alt="第 67 页截图" decoding="async" loading="lazy" src="images/img-067-056.png"/></p>
-<h3 id="第-69-页"><a aria-hidden="true" class="heading-anchor" href="#第-69-页">#</a>第 69 页</h3>
-<p><img alt="第 69 页截图" decoding="async" loading="lazy" src="images/img-069-057.png"/></p>
-<h3 id="第-71-页"><a aria-hidden="true" class="heading-anchor" href="#第-71-页">#</a>第 71 页</h3>
-<p><img alt="第 71 页截图" decoding="async" loading="lazy" src="images/img-071-058.png"/></p>
-<h3 id="第-72-页"><a aria-hidden="true" class="heading-anchor" href="#第-72-页">#</a>第 72 页</h3>
-<p><img alt="第 72 页截图" decoding="async" loading="lazy" src="images/img-072-059.png"/></p>
-<h3 id="第-77-页"><a aria-hidden="true" class="heading-anchor" href="#第-77-页">#</a>第 77 页</h3>
-<p><img alt="第 77 页截图" decoding="async" loading="lazy" src="images/img-077-060.png"/></p>
-<h3 id="第-78-页"><a aria-hidden="true" class="heading-anchor" href="#第-78-页">#</a>第 78 页</h3>
-<p><img alt="第 78 页截图" decoding="async" loading="lazy" src="images/img-078-061.png"/>
-<img alt="第 78 页截图" decoding="async" loading="lazy" src="images/img-078-062.png"/>
-<img alt="第 78 页截图" decoding="async" loading="lazy" src="images/img-078-063.png"/></p>
-<h3 id="第-79-页"><a aria-hidden="true" class="heading-anchor" href="#第-79-页">#</a>第 79 页</h3>
-<p><img alt="第 79 页截图" decoding="async" loading="lazy" src="images/img-079-064.png"/>
-<img alt="第 79 页截图" decoding="async" loading="lazy" src="images/img-079-070.png"/>
-<img alt="第 79 页截图" decoding="async" loading="lazy" src="images/img-079-076.png"/></p>
-<h3 id="第-83-页"><a aria-hidden="true" class="heading-anchor" href="#第-83-页">#</a>第 83 页</h3>
-<p><img alt="第 83 页截图" decoding="async" loading="lazy" src="images/img-083-077.png"/></p>
-<h3 id="第-84-页"><a aria-hidden="true" class="heading-anchor" href="#第-84-页">#</a>第 84 页</h3>
-<p><img alt="第 84 页截图" decoding="async" loading="lazy" src="images/img-084-078.png"/></p>
-<h3 id="第-86-页"><a aria-hidden="true" class="heading-anchor" href="#第-86-页">#</a>第 86 页</h3>
-<p><img alt="第 86 页截图" decoding="async" loading="lazy" src="images/img-086-079.png"/></p>
-<h3 id="第-87-页"><a aria-hidden="true" class="heading-anchor" href="#第-87-页">#</a>第 87 页</h3>
-<p><img alt="第 87 页截图" decoding="async" loading="lazy" src="images/img-087-080.png"/></p>
-<h3 id="第-91-页"><a aria-hidden="true" class="heading-anchor" href="#第-91-页">#</a>第 91 页</h3>
-<p><img alt="第 91 页截图" decoding="async" loading="lazy" src="images/img-091-081.png"/>
-<img alt="第 91 页截图" decoding="async" loading="lazy" src="images/img-091-082.png"/></p>
-<h3 id="第-92-页"><a aria-hidden="true" class="heading-anchor" href="#第-92-页">#</a>第 92 页</h3>
-<p><img alt="第 92 页截图" decoding="async" loading="lazy" src="images/img-092-083.png"/></p>
-<h3 id="第-95-页"><a aria-hidden="true" class="heading-anchor" href="#第-95-页">#</a>第 95 页</h3>
-<p><img alt="第 95 页截图" decoding="async" loading="lazy" src="images/img-095-084.png"/></p>
-<h3 id="第-96-页"><a aria-hidden="true" class="heading-anchor" href="#第-96-页">#</a>第 96 页</h3>
-<p><img alt="第 96 页截图" decoding="async" loading="lazy" src="images/img-096-085.png"/></p>
-<h3 id="第-98-页"><a aria-hidden="true" class="heading-anchor" href="#第-98-页">#</a>第 98 页</h3>
-<p><img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-086.png"/>
-<img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-087.png"/>
-<img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-089.png"/>
-<img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-091.png"/>
-<img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-093.png"/>
-<img alt="第 98 页截图" decoding="async" loading="lazy" src="images/img-098-095.png"/></p>
-<h3 id="第-99-页"><a aria-hidden="true" class="heading-anchor" href="#第-99-页">#</a>第 99 页</h3>
-<p><img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-099.png"/>
-<img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-100.png"/>
-<img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-101.png"/>
-<img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-102.png"/>
-<img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-103.png"/>
-<img alt="第 99 页截图" decoding="async" loading="lazy" src="images/img-099-104.png"/></p>
-<h3 id="第-100-页"><a aria-hidden="true" class="heading-anchor" href="#第-100-页">#</a>第 100 页</h3>
-<p><img alt="第 100 页截图" decoding="async" loading="lazy" src="images/img-100-105.png"/>
-<img alt="第 100 页截图" decoding="async" loading="lazy" src="images/img-100-106.png"/></p>
-<h3 id="第-101-页"><a aria-hidden="true" class="heading-anchor" href="#第-101-页">#</a>第 101 页</h3>
-<p><img alt="第 101 页截图" decoding="async" loading="lazy" src="images/img-101-108.png"/>
-<img alt="第 101 页截图" decoding="async" loading="lazy" src="images/img-101-109.png"/>
-<img alt="第 101 页截图" decoding="async" loading="lazy" src="images/img-101-110.png"/></p>
-<h3 id="第-103-页"><a aria-hidden="true" class="heading-anchor" href="#第-103-页">#</a>第 103 页</h3>
-<p><img alt="第 103 页截图" decoding="async" loading="lazy" src="images/img-103-111.png"/></p>
-<h3 id="第-106-页"><a aria-hidden="true" class="heading-anchor" href="#第-106-页">#</a>第 106 页</h3>
-<p><img alt="第 106 页截图" decoding="async" loading="lazy" src="images/img-106-112.png"/>
-<img alt="第 106 页截图" decoding="async" loading="lazy" src="images/img-106-113.png"/>
-<img alt="第 106 页截图" decoding="async" loading="lazy" src="images/img-106-114.png"/></p>
-<h3 id="第-107-页"><a aria-hidden="true" class="heading-anchor" href="#第-107-页">#</a>第 107 页</h3>
-<p><img alt="第 107 页截图" decoding="async" loading="lazy" src="images/img-107-115.png"/></p>
-<h3 id="第-108-页"><a aria-hidden="true" class="heading-anchor" href="#第-108-页">#</a>第 108 页</h3>
-<p><img alt="第 108 页截图" decoding="async" loading="lazy" src="images/img-108-116.png"/>
-<img alt="第 108 页截图" decoding="async" loading="lazy" src="images/img-108-117.png"/></p>
-<h3 id="第-110-页"><a aria-hidden="true" class="heading-anchor" href="#第-110-页">#</a>第 110 页</h3>
 <p><img alt="第 110 页截图" decoding="async" loading="lazy" src="images/img-110-118.png"/></p>
 
       </article>
@@ -867,7 +819,7 @@ void <span class="tok-f">MyNative</span>(B4R::<span class="tok-t">Object</span>*
       
   <aside class="toc" id="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-入门">1 入门</a><ul><li class="toc-l3"><a href="#sec-1-1-有用链接">1.1 有用链接</a></li></ul></li><li class="toc-l2"><a href="#sec-2-arduino-uno-开发板">2 Arduino UNO 开发板</a><ul><li class="toc-l3"><a href="#sec-2-1-电源">2.1 电源</a></li><li class="toc-l3"><a href="#sec-2-2-引脚">2.2 引脚</a></li><li class="toc-l3"><a href="#sec-2-3-输入模式-input-input_pullup">2.3 输入模式 INPUT / INPUT_PULLUP</a></li><li class="toc-l3"><a href="#sec-2-4-基本-pin-函数">2.4 基本 Pin 函数</a></li><li class="toc-l3"><a href="#sec-2-5-runnative-内联-c">2.5 RunNative 内联 C</a></li></ul></li><li class="toc-l2"><a href="#sec-3-b4r-与-b4a-b4j-b4i-的差异">3 B4R 与 B4A/B4J/B4i 的差异</a><ul><li class="toc-l3"><a href="#sec-3-1-无用户界面">3.1 无用户界面</a></li><li class="toc-l3"><a href="#sec-3-2-内存">3.2 内存</a></li><li class="toc-l3"><a href="#sec-3-3-栈缓冲区-stack-buffer">3.3 栈缓冲区（Stack Buffer）</a></li><li class="toc-l3"><a href="#sec-3-4-byteconverter">3.4 ByteConverter</a></li><li class="toc-l3"><a href="#sec-3-5-拼接">3.5 拼接</a></li><li class="toc-l3"><a href="#sec-3-6-字符串方法">3.6 字符串方法</a></li><li class="toc-l3"><a href="#sec-3-7-编码">3.7 编码</a></li><li class="toc-l3"><a href="#sec-3-8-变量">3.8 变量</a></li><li class="toc-l3"><a href="#sec-3-9-新关键字">3.9 新关键字</a></li><li class="toc-l3"><a href="#sec-3-10-变量类型">3.10 变量类型</a></li><li class="toc-l3"><a href="#sec-3-11-类型转换-casting">3.11 类型转换（Casting）</a></li></ul></li><li class="toc-l2"><a href="#sec-4-第一个示例程序">4 第一个示例程序</a><ul><li class="toc-l3"><a href="#sec-4-1-button-b4r">4.1 Button.b4r</a></li><li class="toc-l3"><a href="#sec-4-2-ledgreen-b4r">4.2 LedGreen.b4r</a></li><li class="toc-l3"><a href="#sec-4-3-ledgreennoswitchbounce-b4r">4.3 LedGreenNoSwitchBounce.b4r</a></li></ul></li><li class="toc-l2"><a href="#sec-5-更高级的-arduino-uno-程序">5 更高级的 Arduino UNO 程序</a><ul><li class="toc-l3"><a href="#sec-5-1-trafficlight-b4r">5.1 TrafficLight.b4r</a></li><li class="toc-l3"><a href="#sec-5-2-lightdimmer-b4r">5.2 LightDimmer.b4r</a></li><li class="toc-l3"><a href="#sec-5-3-dcmotor-b4r">5.3 DCMotor.b4r</a></li><li class="toc-l3"><a href="#sec-5-4-dcmotorhbridge-b4r">5.4 DCMotorHBridge.b4r</a></li><li class="toc-l3"><a href="#sec-5-5-servomotor-b4r">5.5 ServoMotor.b4r</a></li><li class="toc-l3"><a href="#sec-5-6-pulsewidthmodulation-b4r">5.6 PulseWidthModulation.b4r</a></li><li class="toc-l3"><a href="#sec-5-7-pulseperiodmodulation-b4r">5.7 PulsePeriodModulation.b4r</a></li><li class="toc-l3"><a href="#sec-5-8-dcmotor-slow-motion">5.8 DCMotor slow motion</a></li><li class="toc-l3"><a href="#sec-5-9-lcddisplay-b4r">5.9 LCDDisplay.b4r</a></li><li class="toc-l3"><a href="#sec-5-10-pulsewidthmeter">5.10 PulseWidthMeter</a></li><li class="toc-l3"><a href="#sec-5-11-objectarrays-b4r">5.11 ObjectArrays.b4r</a></li></ul></li><li class="toc-l2"><a href="#sec-6-hc-05-蓝牙">6 HC-05 蓝牙</a><ul><li class="toc-l3"><a href="#sec-6-1-hc05ledonoff-b4r">6.1 HC05LedOnOff.b4r</a></li><li class="toc-l3"><a href="#sec-6-2-hc05lightdimmer">6.2 HC05LightDimmer</a></li><li class="toc-l3"><a href="#sec-6-3-hc05datalogger-b4r">6.3 HC05DataLogger.b4r</a></li><li class="toc-l3"><a href="#sec-6-4-hc-05-dcmotor">6.4 HC-05 DCMotor</a></li></ul></li><li class="toc-l2"><a href="#sec-7-hc-sr04-超声波测距传感器">7 HC-SR04 超声波测距传感器</a><ul><li class="toc-l3"><a href="#sec-7-1-hc-sr04-简单演示项目">7.1 HC-SR04 简单演示项目</a></li></ul></li><li class="toc-l2"><a href="#sec-8-esp8266-wemos-d1-r2">8 ESP8266 / WeMos D1 R2</a><ul><li class="toc-l3"><a href="#sec-8-1-引脚分配差异-arduino-uno-wemos">8.1 引脚分配差异（Arduino Uno -&gt; WeMos）</a></li><li class="toc-l3"><a href="#sec-8-2-配置">8.2 配置</a></li><li class="toc-l3"><a href="#sec-8-3-esd_ledgreen-b4r">8.3 ESD_LEDGreen.b4r</a></li><li class="toc-l3"><a href="#sec-8-4-wifi-远程配置">8.4 WiFi 远程配置</a></li></ul></li><li class="toc-l2"><a href="#sec-9-faq">9 FAQ</a><ul><li class="toc-l3"><a href="#sec-9-1-please-save-project-first-消息">9.1 “Please save project first” 消息</a></li><li class="toc-l3"><a href="#sec-9-2-are-you-missing-a-library-reference-消息">9.2 “Are you missing a library reference” 消息</a></li><li class="toc-l3"><a href="#sec-9-3-如何加载-更新库">9.3 如何加载/更新库</a></li><li class="toc-l3"><a href="#sec-9-4-如何将长行拆分为多行">9.4 如何将长行拆分为多行</a></li><li class="toc-l3"><a href="#sec-9-5-process-has-timeout-消息">9.5 “Process has timeout” 消息</a></li><li class="toc-l3"><a href="#sec-9-6-如何向-sub-传递数组">9.6 如何向 Sub 传递数组</a></li><li class="toc-l3"><a href="#sec-9-7-select-true-case-技巧">9.7 Select True / Case 技巧</a></li></ul></li><li class="toc-l2"><a href="#sec-10-术语表">10 术语表</a><ul><li class="toc-l3"><a href="#sec-10-1-电学基础">10.1 电学基础</a></li><li class="toc-l3"><a href="#sec-10-2-pwm-脉宽调制">10.2 PWM（脉宽调制）</a></li></ul></li><li class="toc-l2"><a href="#附录-原文截图-按页补充">附录：原文截图（按页补充）</a><ul><li class="toc-l3"><a href="#第-1-页">第 1 页</a></li><li class="toc-l3"><a href="#第-7-页">第 7 页</a></li><li class="toc-l3"><a href="#第-23-页">第 23 页</a></li><li class="toc-l3"><a href="#第-24-页">第 24 页</a></li><li class="toc-l3"><a href="#第-28-页">第 28 页</a></li><li class="toc-l3"><a href="#第-29-页">第 29 页</a></li><li class="toc-l3"><a href="#第-30-页">第 30 页</a></li><li class="toc-l3"><a href="#第-32-页">第 32 页</a></li><li class="toc-l3"><a href="#第-33-页">第 33 页</a></li><li class="toc-l3"><a href="#第-35-页">第 35 页</a></li><li class="toc-l3"><a href="#第-38-页">第 38 页</a></li><li class="toc-l3"><a href="#第-41-页">第 41 页</a></li><li class="toc-l3"><a href="#第-45-页">第 45 页</a></li><li class="toc-l3"><a href="#第-48-页">第 48 页</a></li><li class="toc-l3"><a href="#第-51-页">第 51 页</a></li><li class="toc-l3"><a href="#第-52-页">第 52 页</a></li><li class="toc-l3"><a href="#第-55-页">第 55 页</a></li><li class="toc-l3"><a href="#第-56-页">第 56 页</a></li><li class="toc-l3"><a href="#第-59-页">第 59 页</a></li><li class="toc-l3"><a href="#第-63-页">第 63 页</a></li><li class="toc-l3"><a href="#第-65-页">第 65 页</a></li><li class="toc-l3"><a href="#第-66-页">第 66 页</a></li><li class="toc-l3"><a href="#第-67-页">第 67 页</a></li><li class="toc-l3"><a href="#第-69-页">第 69 页</a></li><li class="toc-l3"><a href="#第-71-页">第 71 页</a></li><li class="toc-l3"><a href="#第-72-页">第 72 页</a></li><li class="toc-l3"><a href="#第-77-页">第 77 页</a></li><li class="toc-l3"><a href="#第-78-页">第 78 页</a></li><li class="toc-l3"><a href="#第-79-页">第 79 页</a></li><li class="toc-l3"><a href="#第-83-页">第 83 页</a></li><li class="toc-l3"><a href="#第-84-页">第 84 页</a></li><li class="toc-l3"><a href="#第-86-页">第 86 页</a></li><li class="toc-l3"><a href="#第-87-页">第 87 页</a></li><li class="toc-l3"><a href="#第-91-页">第 91 页</a></li><li class="toc-l3"><a href="#第-92-页">第 92 页</a></li><li class="toc-l3"><a href="#第-95-页">第 95 页</a></li><li class="toc-l3"><a href="#第-96-页">第 96 页</a></li><li class="toc-l3"><a href="#第-98-页">第 98 页</a></li><li class="toc-l3"><a href="#第-99-页">第 99 页</a></li><li class="toc-l3"><a href="#第-100-页">第 100 页</a></li><li class="toc-l3"><a href="#第-101-页">第 101 页</a></li><li class="toc-l3"><a href="#第-103-页">第 103 页</a></li><li class="toc-l3"><a href="#第-106-页">第 106 页</a></li><li class="toc-l3"><a href="#第-107-页">第 107 页</a></li><li class="toc-l3"><a href="#第-108-页">第 108 页</a></li><li class="toc-l3"><a href="#第-110-页">第 110 页</a></li></ul></li></ul>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-入门">1 入门</a><ul><li class="toc-l3"><a href="#sec-1-1-有用链接">1.1 有用链接</a></li></ul></li><li class="toc-l2"><a href="#sec-2-arduino-uno-开发板">2 Arduino UNO 开发板</a><ul><li class="toc-l3"><a href="#sec-2-1-电源">2.1 电源</a></li><li class="toc-l3"><a href="#sec-2-2-引脚">2.2 引脚</a></li><li class="toc-l3"><a href="#sec-2-3-输入模式-input-input_pullup">2.3 输入模式 INPUT / INPUT_PULLUP</a></li><li class="toc-l3"><a href="#sec-2-4-基本-pin-函数">2.4 基本 Pin 函数</a></li><li class="toc-l3"><a href="#sec-2-5-runnative-内联-c">2.5 RunNative 内联 C</a></li></ul></li><li class="toc-l2"><a href="#sec-3-b4r-与-b4a-b4j-b4i-的差异">3 B4R 与 B4A/B4J/B4i 的差异</a><ul><li class="toc-l3"><a href="#sec-3-1-无用户界面">3.1 无用户界面</a></li><li class="toc-l3"><a href="#sec-3-2-内存">3.2 内存</a></li><li class="toc-l3"><a href="#sec-3-3-栈缓冲区-stack-buffer">3.3 栈缓冲区（Stack Buffer）</a></li><li class="toc-l3"><a href="#sec-3-4-byteconverter">3.4 ByteConverter</a></li><li class="toc-l3"><a href="#sec-3-5-拼接">3.5 拼接</a></li><li class="toc-l3"><a href="#sec-3-6-字符串方法">3.6 字符串方法</a></li><li class="toc-l3"><a href="#sec-3-7-编码">3.7 编码</a></li><li class="toc-l3"><a href="#sec-3-8-变量">3.8 变量</a></li><li class="toc-l3"><a href="#sec-3-9-新关键字">3.9 新关键字</a></li><li class="toc-l3"><a href="#sec-3-10-变量类型">3.10 变量类型</a></li><li class="toc-l3"><a href="#sec-3-11-类型转换-casting">3.11 类型转换（Casting）</a></li></ul></li><li class="toc-l2"><a href="#sec-4-第一个示例程序">4 第一个示例程序</a><ul><li class="toc-l3"><a href="#sec-4-1-button-b4r">4.1 Button.b4r</a></li><li class="toc-l3"><a href="#sec-4-2-ledgreen-b4r">4.2 LedGreen.b4r</a></li><li class="toc-l3"><a href="#sec-4-3-ledgreennoswitchbounce-b4r">4.3 LedGreenNoSwitchBounce.b4r</a></li></ul></li><li class="toc-l2"><a href="#sec-5-更高级的-arduino-uno-程序">5 更高级的 Arduino UNO 程序</a><ul><li class="toc-l3"><a href="#sec-5-1-trafficlight-b4r">5.1 TrafficLight.b4r</a></li><li class="toc-l3"><a href="#sec-5-2-lightdimmer-b4r">5.2 LightDimmer.b4r</a></li><li class="toc-l3"><a href="#sec-5-3-dcmotor-b4r">5.3 DCMotor.b4r</a></li><li class="toc-l3"><a href="#sec-5-4-dcmotorhbridge-b4r">5.4 DCMotorHBridge.b4r</a></li><li class="toc-l3"><a href="#sec-5-5-servomotor-b4r">5.5 ServoMotor.b4r</a></li><li class="toc-l3"><a href="#sec-5-6-pulsewidthmodulation-b4r">5.6 PulseWidthModulation.b4r</a></li><li class="toc-l3"><a href="#sec-5-7-pulseperiodmodulation-b4r">5.7 PulsePeriodModulation.b4r</a></li><li class="toc-l3"><a href="#sec-5-8-dcmotor-slow-motion">5.8 DCMotor slow motion</a></li><li class="toc-l3"><a href="#sec-5-9-lcddisplay-b4r">5.9 LCDDisplay.b4r</a></li><li class="toc-l3"><a href="#sec-5-10-pulsewidthmeter">5.10 PulseWidthMeter</a></li><li class="toc-l3"><a href="#sec-5-11-objectarrays-b4r">5.11 ObjectArrays.b4r</a></li></ul></li><li class="toc-l2"><a href="#sec-6-hc-05-蓝牙">6 HC-05 蓝牙</a><ul><li class="toc-l3"><a href="#sec-6-1-hc05ledonoff-b4r">6.1 HC05LedOnOff.b4r</a></li><li class="toc-l3"><a href="#sec-6-2-hc05lightdimmer">6.2 HC05LightDimmer</a></li><li class="toc-l3"><a href="#sec-6-3-hc05datalogger-b4r">6.3 HC05DataLogger.b4r</a></li><li class="toc-l3"><a href="#sec-6-4-hc-05-dcmotor">6.4 HC-05 DCMotor</a></li></ul></li><li class="toc-l2"><a href="#sec-7-hc-sr04-超声波测距传感器">7 HC-SR04 超声波测距传感器</a><ul><li class="toc-l3"><a href="#sec-7-1-hc-sr04-简单演示项目">7.1 HC-SR04 简单演示项目</a></li></ul></li><li class="toc-l2"><a href="#sec-8-esp8266-wemos-d1-r2">8 ESP8266 / WeMos D1 R2</a><ul><li class="toc-l3"><a href="#sec-8-1-引脚分配差异-arduino-uno-wemos">8.1 引脚分配差异（Arduino Uno -&gt; WeMos）</a></li><li class="toc-l3"><a href="#sec-8-2-配置">8.2 配置</a></li><li class="toc-l3"><a href="#sec-8-3-esd_ledgreen-b4r">8.3 ESD_LEDGreen.b4r</a></li><li class="toc-l3"><a href="#sec-8-4-wifi-远程配置">8.4 WiFi 远程配置</a></li></ul></li><li class="toc-l2"><a href="#sec-9-faq">9 FAQ</a><ul><li class="toc-l3"><a href="#sec-9-1-please-save-project-first-消息">9.1 “Please save project first” 消息</a></li><li class="toc-l3"><a href="#sec-9-2-are-you-missing-a-library-reference-消息">9.2 “Are you missing a library reference” 消息</a></li><li class="toc-l3"><a href="#sec-9-3-如何加载-更新库">9.3 如何加载/更新库</a></li><li class="toc-l3"><a href="#sec-9-4-如何将长行拆分为多行">9.4 如何将长行拆分为多行</a></li><li class="toc-l3"><a href="#sec-9-5-process-has-timeout-消息">9.5 “Process has timeout” 消息</a></li><li class="toc-l3"><a href="#sec-9-6-如何向-sub-传递数组">9.6 如何向 Sub 传递数组</a></li><li class="toc-l3"><a href="#sec-9-7-select-true-case-技巧">9.7 Select True / Case 技巧</a></li></ul></li><li class="toc-l2"><a href="#sec-10-术语表">10 术语表</a><ul><li class="toc-l3"><a href="#sec-10-1-电学基础">10.1 电学基础</a></li><li class="toc-l3"><a href="#sec-10-2-pwm-脉宽调制">10.2 PWM（脉宽调制）</a></li></ul></li></ul>
   </aside>
   </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">

@@ -40,6 +40,10 @@ B4R 遵循其他 B4X 工具（B4A、B4i、B4J）相同的理念，提供简单�
 - Arduino UNO 官方信息：<https://www.arduino.cc/en/Main/ArduinoBoardUno>
 - Arduino 语言参考：<https://www.arduino.cc/reference/en/>
 
+![第 1 页截图](images/img-001-000.png)
+
+![第 79 页截图](images/img-079-070.png)
+
 ## 2 Arduino UNO 开发板
 
 本章介绍 Arduino UNO 的基本功能。
@@ -116,6 +120,24 @@ void MyNative(B4R::Object* o) {
 }
 #end if
 ```
+
+![第 7 页截图](images/img-007-002.png)
+
+![第 7 页截图](images/img-007-004.png)
+
+![第 7 页截图](images/img-007-006.png)
+
+![第 7 页截图](images/img-007-007.png)
+
+![第 7 页截图](images/img-007-009.png)
+
+![第 7 页截图](images/img-007-011.png)
+
+![第 7 页截图](images/img-007-013.png)
+
+![第 7 页截图](images/img-007-017.png)
+
+![第 7 页截图](images/img-007-015.png)
 
 ## 3 B4R 与 B4A/B4J/B4i 的差异
 
@@ -200,7 +222,11 @@ Delay(1000) ' ms
 B4R 常用类型包括 `Byte`、`Int`、`UInt`、`ULong`、`Double`、`Boolean`、`Pin` 等。
 
 #### 3.10.1 数组变量
+![第 23 页截图](images/img-023-019.png)
+
 #### 3.10.2 对象数组
+![第 24 页截图](images/img-024-020.png)
+
 #### 3.10.3 Type 变量
 
 ### 3.11 类型转换（Casting）
@@ -216,6 +242,8 @@ B4R 常用类型包括 `Byte`、`Int`、`UInt`、`ULong`、`Double`、`Boolean`�
 #### 4.1.1 接线图
 
 见本页附录截图/原书示意图（按钮一端接 GND，另一端接 A5）。
+
+![第 28 页截图](images/img-028-021.png)
 
 #### 4.1.2 代码
 
@@ -244,9 +272,13 @@ Sub pinButton_StateChanged (State As Boolean)
 End Sub
 ```
 
+![第 29 页截图](images/img-029-022.png)
+
 ### 4.2 LedGreen.b4r
 
 在 Button 示例基础上增加外接绿色 LED。LED 阳极接数字引脚（示例为 7），阴极经 220Ω 电阻接 GND；按钮仍使用上拉输入。
+
+![第 30 页截图](images/img-030-023.png)
 
 ### 4.3 LedGreenNoSwitchBounce.b4r
 
@@ -281,6 +313,10 @@ Private Sub pinButton_StateChanged (State As Boolean)
    End If
 End Sub
 ```
+
+![第 32 页截图](images/img-032-024.png)
+
+![第 33 页截图](images/img-033-025.png)
 
 ## 5 更高级的 Arduino UNO 程序
 
@@ -337,6 +373,8 @@ End Sub
 
 按钮按下后启停交通灯定时器；黄灯由 `TimerYellow` 控制短暂亮起后切换到红灯。
 
+![第 35 页截图](images/img-035-026.png)
+
 ### 5.2 LightDimmer.b4r
 
 用按钮开关调光状态，用电位器读取模拟值并通过 PWM 调节 LED 亮度。
@@ -367,6 +405,8 @@ End Sub
 ```
 
 说明：模拟输入最大 1023（10 位），模拟输出（PWM）最大 255（8 位），因此需要除以 4。
+
+![第 38 页截图](images/img-038-027.png)
 
 ### 5.3 DCMotor.b4r
 
@@ -399,6 +439,8 @@ End Sub
 
 注意：Arduino GND 与外部电源 GND 必须共地。
 
+![第 41 页截图](images/img-041-028.png)
+
 ### 5.4 DCMotorHBridge.b4r
 
 使用 H 桥（L293D）控制直流电机方向与速度：
@@ -425,6 +467,8 @@ End Sub
 
 方向控制逻辑：两控制脚一个 HIGH 一个 LOW；同为 LOW/HIGH 时停止（按 L293D 逻辑）。
 
+![第 45 页截图](images/img-045-029.png)
+
 ### 5.5 ServoMotor.b4r
 
 使用电位器控制舵机角度（示例中将模拟输入映射到较稳定的 PWM 范围）。
@@ -449,6 +493,8 @@ End Sub
 ```
 
 说明：原书指出不同舵机有效范围可能不同，示例中 40..225 比 0..180/0..255 更稳定。
+
+![第 48 页截图](images/img-048-030.png)
 
 ### 5.6 PulseWidthModulation.b4r
 
@@ -492,6 +538,14 @@ Private Sub EndPulse(Tag As Byte)
 End Sub
 ```
 
+![第 51 页截图](images/img-051-031.png)
+
+![第 51 页截图](images/img-051-037.png)
+
+![第 51 页截图](images/img-051-033.png)
+
+![第 52 页截图](images/img-052-039.png)
+
 ### 5.7 PulsePeriodModulation.b4r
 
 脉冲周期调制：脉宽固定，周期随电位器变化（可用于低速电机控制）。
@@ -511,6 +565,14 @@ End Sub
 
 核心思路：在 `NextPulse` 中用 `MapRange` 计算 `PulsePeriod`，点亮 LED 后用 `CallSubPlus("EndPulse", PulseWidth, 0)` 关灯，并用 `CallSubPlus("NextPulse", PulsePeriod, 0)` 安排下一次脉冲。
 
+![第 55 页截图](images/img-055-040.png)
+
+![第 55 页截图](images/img-055-044.png)
+
+![第 55 页截图](images/img-055-042.png)
+
+![第 56 页截图](images/img-056-048.png)
+
 ### 5.8 DCMotor slow motion
 
 结合 DCMotorHBridge 与 PulsePeriodModulation：按钮控制开关/方向，电位器通过脉冲周期调制实现极慢速运动。
@@ -529,6 +591,8 @@ End Sub
 
 核心差异：用 `NextPulse` / `EndPulse`（`CallSubPlus`）替代固定定时器调速，适合慢速场景。
 
+![第 59 页截图](images/img-059-049.png)
+
 ### 5.9 LCDDisplay.b4r
 
 在 TrafficLight 基础上增加 LCD 显示状态（使用 `rLiquidCrystal`）。
@@ -542,6 +606,20 @@ End Sub
 - RS -> D12，RW -> GND，E -> D11
 - D4~D7 -> D5/D4/D3/D2
 - Vo 接电位器滑动端调对比度
+
+![第 63 页截图](images/img-063-050.png)
+
+![第 63 页截图](images/img-063-051.png)
+
+![第 65 页截图](images/img-065-052.png)
+
+![第 65 页截图](images/img-065-053.png)
+
+![第 66 页截图](images/img-066-054.png)
+
+![第 67 页截图](images/img-067-055.png)
+
+![第 67 页截图](images/img-067-056.png)
 
 ### 5.10 PulseWidthMeter
 
@@ -560,6 +638,8 @@ Private Sub pinButton_StateChanged (State As Boolean)
    End If
 End Sub
 ```
+
+![第 69 页截图](images/img-069-057.png)
 
 ### 5.11 ObjectArrays.b4r
 
@@ -582,6 +662,12 @@ Next
 
 注意：B4R 中数组维度必须是数字字面量，不能用变量。
 
+![第 71 页截图](images/img-071-058.png)
+
+![第 72 页截图](images/img-072-059.png)
+
+![第 79 页截图](images/img-079-064.png)
+
 ## 6 HC-05 蓝牙
 
 HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。项目通常包含两部分：B4R（Arduino 端）和 B4A（Android 端）。
@@ -598,6 +684,8 @@ HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。项
 - D5/D9 等数字引脚控制 LED（按原书接线）
 
 > 注意：HC-05 RX 侧是 3.3V 逻辑，Arduino TX 的 5V 需分压。
+
+![第 79 页截图](images/img-079-076.png)
 
 #### 6.1.2 B4R 代码（Arduino UNO）
 
@@ -653,9 +741,19 @@ Sub tbtLED_CheckedChange(Checked As Boolean)
 End Sub
 ```
 
+![第 78 页截图](images/img-078-062.png)
+
+![第 78 页截图](images/img-078-063.png)
+
+![第 78 页截图](images/img-078-061.png)
+
 ### 6.2 HC05LightDimmer
 
 在 LED 开关基础上增加 PWM 调光控制（通过蓝牙发送亮度值）。
+
+![第 83 页截图](images/img-083-077.png)
+
+![第 84 页截图](images/img-084-078.png)
 
 ### 6.3 HC05DataLogger.b4r
 
@@ -713,6 +811,10 @@ End Sub
 
 Android 端接收 Arduino 发送的数值字符串，换算为电压并绘制曲线。
 
+![第 86 页截图](images/img-086-079.png)
+
+![第 87 页截图](images/img-087-080.png)
+
 ### 6.4 HC-05 DCMotor
 
 通过 Android（B4A）经 HC-05 控制直流电机（L293D）：开关、方向、速度。
@@ -768,6 +870,14 @@ B4A 端发送示例：
 CallSub2(Starter, "SendMessage", Array As Byte(MsgMotorOnOff, b))
 ```
 
+![第 77 页截图](images/img-077-060.png)
+
+![第 91 页截图](images/img-091-082.png)
+
+![第 91 页截图](images/img-091-081.png)
+
+![第 92 页截图](images/img-092-083.png)
+
 ## 7 HC-SR04 超声波测距传感器
 
 ### 7.1 HC-SR04 简单演示项目
@@ -787,6 +897,10 @@ CallSub2(Starter, "SendMessage", Array As Byte(MsgMotorOnOff, b))
 ' 典型思路：Trig 发脉冲，测 Echo 高电平时间，再换算距离
 ```
 
+![第 95 页截图](images/img-095-084.png)
+
+![第 96 页截图](images/img-096-085.png)
+
 ## 8 ESP8266 / WeMos D1 R2
 
 ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目。WeMos D1 R2 采用 Arduino UNO 外形，很多 UNO 接线思路可复用，但**引脚映射不同**。
@@ -799,11 +913,27 @@ ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目�
 
 使用 WeMos/ESP8266 时必须按实际板卡引脚映射接线与配置（不要直接套用 UNO 的 Dn 编号假设）。
 
+![第 99 页截图](images/img-099-099.png)
+
+![第 99 页截图](images/img-099-100.png)
+
+![第 99 页截图](images/img-099-102.png)
+
+![第 99 页截图](images/img-099-101.png)
+
+![第 99 页截图](images/img-099-103.png)
+
+![第 99 页截图](images/img-099-104.png)
+
 ### 8.2 配置
 
 - 在 Arduino/B4R 环境中安装 ESP8266 板卡支持包。
 - 在 B4R 中选择正确的开发板（WeMos D1 R2 / ESP8266 对应项）与串口。
 - 连接 USB 后编译下载。
+
+![第 100 页截图](images/img-100-105.png)
+
+![第 100 页截图](images/img-100-106.png)
 
 ### 8.3 ESD_LEDGreen.b4r
 
@@ -833,9 +963,29 @@ Private Sub pinButton_StateChanged (State As Boolean)
 End Sub
 ```
 
+![第 103 页截图](images/img-103-111.png)
+
 ### 8.4 WiFi 远程配置
 
 原书该小节在当前版本中为空（`Empty.`），可结合 `rESP8266WiFi` 示例实现远程配置。
+
+![第 98 页截图](images/img-098-087.png)
+
+![第 98 页截图](images/img-098-086.png)
+
+![第 98 页截图](images/img-098-091.png)
+
+![第 98 页截图](images/img-098-089.png)
+
+![第 98 页截图](images/img-098-095.png)
+
+![第 98 页截图](images/img-098-093.png)
+
+![第 101 页截图](images/img-101-108.png)
+
+![第 101 页截图](images/img-101-110.png)
+
+![第 101 页截图](images/img-101-109.png)
 
 ## 9 FAQ
 
@@ -845,8 +995,16 @@ End Sub
 ### 9.2 “Are you missing a library reference” 消息
 检查 Libraries Manager 中是否勾选了所需库。
 
+![第 106 页截图](images/img-106-113.png)
+
+![第 106 页截图](images/img-106-112.png)
+
+![第 106 页截图](images/img-106-114.png)
+
 ### 9.3 如何加载/更新库
 下载库后放入附加库文件夹，并在 IDE 中刷新/勾选。
+
+![第 107 页截图](images/img-107-115.png)
 
 ### 9.4 如何将长行拆分为多行
 
@@ -860,6 +1018,10 @@ pinButton.Initialize(pinButton.A5, pinButton.MODE_INPUT_PULLUP) _
 ### 9.5 “Process has timeout” 消息
 
 可在 `Tools > IDE Options > Configure Process Timeout` 中调整超时时间；同时检查端口、驱动和开发板连接。
+
+![第 108 页截图](images/img-108-116.png)
+
+![第 108 页截图](images/img-108-117.png)
 
 ### 9.6 如何向 Sub 传递数组
 
@@ -896,180 +1058,4 @@ End Select
 PWM 通过改变高电平占空比来模拟不同输出功率，常用于调光和电机调速。
 
 
-## 附录：原文截图（按页补充）
-以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
-
-### 第 1 页
-![第 1 页截图](images/img-001-000.png)
-
-### 第 7 页
-![第 7 页截图](images/img-007-002.png)
-![第 7 页截图](images/img-007-004.png)
-![第 7 页截图](images/img-007-006.png)
-![第 7 页截图](images/img-007-007.png)
-![第 7 页截图](images/img-007-009.png)
-![第 7 页截图](images/img-007-011.png)
-![第 7 页截图](images/img-007-013.png)
-![第 7 页截图](images/img-007-015.png)
-![第 7 页截图](images/img-007-017.png)
-
-### 第 23 页
-![第 23 页截图](images/img-023-019.png)
-
-### 第 24 页
-![第 24 页截图](images/img-024-020.png)
-
-### 第 28 页
-![第 28 页截图](images/img-028-021.png)
-
-### 第 29 页
-![第 29 页截图](images/img-029-022.png)
-
-### 第 30 页
-![第 30 页截图](images/img-030-023.png)
-
-### 第 32 页
-![第 32 页截图](images/img-032-024.png)
-
-### 第 33 页
-![第 33 页截图](images/img-033-025.png)
-
-### 第 35 页
-![第 35 页截图](images/img-035-026.png)
-
-### 第 38 页
-![第 38 页截图](images/img-038-027.png)
-
-### 第 41 页
-![第 41 页截图](images/img-041-028.png)
-
-### 第 45 页
-![第 45 页截图](images/img-045-029.png)
-
-### 第 48 页
-![第 48 页截图](images/img-048-030.png)
-
-### 第 51 页
-![第 51 页截图](images/img-051-031.png)
-![第 51 页截图](images/img-051-033.png)
-![第 51 页截图](images/img-051-037.png)
-
-### 第 52 页
-![第 52 页截图](images/img-052-039.png)
-
-### 第 55 页
-![第 55 页截图](images/img-055-040.png)
-![第 55 页截图](images/img-055-042.png)
-![第 55 页截图](images/img-055-044.png)
-
-### 第 56 页
-![第 56 页截图](images/img-056-048.png)
-
-### 第 59 页
-![第 59 页截图](images/img-059-049.png)
-
-### 第 63 页
-![第 63 页截图](images/img-063-050.png)
-![第 63 页截图](images/img-063-051.png)
-
-### 第 65 页
-![第 65 页截图](images/img-065-052.png)
-![第 65 页截图](images/img-065-053.png)
-
-### 第 66 页
-![第 66 页截图](images/img-066-054.png)
-
-### 第 67 页
-![第 67 页截图](images/img-067-055.png)
-![第 67 页截图](images/img-067-056.png)
-
-### 第 69 页
-![第 69 页截图](images/img-069-057.png)
-
-### 第 71 页
-![第 71 页截图](images/img-071-058.png)
-
-### 第 72 页
-![第 72 页截图](images/img-072-059.png)
-
-### 第 77 页
-![第 77 页截图](images/img-077-060.png)
-
-### 第 78 页
-![第 78 页截图](images/img-078-061.png)
-![第 78 页截图](images/img-078-062.png)
-![第 78 页截图](images/img-078-063.png)
-
-### 第 79 页
-![第 79 页截图](images/img-079-064.png)
-![第 79 页截图](images/img-079-070.png)
-![第 79 页截图](images/img-079-076.png)
-
-### 第 83 页
-![第 83 页截图](images/img-083-077.png)
-
-### 第 84 页
-![第 84 页截图](images/img-084-078.png)
-
-### 第 86 页
-![第 86 页截图](images/img-086-079.png)
-
-### 第 87 页
-![第 87 页截图](images/img-087-080.png)
-
-### 第 91 页
-![第 91 页截图](images/img-091-081.png)
-![第 91 页截图](images/img-091-082.png)
-
-### 第 92 页
-![第 92 页截图](images/img-092-083.png)
-
-### 第 95 页
-![第 95 页截图](images/img-095-084.png)
-
-### 第 96 页
-![第 96 页截图](images/img-096-085.png)
-
-### 第 98 页
-![第 98 页截图](images/img-098-086.png)
-![第 98 页截图](images/img-098-087.png)
-![第 98 页截图](images/img-098-089.png)
-![第 98 页截图](images/img-098-091.png)
-![第 98 页截图](images/img-098-093.png)
-![第 98 页截图](images/img-098-095.png)
-
-### 第 99 页
-![第 99 页截图](images/img-099-099.png)
-![第 99 页截图](images/img-099-100.png)
-![第 99 页截图](images/img-099-101.png)
-![第 99 页截图](images/img-099-102.png)
-![第 99 页截图](images/img-099-103.png)
-![第 99 页截图](images/img-099-104.png)
-
-### 第 100 页
-![第 100 页截图](images/img-100-105.png)
-![第 100 页截图](images/img-100-106.png)
-
-### 第 101 页
-![第 101 页截图](images/img-101-108.png)
-![第 101 页截图](images/img-101-109.png)
-![第 101 页截图](images/img-101-110.png)
-
-### 第 103 页
-![第 103 页截图](images/img-103-111.png)
-
-### 第 106 页
-![第 106 页截图](images/img-106-112.png)
-![第 106 页截图](images/img-106-113.png)
-![第 106 页截图](images/img-106-114.png)
-
-### 第 107 页
-![第 107 页截图](images/img-107-115.png)
-
-### 第 108 页
-![第 108 页截图](images/img-108-116.png)
-![第 108 页截图](images/img-108-117.png)
-
-### 第 110 页
 ![第 110 页截图](images/img-110-118.png)
-

@@ -27,6 +27,18 @@ B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R）。�
 
 ![B4X 平台](images/img-001-000.png)
 
+![第 1 页截图](images/img-001-001.png)
+
+![第 1 页截图](images/img-001-002.png)
+
+![第 5 页截图](images/img-005-004.png)
+
+![第 5 页截图](images/img-005-005.png)
+
+![第 5 页截图](images/img-005-006.png)
+
+![第 5 页截图](images/img-005-007.png)
+
 ## 2 图形 / 绘制
 
 本指南介绍 B4X 语言中的图形与绘制。示例源码包含 B4A、B4i、B4J 三个平台版本。
@@ -226,6 +238,10 @@ cvs.Initialize(pnl)
 cvs.DrawLine(10dip, 10dip, 200dip, 10dip, xui.Color_Black, 2dip)
 ```
 
+![第 33 页截图](images/img-033-009.png)
+
+![第 33 页截图](images/img-033-010.png)
+
 #### 2.7.4 画矩形
 
 ```b4x
@@ -234,11 +250,17 @@ r.Initialize(10dip, 20dip, 200dip, 120dip)
 cvs.DrawRect(r, xui.Color_Blue, False, 2dip)
 ```
 
+![第 33 页截图](images/img-033-012.png)
+
+![第 33 页截图](images/img-033-011.png)
+
 #### 2.7.5 画圆
 
 ```b4x
 cvs.DrawCircle(100dip, 100dip, 40dip, xui.Color_Red, True, 1dip)
 ```
+
+![第 34 页截图](images/img-034-013.png)
 
 #### 2.7.6 画文本
 
@@ -247,9 +269,27 @@ cvs.DrawText("B4X", 20dip, 180dip, xui.CreateDefaultBoldFont(20), xui.Color_Blac
 cvs.Invalidate
 ```
 
+![第 31 页截图](images/img-031-008.png)
+
+![第 35 页截图](images/img-035-014.png)
+
+![第 35 页截图](images/img-035-015.png)
+
 ### 2.8 绘图程序：SimpleDrawMethods
 
 示例演示多种绘制方法组合（线、矩形、圆、文本、路径等）。
+
+![第 36 页截图](images/img-036-016.png)
+
+![第 36 页截图](images/img-036-017.png)
+
+![第 36 页截图](images/img-036-018.png)
+
+![第 36 页截图](images/img-036-019.png)
+
+![第 40 页截图](images/img-040-020.png)
+
+![第 40 页截图](images/img-040-021.png)
 
 ### 2.9 BitmapCreator 示例程序
 
@@ -261,9 +301,29 @@ cvs.Invalidate
 
 通过遍历像素并修改颜色分量实现。
 
+![第 42 页截图](images/img-042-024.png)
+
 #### 2.9.2 BitmapCreatorDemo2
 
 演示 B4XCanvas 与 BitmapCreator 的对比。
+
+![第 41 页截图](images/img-041-022.png)
+
+![第 41 页截图](images/img-041-023.png)
+
+![第 45 页截图](images/img-045-028.png)
+
+![第 45 页截图](images/img-045-029.png)
+
+![第 46 页截图](images/img-046-030.png)
+
+![第 47 页截图](images/img-047-031.png)
+
+![第 47 页截图](images/img-047-032.png)
+
+![第 47 页截图](images/img-047-033.png)
+
+![第 44 页截图](images/img-044-026.png)
 
 ## 3 图表（Graphs）
 
@@ -273,9 +333,39 @@ cvs.Invalidate
 
 定义图表区域、边距、数据范围等变量。
 
+![第 50 页截图](images/img-050-062.png)
+
+![第 50 页截图](images/img-050-066.png)
+
+![第 50 页截图](images/img-050-064.png)
+
+![第 50 页截图](images/img-050-074.png)
+
+![第 50 页截图](images/img-050-070.png)
+
+![第 50 页截图](images/img-050-068.png)
+
+![第 50 页截图](images/img-050-076.png)
+
+![第 50 页截图](images/img-050-072.png)
+
 ### 3.2 网格变量定义
 
 定义网格线数量、颜色、步长等。
+
+![第 50 页截图](images/img-050-078.png)
+
+![第 50 页截图](images/img-050-082.png)
+
+![第 50 页截图](images/img-050-080.png)
+
+![第 50 页截图](images/img-050-088.png)
+
+![第 50 页截图](images/img-050-084.png)
+
+![第 50 页截图](images/img-050-092.png)
+
+![第 50 页截图](images/img-050-086.png)
 
 ### 3.3 源代码
 
@@ -303,6 +393,50 @@ End Sub
 
 （完整实现见原书源码，跨平台版本在 B4A/B4i/B4J 文件夹中。）
 
+![第 48 页截图](images/img-048-034.png)
+
+![第 48 页截图](images/img-048-042.png)
+
+![第 48 页截图](images/img-048-036.png)
+
+![第 48 页截图](images/img-048-044.png)
+
+![第 48 页截图](images/img-048-054.png)
+
+![第 48 页截图](images/img-048-052.png)
+
+![第 48 页截图](images/img-048-040.png)
+
+![第 48 页截图](images/img-048-038.png)
+
+![第 49 页截图](images/img-049-058.png)
+
+![第 49 页截图](images/img-049-059.png)
+
+![第 49 页截图](images/img-049-060.png)
+
+![第 60 页截图](images/img-060-094.png)
+
+![第 62 页截图](images/img-062-096.png)
+
+![第 63 页截图](images/img-063-104.png)
+
+![第 64 页截图](images/img-064-105.png)
+
+![第 65 页截图](images/img-065-106.png)
+
+![第 65 页截图](images/img-065-112.png)
+
+![第 65 页截图](images/img-065-108.png)
+
+![第 65 页截图](images/img-065-110.png)
+
+![第 65 页截图](images/img-065-114.png)
+
+![第 66 页截图](images/img-066-116.png)
+
+![第 66 页截图](images/img-066-117.png)
+
 ## 4 xGraph XUI CustomView
 
 `xGraph` 是基于 XUI 的图表自定义视图，可在 B4A、B4i、B4J 中复用。
@@ -329,6 +463,8 @@ cd.Initialize(Colors.LightGray, 10dip)
 Button1.Background = cd
 ```
 
+![第 67 页截图](images/img-067-118.png)
+
 #### 7.1.2 GradientDrawable
 
 ```b4x
@@ -337,9 +473,13 @@ gd.Initialize("TR_BL", Array As Int(Colors.White, Colors.Blue))
 Button1.Background = gd
 ```
 
+![第 68 页截图](images/img-068-119.png)
+
 #### 7.1.3 BitmapDrawable
 
 使用位图作为背景。
+
+![第 69 页截图](images/img-069-120.png)
 
 #### 7.1.4 StateListDrawable
 
@@ -352,131 +492,4 @@ Button1.Background = gd
 > 说明：本章为 Phase 2 初稿，已覆盖图形手册的主要章节与关键代码；原书中大量截图与部分示例细节可在后续校订时继续补图与逐段精校。
 
 
-## 附录：原文截图（按页补充）
-以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
-
-### 第 1 页
-![第 1 页截图](images/img-001-001.png)
-![第 1 页截图](images/img-001-002.png)
-
-### 第 5 页
-![第 5 页截图](images/img-005-004.png)
-![第 5 页截图](images/img-005-005.png)
-![第 5 页截图](images/img-005-006.png)
-![第 5 页截图](images/img-005-007.png)
-
-### 第 31 页
-![第 31 页截图](images/img-031-008.png)
-
-### 第 33 页
-![第 33 页截图](images/img-033-009.png)
-![第 33 页截图](images/img-033-010.png)
-![第 33 页截图](images/img-033-011.png)
-![第 33 页截图](images/img-033-012.png)
-
-### 第 34 页
-![第 34 页截图](images/img-034-013.png)
-
-### 第 35 页
-![第 35 页截图](images/img-035-014.png)
-![第 35 页截图](images/img-035-015.png)
-
-### 第 36 页
-![第 36 页截图](images/img-036-016.png)
-![第 36 页截图](images/img-036-017.png)
-![第 36 页截图](images/img-036-018.png)
-![第 36 页截图](images/img-036-019.png)
-
-### 第 40 页
-![第 40 页截图](images/img-040-020.png)
-![第 40 页截图](images/img-040-021.png)
-
-### 第 41 页
-![第 41 页截图](images/img-041-022.png)
-![第 41 页截图](images/img-041-023.png)
-
-### 第 42 页
-![第 42 页截图](images/img-042-024.png)
-
-### 第 44 页
-![第 44 页截图](images/img-044-026.png)
-
-### 第 45 页
-![第 45 页截图](images/img-045-028.png)
-![第 45 页截图](images/img-045-029.png)
-
-### 第 46 页
-![第 46 页截图](images/img-046-030.png)
-
-### 第 47 页
-![第 47 页截图](images/img-047-031.png)
-![第 47 页截图](images/img-047-032.png)
-![第 47 页截图](images/img-047-033.png)
-
-### 第 48 页
-![第 48 页截图](images/img-048-034.png)
-![第 48 页截图](images/img-048-036.png)
-![第 48 页截图](images/img-048-038.png)
-![第 48 页截图](images/img-048-040.png)
-![第 48 页截图](images/img-048-042.png)
-![第 48 页截图](images/img-048-044.png)
-![第 48 页截图](images/img-048-052.png)
-![第 48 页截图](images/img-048-054.png)
-
-### 第 49 页
-![第 49 页截图](images/img-049-058.png)
-![第 49 页截图](images/img-049-059.png)
-![第 49 页截图](images/img-049-060.png)
-
-### 第 50 页
-![第 50 页截图](images/img-050-062.png)
-![第 50 页截图](images/img-050-064.png)
-![第 50 页截图](images/img-050-066.png)
-![第 50 页截图](images/img-050-068.png)
-![第 50 页截图](images/img-050-070.png)
-![第 50 页截图](images/img-050-072.png)
-![第 50 页截图](images/img-050-074.png)
-![第 50 页截图](images/img-050-076.png)
-![第 50 页截图](images/img-050-078.png)
-![第 50 页截图](images/img-050-080.png)
-![第 50 页截图](images/img-050-082.png)
-![第 50 页截图](images/img-050-084.png)
-![第 50 页截图](images/img-050-086.png)
-![第 50 页截图](images/img-050-088.png)
-![第 50 页截图](images/img-050-092.png)
-
-### 第 60 页
-![第 60 页截图](images/img-060-094.png)
-
-### 第 62 页
-![第 62 页截图](images/img-062-096.png)
-
-### 第 63 页
-![第 63 页截图](images/img-063-104.png)
-
-### 第 64 页
-![第 64 页截图](images/img-064-105.png)
-
-### 第 65 页
-![第 65 页截图](images/img-065-106.png)
-![第 65 页截图](images/img-065-108.png)
-![第 65 页截图](images/img-065-110.png)
-![第 65 页截图](images/img-065-112.png)
-![第 65 页截图](images/img-065-114.png)
-
-### 第 66 页
-![第 66 页截图](images/img-066-116.png)
-![第 66 页截图](images/img-066-117.png)
-
-### 第 67 页
-![第 67 页截图](images/img-067-118.png)
-
-### 第 68 页
-![第 68 页截图](images/img-068-119.png)
-
-### 第 69 页
-![第 69 页截图](images/img-069-120.png)
-
-### 第 74 页
 ![第 74 页截图](images/img-074-121.png)
-

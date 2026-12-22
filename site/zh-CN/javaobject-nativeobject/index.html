@@ -120,6 +120,8 @@ B4XPages 在《B4XPages 跨平台项目》手册中有详细说明。
 即使你只想在一个平台上开发，使用 B4XPages 库也很有价值，因为它能让程序流程更简单，尤其对 B4A 而言。</p>
 </li>
 </ul>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-001-001.png"/></p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-001-002.png"/></p>
 <h2 id="sec-2-总体说明"><a aria-hidden="true" class="heading-anchor" href="#sec-2-总体说明">#</a>2 总体说明</h2>
 <p>JavaObject 可用于访问 B4A 或 B4J 中未直接暴露的 Android/Java 对象或属性。
 B4A 和 B4J 使用相同的库。</p>
@@ -271,6 +273,11 @@ jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSelected"</span>
 <p>你也可以限制滚动次数：</p>
 <pre class="code-pre"><code class="language-b4x">jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setMarqueeRepeatLimit"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(Limit))</code></pre>
 <p>要熟练掌握这些用法，需要大量探索和测试。</p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-018.png"/></p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-019.png"/></p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-020.png"/></p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-021.png"/></p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-015-022.png"/></p>
 <h3 id="sec-3-3-b4a-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-b4a-示例">#</a>3.3 B4A 示例</h3>
 <p>以下部分示例来自论坛中的 View Utils 等线程。</p>
 <h4 id="sec-3-3-1-获取-b4a-context"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-1-获取-b4a-context">#</a>3.3.1 获取 B4A Context</h4>
@@ -578,6 +585,9 @@ jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setHorizontallySc
 <h3 id="sec-4-2-如何使用"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-如何使用">#</a>4.2 如何使用</h3>
 <p>你需要查看 Java 文档。</p>
 <p>在左上角可以找到所有包 (Packages)，其下方是所有类 (Classes)。</p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-030-028.png"/></p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-030-031.png"/></p>
+<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-030-030.png"/></p>
 <h3 id="sec-4-3-b4j-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-4-3-b4j-示例">#</a>4.3 B4J 示例</h3>
 <p>相关论坛示例：</p>
 <ul>
@@ -712,18 +722,6 @@ jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTextAlignment"</
    attr.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setObject:forKey:"</span>, <span class="tok-t">Array</span>(no.<span class="tok-f">ColorToUIColor</span>(Color), <span class="tok-s">"NSColor"</span>))
    no.<span class="tok-f">GetField</span>(<span class="tok-s">"navigationBar"</span>).<span class="tok-f">SetField</span>(<span class="tok-s">"titleTextAttributes"</span>, attr)
 <span class="tok-k">End Sub</span></code></pre>
-<h3 id="sec-5-4-原文补充截图"><a aria-hidden="true" class="heading-anchor" href="#sec-5-4-原文补充截图">#</a>5.4 原文补充截图</h3>
-<p>以下截图来自原书对应章节，供对照参考：</p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-001-001.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-001-002.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-018.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-019.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-020.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-014-021.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-015-022.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-030-028.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-030-030.png"/></p>
-<p><img alt="原文截图" decoding="async" loading="lazy" src="images/img-030-031.png"/></p>
 
       </article>
     <footer class="page-footer">
@@ -745,7 +743,7 @@ jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTextAlignment"</
       
   <aside class="toc" id="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-总体说明">2 总体说明</a></li><li class="toc-l2"><a href="#sec-3-b4a-javaobject">3 B4A JavaObject</a><ul><li class="toc-l3"><a href="#sec-3-1-b4a-javaobject-方法">3.1 B4A JavaObject 方法</a></li><li class="toc-l3"><a href="#sec-3-2-如何使用">3.2 如何使用</a></li><li class="toc-l3"><a href="#sec-3-3-b4a-示例">3.3 B4A 示例</a></li></ul></li><li class="toc-l2"><a href="#sec-4-b4j-javaobject">4 B4J JavaObject</a><ul><li class="toc-l3"><a href="#sec-4-1-b4j-javaobject-方法">4.1 B4J JavaObject 方法</a></li><li class="toc-l3"><a href="#sec-4-2-如何使用">4.2 如何使用</a></li><li class="toc-l3"><a href="#sec-4-3-b4j-示例">4.3 B4J 示例</a></li></ul></li><li class="toc-l2"><a href="#sec-5-b4i-nativeobject">5 B4i NativeObject</a><ul><li class="toc-l3"><a href="#sec-5-1-b4i-nativeobject-方法">5.1 B4i NativeObject 方法</a></li><li class="toc-l3"><a href="#sec-5-2-如何使用">5.2 如何使用</a></li><li class="toc-l3"><a href="#sec-5-3-b4i-示例">5.3 B4i 示例</a></li><li class="toc-l3"><a href="#sec-5-4-原文补充截图">5.4 原文补充截图</a></li></ul></li></ul>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-总体说明">2 总体说明</a></li><li class="toc-l2"><a href="#sec-3-b4a-javaobject">3 B4A JavaObject</a><ul><li class="toc-l3"><a href="#sec-3-1-b4a-javaobject-方法">3.1 B4A JavaObject 方法</a></li><li class="toc-l3"><a href="#sec-3-2-如何使用">3.2 如何使用</a></li><li class="toc-l3"><a href="#sec-3-3-b4a-示例">3.3 B4A 示例</a></li></ul></li><li class="toc-l2"><a href="#sec-4-b4j-javaobject">4 B4J JavaObject</a><ul><li class="toc-l3"><a href="#sec-4-1-b4j-javaobject-方法">4.1 B4J JavaObject 方法</a></li><li class="toc-l3"><a href="#sec-4-2-如何使用">4.2 如何使用</a></li><li class="toc-l3"><a href="#sec-4-3-b4j-示例">4.3 B4J 示例</a></li></ul></li><li class="toc-l2"><a href="#sec-5-b4i-nativeobject">5 B4i NativeObject</a><ul><li class="toc-l3"><a href="#sec-5-1-b4i-nativeobject-方法">5.1 B4i NativeObject 方法</a></li><li class="toc-l3"><a href="#sec-5-2-如何使用">5.2 如何使用</a></li><li class="toc-l3"><a href="#sec-5-3-b4i-示例">5.3 B4i 示例</a></li></ul></li></ul>
   </aside>
   </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">

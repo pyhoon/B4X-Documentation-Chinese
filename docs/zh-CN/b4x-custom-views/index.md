@@ -27,6 +27,16 @@ translation_status: "published"
 
 示例项目按 B4XPages 项目结构组织：B4A、B4i、B4J 文件夹 + `Shared Files`。
 
+![第 1 页截图](images/img-001-000.png)
+
+![第 1 页截图](images/img-001-001.png)
+
+![第 1 页截图](images/img-001-002.png)
+
+![第 5 页截图](images/img-005-004.png)
+
+![第 5 页截图](images/img-005-005.png)
+
 ## 2 类模块
 
 B4X 中有两种类模块：
@@ -75,6 +85,18 @@ End Sub
 
 通过 `Project`（项目）> `Add New Module`（添加新模块）> `Class module`（类模块）添加。
 
+![第 8 页截图](images/img-008-006.png)
+
+![第 8 页截图](images/img-008-007.png)
+
+![第 8 页截图](images/img-008-008.png)
+
+![第 8 页截图](images/img-008-011.png)
+
+![第 8 页截图](images/img-008-009.png)
+
+![第 8 页截图](images/img-008-010.png)
+
 #### 2.1.2 多态
 
 不同类可实现相同的公共接口，从而以统一方式调用。
@@ -111,6 +133,10 @@ CustomView 是可在 Designer 中使用或通过代码添加的可复用视图�
 
 - 平台特定 CustomView
 - XUI 跨平台 CustomView（推荐）
+
+![第 14 页截图](images/img-014-012.png)
+
+![第 14 页截图](images/img-014-013.png)
 
 ### 4.2 CustomView 类结构
 
@@ -249,6 +275,10 @@ End If
 #Event: Click
 ```
 
+![第 24 页截图](images/img-024-014.png)
+
+![第 24 页截图](images/img-024-015.png)
+
 #### 4.5.3 调用模块中的代码
 
 ```b4x
@@ -260,6 +290,8 @@ End Sub
 ### 4.6 Designer 中的自定义视图与属性
 
 在 Designer（可视化设计器）中添加 CustomView 后，可在属性面板中设置 `#DesignerProperty` 定义的属性。
+
+![第 25 页截图](images/img-025-016.png)
 
 ### 4.7 给 CustomView 添加布局
 
@@ -283,6 +315,14 @@ B4XLibrary 是跨平台库格式。可将类模块、布局和资源打包为 `.
 
 可使用 b4xlib2XML 工具生成帮助文件供 B4X Help Viewer 使用。
 
+![第 31 页截图](images/img-031-021.png)
+
+![第 31 页截图](images/img-031-022.png)
+
+![第 33 页截图](images/img-033-025.png)
+
+![第 33 页截图](images/img-033-023.png)
+
 #### 4.8.2 编译为平台专用库
 
 也可编译为 jar/xml（B4A/B4J）或 iOS 库（B4i）等平台专用格式，但跨平台推荐 `.b4xlib`。
@@ -302,13 +342,31 @@ B4XLibrary 是跨平台库格式。可将类模块、布局和资源打包为 `.
 
 可作为类说明显示。
 
+![第 41 页截图](images/img-041-037.png)
+
 #### 4.10.2 例程前的注释
 
 会显示在 IDE 提示中。
 
+![第 41 页截图](images/img-041-039.png)
+
 #### 4.10.3 事件例程前的注释
 
 用于说明事件参数与用途。
+
+![第 42 页截图](images/img-042-040.png)
+
+![第 42 页截图](images/img-042-041.png)
+
+![第 42 页截图](images/img-042-042.png)
+
+![第 42 页截图](images/img-042-043.png)
+
+![第 42 页截图](images/img-042-044.png)
+
+![第 42 页截图](images/img-042-045.png)
+
+![第 42 页截图](images/img-042-046.png)
 
 ### 4.11 XUI CustomViews
 
@@ -340,6 +398,10 @@ Public Sub DesignerCreateView (Base As Object, Lbl As Label, Props As Map)
 End Sub
 ```
 
+![第 43 页截图](images/img-043-047.png)
+
+![第 44 页截图](images/img-044-048.png)
+
 ### 4.12 GetView
 
 如果 CustomView 包含多个视图，可提供方法返回内部视图引用。
@@ -347,6 +409,48 @@ End Sub
 ### 4.13 在代码中添加多个 CustomView
 
 可循环创建多个实例并设置不同属性/事件名前缀。
+
+![第 26 页截图](images/img-026-018.png)
+
+![第 26 页截图](images/img-026-017.png)
+
+![第 26 页截图](images/img-026-019.png)
+
+![第 26 页截图](images/img-026-020.png)
+
+![第 34 页截图](images/img-034-027.png)
+
+![第 34 页截图](images/img-034-026.png)
+
+![第 34 页截图](images/img-034-028.png)
+
+![第 36 页截图](images/img-036-029.png)
+
+![第 36 页截图](images/img-036-030.png)
+
+![第 36 页截图](images/img-036-031.png)
+
+![第 36 页截图](images/img-036-032.png)
+
+![第 36 页截图](images/img-036-033.png)
+
+![第 38 页截图](images/img-038-034.png)
+
+![第 38 页截图](images/img-038-035.png)
+
+![第 38 页截图](images/img-038-036.png)
+
+![第 45 页截图](images/img-045-049.png)
+
+![第 45 页截图](images/img-045-050.png)
+
+![第 45 页截图](images/img-045-051.png)
+
+![第 45 页截图](images/img-045-052.png)
+
+![第 48 页截图](images/img-048-053.png)
+
+![第 49 页截图](images/img-049-054.png)
 
 ## 5 第一个示例：xCustomButton
 
@@ -415,6 +519,8 @@ End If
 
 提供 `getText`/`setText` 等属性。
 
+![第 59 页截图](images/img-059-059.png)
+
 ### 5.12 主代码
 
 #### 5.12.1 Globals
@@ -438,6 +544,14 @@ End Sub
 ### 5.14 创建 b4xlib 库
 
 将类打包为 `.b4xlib` 以便复用。
+
+![第 50 页截图](images/img-050-057.png)
+
+![第 50 页截图](images/img-050-055.png)
+
+![第 62 页截图](images/img-062-060.png)
+
+![第 62 页截图](images/img-062-062.png)
 
 ## 6 XUI xLimitBar
 
@@ -475,6 +589,10 @@ End Sub
 
 初始化状态与游标。
 
+![第 70 页截图](images/img-070-069.png)
+
+![第 70 页截图](images/img-070-070.png)
+
 ### 6.10 绘制背景和背景线
 
 使用 `B4XCanvas` 绘制。
@@ -498,122 +616,16 @@ End Sub
 > 说明：本章为 Phase 2 初稿，已覆盖 CustomView 的核心结构与两个示例的主流程；原书中的逐步截图和完整源码细节可在后续校订时继续补齐。
 
 
-## 附录：原文截图（按页补充）
-以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
-
-### 第 1 页
-![第 1 页截图](images/img-001-000.png)
-![第 1 页截图](images/img-001-001.png)
-![第 1 页截图](images/img-001-002.png)
-
-### 第 5 页
-![第 5 页截图](images/img-005-004.png)
-![第 5 页截图](images/img-005-005.png)
-
-### 第 8 页
-![第 8 页截图](images/img-008-006.png)
-![第 8 页截图](images/img-008-007.png)
-![第 8 页截图](images/img-008-008.png)
-![第 8 页截图](images/img-008-009.png)
-![第 8 页截图](images/img-008-010.png)
-![第 8 页截图](images/img-008-011.png)
-
-### 第 14 页
-![第 14 页截图](images/img-014-012.png)
-![第 14 页截图](images/img-014-013.png)
-
-### 第 24 页
-![第 24 页截图](images/img-024-014.png)
-![第 24 页截图](images/img-024-015.png)
-
-### 第 25 页
-![第 25 页截图](images/img-025-016.png)
-
-### 第 26 页
-![第 26 页截图](images/img-026-017.png)
-![第 26 页截图](images/img-026-018.png)
-![第 26 页截图](images/img-026-019.png)
-![第 26 页截图](images/img-026-020.png)
-
-### 第 31 页
-![第 31 页截图](images/img-031-021.png)
-![第 31 页截图](images/img-031-022.png)
-
-### 第 33 页
-![第 33 页截图](images/img-033-023.png)
-![第 33 页截图](images/img-033-025.png)
-
-### 第 34 页
-![第 34 页截图](images/img-034-026.png)
-![第 34 页截图](images/img-034-027.png)
-![第 34 页截图](images/img-034-028.png)
-
-### 第 36 页
-![第 36 页截图](images/img-036-029.png)
-![第 36 页截图](images/img-036-030.png)
-![第 36 页截图](images/img-036-031.png)
-![第 36 页截图](images/img-036-032.png)
-![第 36 页截图](images/img-036-033.png)
-
-### 第 38 页
-![第 38 页截图](images/img-038-034.png)
-![第 38 页截图](images/img-038-035.png)
-![第 38 页截图](images/img-038-036.png)
-
-### 第 41 页
-![第 41 页截图](images/img-041-037.png)
-![第 41 页截图](images/img-041-039.png)
-
-### 第 42 页
-![第 42 页截图](images/img-042-040.png)
-![第 42 页截图](images/img-042-041.png)
-![第 42 页截图](images/img-042-042.png)
-![第 42 页截图](images/img-042-043.png)
-![第 42 页截图](images/img-042-044.png)
-![第 42 页截图](images/img-042-045.png)
-![第 42 页截图](images/img-042-046.png)
-
-### 第 43 页
-![第 43 页截图](images/img-043-047.png)
-
-### 第 44 页
-![第 44 页截图](images/img-044-048.png)
-
-### 第 45 页
-![第 45 页截图](images/img-045-049.png)
-![第 45 页截图](images/img-045-050.png)
-![第 45 页截图](images/img-045-051.png)
-![第 45 页截图](images/img-045-052.png)
-
-### 第 48 页
-![第 48 页截图](images/img-048-053.png)
-
-### 第 49 页
-![第 49 页截图](images/img-049-054.png)
-
-### 第 50 页
-![第 50 页截图](images/img-050-055.png)
-![第 50 页截图](images/img-050-057.png)
-
-### 第 59 页
-![第 59 页截图](images/img-059-059.png)
-
-### 第 62 页
-![第 62 页截图](images/img-062-060.png)
-![第 62 页截图](images/img-062-062.png)
-
-### 第 63 页
-![第 63 页截图](images/img-063-063.png)
 ![第 63 页截图](images/img-063-064.png)
+
+![第 63 页截图](images/img-063-063.png)
+
 ![第 63 页截图](images/img-063-065.png)
+
 ![第 63 页截图](images/img-063-066.png)
+
 ![第 63 页截图](images/img-063-067.png)
+
 ![第 63 页截图](images/img-063-068.png)
 
-### 第 70 页
-![第 70 页截图](images/img-070-069.png)
-![第 70 页截图](images/img-070-070.png)
-
-### 第 76 页
 ![第 76 页截图](images/img-076-071.png)
-

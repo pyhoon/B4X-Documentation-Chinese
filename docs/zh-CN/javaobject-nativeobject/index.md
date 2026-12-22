@@ -61,6 +61,10 @@ ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 | 以�
   B4XPages 在《B4XPages 跨平台项目》手册中有详细说明。
   即使你只想在一个平台上开发，使用 B4XPages 库也很有价值，因为它能让程序流程更简单，尤其对 B4A 而言。
 
+![原文截图](images/img-001-001.png)
+
+![原文截图](images/img-001-002.png)
+
 ## 2 总体说明
 
 JavaObject 可用于访问 B4A 或 B4J 中未直接暴露的 Android/Java 对象或属性。
@@ -307,6 +311,16 @@ jo.RunMethod("setMarqueeRepeatLimit", Array As Object(Limit))
 ```
 
 要熟练掌握这些用法，需要大量探索和测试。
+
+![原文截图](images/img-014-018.png)
+
+![原文截图](images/img-014-019.png)
+
+![原文截图](images/img-014-020.png)
+
+![原文截图](images/img-014-021.png)
+
+![原文截图](images/img-015-022.png)
 
 ### 3.3 B4A 示例
 
@@ -785,6 +799,12 @@ End Sub
 
 在左上角可以找到所有包 (Packages)，其下方是所有类 (Classes)。
 
+![原文截图](images/img-030-028.png)
+
+![原文截图](images/img-030-031.png)
+
+![原文截图](images/img-030-030.png)
+
 ### 4.3 B4J 示例
 
 相关论坛示例：
@@ -1022,28 +1042,3 @@ Private Sub SetNavigationBarTextColor(Color As Int)
    no.GetField("navigationBar").SetField("titleTextAttributes", attr)
 End Sub
 ```
-
-
-### 5.4 原文补充截图
-
-以下截图来自原书对应章节，供对照参考：
-
-![原文截图](images/img-001-001.png)
-
-![原文截图](images/img-001-002.png)
-
-![原文截图](images/img-014-018.png)
-
-![原文截图](images/img-014-019.png)
-
-![原文截图](images/img-014-020.png)
-
-![原文截图](images/img-014-021.png)
-
-![原文截图](images/img-015-022.png)
-
-![原文截图](images/img-030-028.png)
-
-![原文截图](images/img-030-030.png)
-
-![原文截图](images/img-030-031.png)

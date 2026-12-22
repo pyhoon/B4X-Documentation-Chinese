@@ -88,6 +88,12 @@
 <h2 id="sec-1-b4x-平台"><a aria-hidden="true" class="heading-anchor" href="#sec-1-b4x-平台">#</a>1 B4X 平台</h2>
 <p>B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R）。本手册介绍 B4A、B4i、B4J 中的图形与绘制，以及 XUI/BitmapCreator 相关内容。</p>
 <p><img alt="B4X 平台" decoding="async" loading="lazy" src="images/img-001-000.png"/></p>
+<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-001.png"/></p>
+<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-002.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-004.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-005.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-006.png"/></p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-007.png"/></p>
 <h2 id="sec-2-图形-绘制"><a aria-hidden="true" class="heading-anchor" href="#sec-2-图形-绘制">#</a>2 图形 / 绘制</h2>
 <p>本指南介绍 B4X 语言中的图形与绘制。示例源码包含 B4A、B4i、B4J 三个平台版本。</p>
 <h3 id="sec-2-1-概述"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-概述">#</a>2.1 概述</h3>
@@ -199,30 +205,69 @@ bc.<span class="tok-f">DrawRect</span>(bc.TargetRect, xui.Color_White, <span cla
 cvs.<span class="tok-f">Initialize</span>(pnl)</code></pre>
 <h4 id="sec-2-7-3-画线"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-3-画线">#</a>2.7.3 画线</h4>
 <pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawLine</span>(10dip, 10dip, 200dip, 10dip, xui.Color_Black, 2dip)</code></pre>
+<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-009.png"/></p>
+<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-010.png"/></p>
 <h4 id="sec-2-7-4-画矩形"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-4-画矩形">#</a>2.7.4 画矩形</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> r <span class="tok-k">As</span> B4XRect
 r.<span class="tok-f">Initialize</span>(10dip, 20dip, 200dip, 120dip)
 cvs.<span class="tok-f">DrawRect</span>(r, xui.Color_Blue, <span class="tok-k">False</span>, 2dip)</code></pre>
+<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-012.png"/></p>
+<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-011.png"/></p>
 <h4 id="sec-2-7-5-画圆"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-5-画圆">#</a>2.7.5 画圆</h4>
 <pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawCircle</span>(100dip, 100dip, 40dip, xui.Color_Red, <span class="tok-k">True</span>, 1dip)</code></pre>
+<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-013.png"/></p>
 <h4 id="sec-2-7-6-画文本"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-6-画文本">#</a>2.7.6 画文本</h4>
 <pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawText</span>(<span class="tok-s">"B4X"</span>, 20dip, 180dip, xui.<span class="tok-f">CreateDefaultBoldFont</span>(<span class="tok-n">20</span>), xui.Color_Black, <span class="tok-s">"LEFT"</span>)
 cvs.Invalidate</code></pre>
+<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-008.png"/></p>
+<p><img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-014.png"/></p>
+<p><img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-015.png"/></p>
 <h3 id="sec-2-8-绘图程序-simpledrawmethods"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-绘图程序-simpledrawmethods">#</a>2.8 绘图程序：SimpleDrawMethods</h3>
 <p>示例演示多种绘制方法组合（线、矩形、圆、文本、路径等）。</p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-016.png"/></p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-017.png"/></p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-018.png"/></p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-019.png"/></p>
+<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-020.png"/></p>
+<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-021.png"/></p>
 <h3 id="sec-2-9-bitmapcreator-示例程序"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-bitmapcreator-示例程序">#</a>2.9 BitmapCreator 示例程序</h3>
 <h4 id="sec-2-9-1-bitmapcreatordemo1"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-bitmapcreatordemo1">#</a>2.9.1 BitmapCreatorDemo1</h4>
 <p>演示像素处理与绘制。</p>
 <h5 id="sec-2-9-1-1-去除绿色"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-1-去除绿色">#</a>2.9.1.1 去除绿色</h5>
 <p>通过遍历像素并修改颜色分量实现。</p>
+<p><img alt="第 42 页截图" decoding="async" loading="lazy" src="images/img-042-024.png"/></p>
 <h4 id="sec-2-9-2-bitmapcreatordemo2"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-2-bitmapcreatordemo2">#</a>2.9.2 BitmapCreatorDemo2</h4>
 <p>演示 B4XCanvas 与 BitmapCreator 的对比。</p>
+<p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-022.png"/></p>
+<p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-023.png"/></p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-028.png"/></p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-029.png"/></p>
+<p><img alt="第 46 页截图" decoding="async" loading="lazy" src="images/img-046-030.png"/></p>
+<p><img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-031.png"/></p>
+<p><img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-032.png"/></p>
+<p><img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-033.png"/></p>
+<p><img alt="第 44 页截图" decoding="async" loading="lazy" src="images/img-044-026.png"/></p>
 <h2 id="sec-3-图表-graphs"><a aria-hidden="true" class="heading-anchor" href="#sec-3-图表-graphs">#</a>3 图表（Graphs）</h2>
 <p>本章展示如何使用 Canvas/BitmapCreator 绘制自定义图表（坐标轴、网格、刻度、曲线）。</p>
 <h3 id="sec-3-1-图表变量定义"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-图表变量定义">#</a>3.1 图表变量定义</h3>
 <p>定义图表区域、边距、数据范围等变量。</p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-062.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-066.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-064.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-074.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-070.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-068.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-076.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-072.png"/></p>
 <h3 id="sec-3-2-网格变量定义"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-网格变量定义">#</a>3.2 网格变量定义</h3>
 <p>定义网格线数量、颜色、步长等。</p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-078.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-082.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-080.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-088.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-084.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-092.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-086.png"/></p>
 <h3 id="sec-3-3-源代码"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-源代码">#</a>3.3 源代码</h3>
 <p>核心步骤：</p>
 <ol>
@@ -244,6 +289,28 @@ cvs.Invalidate</code></pre>
 <span class="tok-k">Private</span> <span class="tok-k">Sub</span> DrawCurves
 <span class="tok-k">End Sub</span></code></pre>
 <p>（完整实现见原书源码，跨平台版本在 B4A/B4i/B4J 文件夹中。）</p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-034.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-042.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-036.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-044.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-054.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-052.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-040.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-038.png"/></p>
+<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-058.png"/></p>
+<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-059.png"/></p>
+<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-060.png"/></p>
+<p><img alt="第 60 页截图" decoding="async" loading="lazy" src="images/img-060-094.png"/></p>
+<p><img alt="第 62 页截图" decoding="async" loading="lazy" src="images/img-062-096.png"/></p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-104.png"/></p>
+<p><img alt="第 64 页截图" decoding="async" loading="lazy" src="images/img-064-105.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-106.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-112.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-108.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-110.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-114.png"/></p>
+<p><img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-116.png"/></p>
+<p><img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-117.png"/></p>
 <h2 id="sec-4-xgraph-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-4-xgraph-xui-customview">#</a>4 xGraph XUI CustomView</h2>
 <p><code>xGraph</code> 是基于 XUI 的图表自定义视图，可在 B4A、B4i、B4J 中复用。</p>
 <h2 id="sec-5-xchart-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-5-xchart-xui-customview">#</a>5 xChart XUI CustomView</h2>
@@ -257,12 +324,15 @@ cvs.Invalidate</code></pre>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> cd <span class="tok-k">As</span> ColorDrawable
 cd.<span class="tok-f">Initialize</span>(Colors.LightGray, 10dip)
 Button1.Background = cd</code></pre>
+<p><img alt="第 67 页截图" decoding="async" loading="lazy" src="images/img-067-118.png"/></p>
 <h4 id="sec-7-1-2-gradientdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-2-gradientdrawable">#</a>7.1.2 GradientDrawable</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Dim</span> gd <span class="tok-k">As</span> GradientDrawable
 gd.<span class="tok-f">Initialize</span>(<span class="tok-s">"TR_BL"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Int</span>(Colors.White, Colors.Blue))
 Button1.Background = gd</code></pre>
+<p><img alt="第 68 页截图" decoding="async" loading="lazy" src="images/img-068-119.png"/></p>
 <h4 id="sec-7-1-3-bitmapdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-3-bitmapdrawable">#</a>7.1.3 BitmapDrawable</h4>
 <p>使用位图作为背景。</p>
+<p><img alt="第 69 页截图" decoding="async" loading="lazy" src="images/img-069-120.png"/></p>
 <h4 id="sec-7-1-4-statelistdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-4-statelistdrawable">#</a>7.1.4 StateListDrawable</h4>
 <p>用于按状态（按下、选中、禁用等）切换背景。</p>
 <h4 id="sec-7-1-5-ninepatchdrawable"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-5-ninepatchdrawable">#</a>7.1.5 NinePatchDrawable</h4>
@@ -270,105 +340,6 @@ Button1.Background = gd</code></pre>
 <blockquote>
 <p>说明：本章为 Phase 2 初稿，已覆盖图形手册的主要章节与关键代码；原书中大量截图与部分示例细节可在后续校订时继续补图与逐段精校。</p>
 </blockquote>
-<h2 id="附录-原文截图-按页补充"><a aria-hidden="true" class="heading-anchor" href="#附录-原文截图-按页补充">#</a>附录：原文截图（按页补充）</h2>
-<p>以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。</p>
-<h3 id="第-1-页"><a aria-hidden="true" class="heading-anchor" href="#第-1-页">#</a>第 1 页</h3>
-<p><img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-001.png"/>
-<img alt="第 1 页截图" decoding="async" loading="lazy" src="images/img-001-002.png"/></p>
-<h3 id="第-5-页"><a aria-hidden="true" class="heading-anchor" href="#第-5-页">#</a>第 5 页</h3>
-<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-004.png"/>
-<img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-005.png"/>
-<img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-006.png"/>
-<img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-007.png"/></p>
-<h3 id="第-31-页"><a aria-hidden="true" class="heading-anchor" href="#第-31-页">#</a>第 31 页</h3>
-<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-008.png"/></p>
-<h3 id="第-33-页"><a aria-hidden="true" class="heading-anchor" href="#第-33-页">#</a>第 33 页</h3>
-<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-009.png"/>
-<img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-010.png"/>
-<img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-011.png"/>
-<img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-012.png"/></p>
-<h3 id="第-34-页"><a aria-hidden="true" class="heading-anchor" href="#第-34-页">#</a>第 34 页</h3>
-<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-013.png"/></p>
-<h3 id="第-35-页"><a aria-hidden="true" class="heading-anchor" href="#第-35-页">#</a>第 35 页</h3>
-<p><img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-014.png"/>
-<img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-015.png"/></p>
-<h3 id="第-36-页"><a aria-hidden="true" class="heading-anchor" href="#第-36-页">#</a>第 36 页</h3>
-<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-016.png"/>
-<img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-017.png"/>
-<img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-018.png"/>
-<img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-019.png"/></p>
-<h3 id="第-40-页"><a aria-hidden="true" class="heading-anchor" href="#第-40-页">#</a>第 40 页</h3>
-<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-020.png"/>
-<img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-021.png"/></p>
-<h3 id="第-41-页"><a aria-hidden="true" class="heading-anchor" href="#第-41-页">#</a>第 41 页</h3>
-<p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-022.png"/>
-<img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-023.png"/></p>
-<h3 id="第-42-页"><a aria-hidden="true" class="heading-anchor" href="#第-42-页">#</a>第 42 页</h3>
-<p><img alt="第 42 页截图" decoding="async" loading="lazy" src="images/img-042-024.png"/></p>
-<h3 id="第-44-页"><a aria-hidden="true" class="heading-anchor" href="#第-44-页">#</a>第 44 页</h3>
-<p><img alt="第 44 页截图" decoding="async" loading="lazy" src="images/img-044-026.png"/></p>
-<h3 id="第-45-页"><a aria-hidden="true" class="heading-anchor" href="#第-45-页">#</a>第 45 页</h3>
-<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-028.png"/>
-<img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-029.png"/></p>
-<h3 id="第-46-页"><a aria-hidden="true" class="heading-anchor" href="#第-46-页">#</a>第 46 页</h3>
-<p><img alt="第 46 页截图" decoding="async" loading="lazy" src="images/img-046-030.png"/></p>
-<h3 id="第-47-页"><a aria-hidden="true" class="heading-anchor" href="#第-47-页">#</a>第 47 页</h3>
-<p><img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-031.png"/>
-<img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-032.png"/>
-<img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-033.png"/></p>
-<h3 id="第-48-页"><a aria-hidden="true" class="heading-anchor" href="#第-48-页">#</a>第 48 页</h3>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-034.png"/>
-<img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-036.png"/>
-<img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-038.png"/>
-<img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-040.png"/>
-<img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-042.png"/>
-<img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-044.png"/>
-<img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-052.png"/>
-<img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-054.png"/></p>
-<h3 id="第-49-页"><a aria-hidden="true" class="heading-anchor" href="#第-49-页">#</a>第 49 页</h3>
-<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-058.png"/>
-<img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-059.png"/>
-<img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-060.png"/></p>
-<h3 id="第-50-页"><a aria-hidden="true" class="heading-anchor" href="#第-50-页">#</a>第 50 页</h3>
-<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-062.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-064.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-066.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-068.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-070.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-072.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-074.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-076.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-078.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-080.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-082.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-084.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-086.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-088.png"/>
-<img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-092.png"/></p>
-<h3 id="第-60-页"><a aria-hidden="true" class="heading-anchor" href="#第-60-页">#</a>第 60 页</h3>
-<p><img alt="第 60 页截图" decoding="async" loading="lazy" src="images/img-060-094.png"/></p>
-<h3 id="第-62-页"><a aria-hidden="true" class="heading-anchor" href="#第-62-页">#</a>第 62 页</h3>
-<p><img alt="第 62 页截图" decoding="async" loading="lazy" src="images/img-062-096.png"/></p>
-<h3 id="第-63-页"><a aria-hidden="true" class="heading-anchor" href="#第-63-页">#</a>第 63 页</h3>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-104.png"/></p>
-<h3 id="第-64-页"><a aria-hidden="true" class="heading-anchor" href="#第-64-页">#</a>第 64 页</h3>
-<p><img alt="第 64 页截图" decoding="async" loading="lazy" src="images/img-064-105.png"/></p>
-<h3 id="第-65-页"><a aria-hidden="true" class="heading-anchor" href="#第-65-页">#</a>第 65 页</h3>
-<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-106.png"/>
-<img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-108.png"/>
-<img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-110.png"/>
-<img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-112.png"/>
-<img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-114.png"/></p>
-<h3 id="第-66-页"><a aria-hidden="true" class="heading-anchor" href="#第-66-页">#</a>第 66 页</h3>
-<p><img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-116.png"/>
-<img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-117.png"/></p>
-<h3 id="第-67-页"><a aria-hidden="true" class="heading-anchor" href="#第-67-页">#</a>第 67 页</h3>
-<p><img alt="第 67 页截图" decoding="async" loading="lazy" src="images/img-067-118.png"/></p>
-<h3 id="第-68-页"><a aria-hidden="true" class="heading-anchor" href="#第-68-页">#</a>第 68 页</h3>
-<p><img alt="第 68 页截图" decoding="async" loading="lazy" src="images/img-068-119.png"/></p>
-<h3 id="第-69-页"><a aria-hidden="true" class="heading-anchor" href="#第-69-页">#</a>第 69 页</h3>
-<p><img alt="第 69 页截图" decoding="async" loading="lazy" src="images/img-069-120.png"/></p>
-<h3 id="第-74-页"><a aria-hidden="true" class="heading-anchor" href="#第-74-页">#</a>第 74 页</h3>
 <p><img alt="第 74 页截图" decoding="async" loading="lazy" src="images/img-074-121.png"/></p>
 
       </article>
@@ -391,7 +362,7 @@ Button1.Background = gd</code></pre>
       
   <aside class="toc" id="toc" aria-label="本页目录">
     <div class="toc-title">本页目录</div>
-    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-图形-绘制">2 图形 / 绘制</a><ul><li class="toc-l3"><a href="#sec-2-1-概述">2.1 概述</a></li><li class="toc-l3"><a href="#sec-2-2-提示">2.2 提示</a></li><li class="toc-l3"><a href="#sec-2-3-canvas-对象">2.3 Canvas 对象</a></li><li class="toc-l3"><a href="#sec-2-4-绘制方法">2.4 绘制方法</a></li><li class="toc-l3"><a href="#sec-2-5-bitmapcreator">2.5 BitmapCreator</a></li><li class="toc-l3"><a href="#sec-2-6-bitmapcreatoreffects-b4xlib">2.6 BitmapCreatorEffects b4xlib</a></li><li class="toc-l3"><a href="#sec-2-7-绘图程序-第一步">2.7 绘图程序：第一步</a></li><li class="toc-l3"><a href="#sec-2-8-绘图程序-simpledrawmethods">2.8 绘图程序：SimpleDrawMethods</a></li><li class="toc-l3"><a href="#sec-2-9-bitmapcreator-示例程序">2.9 BitmapCreator 示例程序</a></li></ul></li><li class="toc-l2"><a href="#sec-3-图表-graphs">3 图表（Graphs）</a><ul><li class="toc-l3"><a href="#sec-3-1-图表变量定义">3.1 图表变量定义</a></li><li class="toc-l3"><a href="#sec-3-2-网格变量定义">3.2 网格变量定义</a></li><li class="toc-l3"><a href="#sec-3-3-源代码">3.3 源代码</a></li></ul></li><li class="toc-l2"><a href="#sec-4-xgraph-xui-customview">4 xGraph XUI CustomView</a></li><li class="toc-l2"><a href="#sec-5-xchart-xui-customview">5 xChart XUI CustomView</a></li><li class="toc-l2"><a href="#sec-6-xgauges-xui-customview">6 xGauges XUI CustomView</a></li><li class="toc-l2"><a href="#sec-7-b4a-视图背景绘制">7 B4A 视图背景绘制</a><ul><li class="toc-l3"><a href="#sec-7-1-view-drawables">7.1 View Drawables</a></li></ul></li><li class="toc-l2"><a href="#附录-原文截图-按页补充">附录：原文截图（按页补充）</a><ul><li class="toc-l3"><a href="#第-1-页">第 1 页</a></li><li class="toc-l3"><a href="#第-5-页">第 5 页</a></li><li class="toc-l3"><a href="#第-31-页">第 31 页</a></li><li class="toc-l3"><a href="#第-33-页">第 33 页</a></li><li class="toc-l3"><a href="#第-34-页">第 34 页</a></li><li class="toc-l3"><a href="#第-35-页">第 35 页</a></li><li class="toc-l3"><a href="#第-36-页">第 36 页</a></li><li class="toc-l3"><a href="#第-40-页">第 40 页</a></li><li class="toc-l3"><a href="#第-41-页">第 41 页</a></li><li class="toc-l3"><a href="#第-42-页">第 42 页</a></li><li class="toc-l3"><a href="#第-44-页">第 44 页</a></li><li class="toc-l3"><a href="#第-45-页">第 45 页</a></li><li class="toc-l3"><a href="#第-46-页">第 46 页</a></li><li class="toc-l3"><a href="#第-47-页">第 47 页</a></li><li class="toc-l3"><a href="#第-48-页">第 48 页</a></li><li class="toc-l3"><a href="#第-49-页">第 49 页</a></li><li class="toc-l3"><a href="#第-50-页">第 50 页</a></li><li class="toc-l3"><a href="#第-60-页">第 60 页</a></li><li class="toc-l3"><a href="#第-62-页">第 62 页</a></li><li class="toc-l3"><a href="#第-63-页">第 63 页</a></li><li class="toc-l3"><a href="#第-64-页">第 64 页</a></li><li class="toc-l3"><a href="#第-65-页">第 65 页</a></li><li class="toc-l3"><a href="#第-66-页">第 66 页</a></li><li class="toc-l3"><a href="#第-67-页">第 67 页</a></li><li class="toc-l3"><a href="#第-68-页">第 68 页</a></li><li class="toc-l3"><a href="#第-69-页">第 69 页</a></li><li class="toc-l3"><a href="#第-74-页">第 74 页</a></li></ul></li></ul>
+    <ul class="toc-list"><li class="toc-l2"><a href="#sec-1-b4x-平台">1 B4X 平台</a></li><li class="toc-l2"><a href="#sec-2-图形-绘制">2 图形 / 绘制</a><ul><li class="toc-l3"><a href="#sec-2-1-概述">2.1 概述</a></li><li class="toc-l3"><a href="#sec-2-2-提示">2.2 提示</a></li><li class="toc-l3"><a href="#sec-2-3-canvas-对象">2.3 Canvas 对象</a></li><li class="toc-l3"><a href="#sec-2-4-绘制方法">2.4 绘制方法</a></li><li class="toc-l3"><a href="#sec-2-5-bitmapcreator">2.5 BitmapCreator</a></li><li class="toc-l3"><a href="#sec-2-6-bitmapcreatoreffects-b4xlib">2.6 BitmapCreatorEffects b4xlib</a></li><li class="toc-l3"><a href="#sec-2-7-绘图程序-第一步">2.7 绘图程序：第一步</a></li><li class="toc-l3"><a href="#sec-2-8-绘图程序-simpledrawmethods">2.8 绘图程序：SimpleDrawMethods</a></li><li class="toc-l3"><a href="#sec-2-9-bitmapcreator-示例程序">2.9 BitmapCreator 示例程序</a></li></ul></li><li class="toc-l2"><a href="#sec-3-图表-graphs">3 图表（Graphs）</a><ul><li class="toc-l3"><a href="#sec-3-1-图表变量定义">3.1 图表变量定义</a></li><li class="toc-l3"><a href="#sec-3-2-网格变量定义">3.2 网格变量定义</a></li><li class="toc-l3"><a href="#sec-3-3-源代码">3.3 源代码</a></li></ul></li><li class="toc-l2"><a href="#sec-4-xgraph-xui-customview">4 xGraph XUI CustomView</a></li><li class="toc-l2"><a href="#sec-5-xchart-xui-customview">5 xChart XUI CustomView</a></li><li class="toc-l2"><a href="#sec-6-xgauges-xui-customview">6 xGauges XUI CustomView</a></li><li class="toc-l2"><a href="#sec-7-b4a-视图背景绘制">7 B4A 视图背景绘制</a><ul><li class="toc-l3"><a href="#sec-7-1-view-drawables">7.1 View Drawables</a></li></ul></li></ul>
   </aside>
   </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">

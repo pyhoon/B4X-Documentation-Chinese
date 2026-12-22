@@ -37,6 +37,18 @@ ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 | 以�
 - **B4R** — Arduino / ESP8266
 - **B4XPages** — 用于在 B4A、B4i 和 B4J 之间开发跨平台项目的内部库。
 
+![第 1 页截图](images/img-001-001.png)
+
+![第 1 页截图](images/img-001-002.png)
+
+![第 4 页截图](images/img-004-004.png)
+
+![第 4 页截图](images/img-004-005.png)
+
+![第 4 页截图](images/img-004-006.png)
+
+![第 4 页截图](images/img-004-007.png)
+
 ## 2 第一步
 
 本指南展示了为 B4A、B4i 和 B4J 开发跨平台项目的最佳实践，目标是尽可能复用相同代码。
@@ -121,6 +133,12 @@ End Sub
 
 建议添加在章节“从其他平台启动 IDE”中描述的三行代码，方便在不同 IDE 间切换。
 
+![第 6 页截图](images/img-006-013.png)
+
+![第 6 页截图](images/img-006-012.png)
+
+![第 6 页截图](images/img-006-010.png)
+
 ### 3.6.1 B4XPage 事件
 
 B4XPagesManager 对象中可以看到与页面相关的事件列表。事件名统一为 `B4XPage` 前缀。
@@ -151,6 +169,18 @@ Private Sub B4XPage_CloseRequest As ResumableSub
    Return False
 End Sub
 ```
+
+![第 16 页截图](images/img-016-043.png)
+
+![第 16 页截图](images/img-016-042.png)
+
+![第 16 页截图](images/img-016-038.png)
+
+![第 16 页截图](images/img-016-039.png)
+
+![第 16 页截图](images/img-016-040.png)
+
+![第 16 页截图](images/img-016-041.png)
 
 ### 3.6.2 B4XPage 方法
 
@@ -210,6 +240,8 @@ Private Page3ID As String = B4XPages.GetPageId(Page3)
 
 `%PROJECT_NAME%` 是保留关键字，表示当前项目名。
 
+![第 19 页截图](images/img-019-044.png)
+
 ### 3.6.4 生成项目 zip 文件
 
 可使用以下链接导出 zip：
@@ -217,6 +249,46 @@ Private Page3ID As String = B4XPages.GetPageId(Page3)
 ```b4x
 'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&Args=\%PROJECT_NAME%.zip
 ```
+
+![第 5 页截图](images/img-005-008.png)
+
+![第 10 页截图](images/img-010-014.png)
+
+![第 10 页截图](images/img-010-015.png)
+
+![第 10 页截图](images/img-010-016.png)
+
+![第 10 页截图](images/img-010-017.png)
+
+![第 11 页截图](images/img-011-018.png)
+
+![第 11 页截图](images/img-011-019.png)
+
+![第 11 页截图](images/img-011-023.png)
+
+![第 12 页截图](images/img-012-024.png)
+
+![第 12 页截图](images/img-012-025.png)
+
+![第 12 页截图](images/img-012-027.png)
+
+![第 12 页截图](images/img-012-026.png)
+
+![第 13 页截图](images/img-013-029.png)
+
+![第 13 页截图](images/img-013-037.png)
+
+![第 13 页截图](images/img-013-031.png)
+
+![第 13 页截图](images/img-013-033.png)
+
+![第 13 页截图](images/img-013-032.png)
+
+![第 13 页截图](images/img-013-034.png)
+
+![第 13 页截图](images/img-013-035.png)
+
+![第 13 页截图](images/img-013-036.png)
 
 ## 4 B4A / B4i / B4J / XUI 兼容性
 
@@ -250,6 +322,12 @@ Private Page3ID As String = B4XPages.GetPageId(Page3)
 操作方式：在一个平台的 Designer 中选择视图并复制，然后粘贴到另一个平台的 Designer。可能需要根据尺寸或颜色属性做少量调整。
 
 注意：复制 CustomView 前，请先在目标项目中勾选所需库，否则可能丢失视图。
+
+![第 21 页截图](images/img-021-046.png)
+
+![第 21 页截图](images/img-021-045.png)
+
+![第 21 页截图](images/img-021-047.png)
 
 ### 5.2 在页面之间移动视图
 
@@ -288,6 +366,22 @@ Page2.lblTest.Text = "Page 3 was displayed."
 - B4X 平台自带模板包括 `B4XPages.b4xtemplate`、`B4XTurtle.b4xtemplate`。
 - 可自定义模板以包含 `%PROJECT_NAME%` 相关的 IDE 跳转与 zip 导出链接。
 
+![第 24 页截图](images/img-024-048.png)
+
+![第 25 页截图](images/img-025-051.png)
+
+![第 25 页截图](images/img-025-049.png)
+
+![第 25 页截图](images/img-025-050.png)
+
+![第 26 页截图](images/img-026-052.png)
+
+![第 26 页截图](images/img-026-053.png)
+
+![第 26 页截图](images/img-026-055.png)
+
+![第 26 页截图](images/img-026-056.png)
+
 ## 8 两页项目示例：B4XPagesTwoPages
 
 本章演示一个包含两个页面的 B4XPages 项目（B4XTwoPages）。
@@ -300,17 +394,45 @@ Page2.lblTest.Text = "Page 3 was displayed."
 4. 在 MainPage 中创建并添加第二页。
 5. 通过按钮切换页面。
 
+![第 28 页截图](images/img-028-062.png)
+
+![第 28 页截图](images/img-028-063.png)
+
+![第 28 页截图](images/img-028-064.png)
+
 ### 8.2 项目设置
 
 按常规 B4XPages 项目结构组织：B4A/B4i/B4J 三个平台文件夹 + `Shared Files` + `B4XMainPage.bas`。
+
+![第 30 页截图](images/img-030-065.png)
+
+![第 30 页截图](images/img-030-066.png)
+
+![第 30 页截图](images/img-030-067.png)
+
+![第 30 页截图](images/img-030-069.png)
 
 ### 8.3 在 Build Configurations 中修改包名
 
 在 B4A/B4i 中，需要在构建配置 (Build Configurations) 中设置正确的包名 (Package name) / 应用标识符。
 
+![第 31 页截图](images/img-031-072.png)
+
+![第 31 页截图](images/img-031-071.png)
+
 ### 8.4 向项目添加新的 B4XPage
 
 添加一个新的类模块（例如 `B4XPage1`），并使用 B4XPage 模板代码。
+
+![第 31 页截图](images/img-031-074.png)
+
+![第 31 页截图](images/img-031-079.png)
+
+![第 31 页截图](images/img-031-075.png)
+
+![第 31 页截图](images/img-031-076.png)
+
+![第 31 页截图](images/img-031-077.png)
 
 ### 8.5 B4XMainPage 代码
 
@@ -372,6 +494,10 @@ End Sub
 ```
 
 注意：不要将页面变量名与模块名写成同名（例如 `Private Page1 As Page1`），在 B4i 中会报错。
+
+![第 32 页截图](images/img-032-081.png)
+
+![第 32 页截图](images/img-032-082.png)
 
 ### 8.6 B4XPage1 代码
 
@@ -435,6 +561,20 @@ End Sub
 
 按住 Ctrl 并点击该行即可生成 zip。
 
+![第 27 页截图](images/img-027-060.png)
+
+![第 27 页截图](images/img-027-058.png)
+
+![第 37 页截图](images/img-037-084.png)
+
+![第 37 页截图](images/img-037-085.png)
+
+![第 37 页截图](images/img-037-086.png)
+
+![第 37 页截图](images/img-037-087.png)
+
+![第 37 页截图](images/img-037-088.png)
+
 ## 9 SecondProgram 项目的 B4XPages 版本
 
 本章说明如何将 SecondProgram 项目改造为 B4XPages 版本。
@@ -443,13 +583,37 @@ End Sub
 
 将公共代码移动到 `B4XMainPage`，平台特定代码保留在 Main 模块或按需隔离。
 
+![第 38 页截图](images/img-038-093.png)
+
+![第 38 页截图](images/img-038-094.png)
+
+![第 38 页截图](images/img-038-089.png)
+
+![第 38 页截图](images/img-038-090.png)
+
+![第 38 页截图](images/img-038-092.png)
+
 ### 9.2 B4J 代码适配
 
 B4J 中页面对应窗体 (Form)；使用 B4XPages 后由框架管理页面显示与生命周期事件。
 
+![第 41 页截图](images/img-041-106.png)
+
+![第 41 页截图](images/img-041-107.png)
+
+![第 41 页截图](images/img-041-108.png)
+
+![第 41 页截图](images/img-041-109.png)
+
+![第 41 页截图](images/img-041-110.png)
+
 ### 9.3 B4A 适配
 
 B4A 中多个页面由单个 Activity 承载的面板表示，避免了传统多 Activity 生命周期带来的复杂性。
+
+![第 43 页截图](images/img-043-111.png)
+
+![第 43 页截图](images/img-043-112.png)
 
 ### 9.4 B4i 适配
 
@@ -458,6 +622,24 @@ B4i 中页面由 NavBarController 中的页面表示。
 ### 9.5 结论
 
 B4XPages 让跨平台页面管理更统一，也让 B4A 的程序流程更接近 B4J/B4i。
+
+![第 39 页截图](images/img-039-095.png)
+
+![第 39 页截图](images/img-039-101.png)
+
+![第 39 页截图](images/img-039-096.png)
+
+![第 39 页截图](images/img-039-098.png)
+
+![第 39 页截图](images/img-039-100.png)
+
+![第 40 页截图](images/img-040-105.png)
+
+![第 40 页截图](images/img-040-102.png)
+
+![第 40 页截图](images/img-040-103.png)
+
+![第 40 页截图](images/img-040-104.png)
 
 ## 10 B4XPages：页面导航与程序流程
 
@@ -474,6 +656,8 @@ B4XPages 提供统一的页面栈与导航模型：
 
 B4XPagesNavBar 是与导航栏相关的示例/工具（见原文与论坛示例）。在跨平台项目中，可结合 B4XPages 管理页面，并按平台需要调整导航栏外观与行为。
 
+![第 45 页截图](images/img-045-114.png)
+
 ## 12 论坛中的其他项目
 
 可在 B4X 论坛中搜索 `B4XPages` 获取更多示例项目与模板。
@@ -482,153 +666,4 @@ B4XPagesNavBar 是与导航栏相关的示例/工具（见原文与论坛示例�
 - 官方文档与手册：<https://www.b4x.com/android/documentation.html>
 
 
-## 附录：原文截图（按页补充）
-以下为原书对应页面截图，供对照阅读（后续校订可逐步移动到对应章节）。
-
-### 第 1 页
-![第 1 页截图](images/img-001-001.png)
-![第 1 页截图](images/img-001-002.png)
-
-### 第 4 页
-![第 4 页截图](images/img-004-004.png)
-![第 4 页截图](images/img-004-005.png)
-![第 4 页截图](images/img-004-006.png)
-![第 4 页截图](images/img-004-007.png)
-
-### 第 5 页
-![第 5 页截图](images/img-005-008.png)
-
-### 第 6 页
-![第 6 页截图](images/img-006-010.png)
-![第 6 页截图](images/img-006-012.png)
-![第 6 页截图](images/img-006-013.png)
-
-### 第 10 页
-![第 10 页截图](images/img-010-014.png)
-![第 10 页截图](images/img-010-015.png)
-![第 10 页截图](images/img-010-016.png)
-![第 10 页截图](images/img-010-017.png)
-
-### 第 11 页
-![第 11 页截图](images/img-011-018.png)
-![第 11 页截图](images/img-011-019.png)
-![第 11 页截图](images/img-011-023.png)
-
-### 第 12 页
-![第 12 页截图](images/img-012-024.png)
-![第 12 页截图](images/img-012-025.png)
-![第 12 页截图](images/img-012-026.png)
-![第 12 页截图](images/img-012-027.png)
-
-### 第 13 页
-![第 13 页截图](images/img-013-029.png)
-![第 13 页截图](images/img-013-031.png)
-![第 13 页截图](images/img-013-032.png)
-![第 13 页截图](images/img-013-033.png)
-![第 13 页截图](images/img-013-034.png)
-![第 13 页截图](images/img-013-035.png)
-![第 13 页截图](images/img-013-036.png)
-![第 13 页截图](images/img-013-037.png)
-
-### 第 16 页
-![第 16 页截图](images/img-016-038.png)
-![第 16 页截图](images/img-016-039.png)
-![第 16 页截图](images/img-016-040.png)
-![第 16 页截图](images/img-016-041.png)
-![第 16 页截图](images/img-016-042.png)
-![第 16 页截图](images/img-016-043.png)
-
-### 第 19 页
-![第 19 页截图](images/img-019-044.png)
-
-### 第 21 页
-![第 21 页截图](images/img-021-045.png)
-![第 21 页截图](images/img-021-046.png)
-![第 21 页截图](images/img-021-047.png)
-
-### 第 24 页
-![第 24 页截图](images/img-024-048.png)
-
-### 第 25 页
-![第 25 页截图](images/img-025-049.png)
-![第 25 页截图](images/img-025-050.png)
-![第 25 页截图](images/img-025-051.png)
-
-### 第 26 页
-![第 26 页截图](images/img-026-052.png)
-![第 26 页截图](images/img-026-053.png)
-![第 26 页截图](images/img-026-055.png)
-![第 26 页截图](images/img-026-056.png)
-
-### 第 27 页
-![第 27 页截图](images/img-027-058.png)
-![第 27 页截图](images/img-027-060.png)
-
-### 第 28 页
-![第 28 页截图](images/img-028-062.png)
-![第 28 页截图](images/img-028-063.png)
-![第 28 页截图](images/img-028-064.png)
-
-### 第 30 页
-![第 30 页截图](images/img-030-065.png)
-![第 30 页截图](images/img-030-066.png)
-![第 30 页截图](images/img-030-067.png)
-![第 30 页截图](images/img-030-069.png)
-
-### 第 31 页
-![第 31 页截图](images/img-031-071.png)
-![第 31 页截图](images/img-031-072.png)
-![第 31 页截图](images/img-031-074.png)
-![第 31 页截图](images/img-031-075.png)
-![第 31 页截图](images/img-031-076.png)
-![第 31 页截图](images/img-031-077.png)
-![第 31 页截图](images/img-031-079.png)
-
-### 第 32 页
-![第 32 页截图](images/img-032-081.png)
-![第 32 页截图](images/img-032-082.png)
-
-### 第 37 页
-![第 37 页截图](images/img-037-084.png)
-![第 37 页截图](images/img-037-085.png)
-![第 37 页截图](images/img-037-086.png)
-![第 37 页截图](images/img-037-087.png)
-![第 37 页截图](images/img-037-088.png)
-
-### 第 38 页
-![第 38 页截图](images/img-038-089.png)
-![第 38 页截图](images/img-038-090.png)
-![第 38 页截图](images/img-038-092.png)
-![第 38 页截图](images/img-038-093.png)
-![第 38 页截图](images/img-038-094.png)
-
-### 第 39 页
-![第 39 页截图](images/img-039-095.png)
-![第 39 页截图](images/img-039-096.png)
-![第 39 页截图](images/img-039-098.png)
-![第 39 页截图](images/img-039-100.png)
-![第 39 页截图](images/img-039-101.png)
-
-### 第 40 页
-![第 40 页截图](images/img-040-102.png)
-![第 40 页截图](images/img-040-103.png)
-![第 40 页截图](images/img-040-104.png)
-![第 40 页截图](images/img-040-105.png)
-
-### 第 41 页
-![第 41 页截图](images/img-041-106.png)
-![第 41 页截图](images/img-041-107.png)
-![第 41 页截图](images/img-041-108.png)
-![第 41 页截图](images/img-041-109.png)
-![第 41 页截图](images/img-041-110.png)
-
-### 第 43 页
-![第 43 页截图](images/img-043-111.png)
-![第 43 页截图](images/img-043-112.png)
-
-### 第 45 页
-![第 45 页截图](images/img-045-114.png)
-
-### 第 47 页
 ![第 47 页截图](images/img-047-116.png)
-

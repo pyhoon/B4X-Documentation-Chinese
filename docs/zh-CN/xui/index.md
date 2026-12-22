@@ -27,6 +27,18 @@ B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R），�
 
 ![B4X 平台](images/img-001-000.png)
 
+![第 1 页截图](images/img-001-001.png)
+
+![第 1 页截图](images/img-001-002.png)
+
+![第 5 页截图](images/img-005-004.png)
+
+![第 5 页截图](images/img-005-005.png)
+
+![第 5 页截图](images/img-005-006.png)
+
+![第 5 页截图](images/img-005-007.png)
+
 ## 2 总体说明
 
 XUI（B4X User Interface，B4X 用户界面）是一组跨平台且使用原生 UI 的库。
@@ -190,6 +202,12 @@ cvs.DrawCircle(100dip, 100dip, 30dip, xui.Color_Red, True, 1dip)
 cvs.DrawText("Hello", 20dip, 50dip, xui.CreateDefaultFont(16), xui.Color_Black, "LEFT")
 ```
 
+![第 18 页截图](images/img-018-010.png)
+
+![第 18 页截图](images/img-018-011.png)
+
+![第 18 页截图](images/img-018-013.png)
+
 ##### 3.3.1.7 ClipPath / 3.3.1.8 DrawPath
 
 ```b4x
@@ -200,6 +218,10 @@ p.LineTo(0, 100dip)
 cvs.DrawPath(p, xui.Color_Green, True, 1dip)
 ```
 
+![第 18 页截图](images/img-018-009.png)
+
+![第 18 页截图](images/img-018-008.png)
+
 ##### 3.3.1.9 DrawPolygon
 
 可通过 `B4XPath` 构造多边形后绘制。
@@ -209,6 +231,18 @@ cvs.DrawPath(p, xui.Color_Green, True, 1dip)
 ```b4x
 Dim r As B4XRect = cvs.MeasureText("Hello", xui.CreateDefaultFont(16))
 ```
+
+![第 19 页截图](images/img-019-015.png)
+
+![第 19 页截图](images/img-019-014.png)
+
+![第 19 页截图](images/img-019-016.png)
+
+![第 19 页截图](images/img-019-017.png)
+
+![第 21 页截图](images/img-021-019.png)
+
+![第 21 页截图](images/img-021-018.png)
 
 ### 3.4 B4XFont
 
@@ -232,6 +266,12 @@ path.Initialize(0, 0)
 path.LineTo(100dip, 0)
 path.LineTo(100dip, 100dip)
 ```
+
+![第 25 页截图](images/img-025-022.png)
+
+![第 25 页截图](images/img-025-021.png)
+
+![第 25 页截图](images/img-025-020.png)
 
 ### 3.6 B4XRect
 
@@ -287,6 +327,8 @@ Private Sub B4XPage_Created (Root1 As B4XView)
 End Sub
 ```
 
+![第 33 页截图](images/img-033-023.png)
+
 ## 7 图形入门
 
 使用 `B4XCanvas` 可实现跨平台绘图。
@@ -309,6 +351,22 @@ Private Sub Draw
 End Sub
 ```
 
+![第 39 页截图](images/img-039-027.png)
+
+![第 41 页截图](images/img-041-028.png)
+
+![第 41 页截图](images/img-041-029.png)
+
+![第 41 页截图](images/img-041-031.png)
+
+![第 41 页截图](images/img-041-030.png)
+
+![第 42 页截图](images/img-042-032.png)
+
+![第 43 页截图](images/img-043-033.png)
+
+![第 43 页截图](images/img-043-034.png)
+
 ## 8 简单绘图方法
 
 常见绘图方法包括：
@@ -322,9 +380,25 @@ End Sub
 
 绘制后通常调用 `Invalidate` 刷新显示。
 
+![第 44 页截图](images/img-044-035.png)
+
+![第 44 页截图](images/img-044-037.png)
+
+![第 44 页截图](images/img-044-036.png)
+
+![第 44 页截图](images/img-044-038.png)
+
+![第 48 页截图](images/img-048-039.png)
+
+![第 48 页截图](images/img-048-040.png)
+
 ## 9 《B4X 自定义视图》手册中的其他示例
 
 更多 XUI/自定义视图示例可参见《B4X 自定义视图》手册及配套源码。
+
+![第 49 页截图](images/img-049-041.png)
+
+![第 49 页截图](images/img-049-043.png)
 
 ## 10 论坛中的其他示例
 
@@ -341,78 +415,8 @@ B4X 库是跨平台库包（`.b4xlib`），可包含代码、布局和资源。
 要在 B4X Help Viewer 中显示 b4xlib 帮助，可使用 b4xlib2XML 工具生成 XML 帮助文件（参见《B4X 帮助工具》手册）。
 
 
-## 12 原文截图（按页补充）
-以下为原书对应页面截图，供对照阅读。
-
-### 第 1 页
-![第 1 页截图](images/img-001-001.png)
-![第 1 页截图](images/img-001-002.png)
-
-### 第 5 页
-![第 5 页截图](images/img-005-004.png)
-![第 5 页截图](images/img-005-005.png)
-![第 5 页截图](images/img-005-006.png)
-![第 5 页截图](images/img-005-007.png)
-
-### 第 18 页
-![第 18 页截图](images/img-018-008.png)
-![第 18 页截图](images/img-018-009.png)
-![第 18 页截图](images/img-018-010.png)
-![第 18 页截图](images/img-018-011.png)
-![第 18 页截图](images/img-018-013.png)
-
-### 第 19 页
-![第 19 页截图](images/img-019-014.png)
-![第 19 页截图](images/img-019-015.png)
-![第 19 页截图](images/img-019-016.png)
-![第 19 页截图](images/img-019-017.png)
-
-### 第 21 页
-![第 21 页截图](images/img-021-018.png)
-![第 21 页截图](images/img-021-019.png)
-
-### 第 25 页
-![第 25 页截图](images/img-025-020.png)
-![第 25 页截图](images/img-025-021.png)
-![第 25 页截图](images/img-025-022.png)
-
-### 第 33 页
-![第 33 页截图](images/img-033-023.png)
-
-### 第 39 页
-![第 39 页截图](images/img-039-027.png)
-
-### 第 41 页
-![第 41 页截图](images/img-041-028.png)
-![第 41 页截图](images/img-041-029.png)
-![第 41 页截图](images/img-041-030.png)
-![第 41 页截图](images/img-041-031.png)
-
-### 第 42 页
-![第 42 页截图](images/img-042-032.png)
-
-### 第 43 页
-![第 43 页截图](images/img-043-033.png)
-![第 43 页截图](images/img-043-034.png)
-
-### 第 44 页
-![第 44 页截图](images/img-044-035.png)
-![第 44 页截图](images/img-044-036.png)
-![第 44 页截图](images/img-044-037.png)
-![第 44 页截图](images/img-044-038.png)
-
-### 第 48 页
-![第 48 页截图](images/img-048-039.png)
-![第 48 页截图](images/img-048-040.png)
-
-### 第 49 页
-![第 49 页截图](images/img-049-041.png)
-![第 49 页截图](images/img-049-043.png)
-
-### 第 52 页
 ![第 52 页截图](images/img-052-044.png)
+
 ![第 52 页截图](images/img-052-045.png)
 
-### 第 53 页
 ![第 53 页截图](images/img-053-046.png)
-
