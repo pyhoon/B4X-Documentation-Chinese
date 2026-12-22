@@ -403,12 +403,12 @@ def document_page(
       <article class="doc-content">
         {body_html}
       </article>
-      <footer class="page-footer">
-        {toc_html}
+    <footer class="page-footer">
   {footer_html}
       </footer>
     </div>
   </main>
+      {toc_html}
   </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">
   <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
