@@ -405,11 +405,11 @@ def document_page(
       </article>
       <footer class="page-footer">
         {toc_html}
-        {footer_html}
+  {footer_html}
       </footer>
     </div>
   </main>
-</div>
+  </div>
 <dialog class="lightbox" id="lightbox" aria-label="图片预览">
   <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
   <img src="" alt="">
