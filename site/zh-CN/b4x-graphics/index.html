@@ -199,6 +199,7 @@ bc.<span class="tok-f">DrawRect</span>(bc.TargetRect, xui.Color_White, <span cla
 <p><code>BitmapCreatorEffects</code> 提供常见图像效果（模糊、阴影等）。</p>
 <h3 id="sec-2-7-绘图程序-第一步"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-绘图程序-第一步">#</a>2.7 绘图程序：第一步</h3>
 <p>示例程序展示如何初始化画布并绘制基本图形。</p>
+<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-008.png"/></p>
 <h4 id="sec-2-7-1-2-7-2-初始化"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-1-2-7-2-初始化">#</a>2.7.1 / 2.7.2 初始化</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> cvs <span class="tok-k">As</span> B4XCanvas
 <span class="tok-k">Private</span> pnl <span class="tok-k">As</span> <span class="tok-t">B4XView</span>
@@ -219,7 +220,6 @@ cvs.<span class="tok-f">DrawRect</span>(r, xui.Color_Blue, <span class="tok-k">F
 <h4 id="sec-2-7-6-画文本"><a aria-hidden="true" class="heading-anchor" href="#sec-2-7-6-画文本">#</a>2.7.6 画文本</h4>
 <pre class="code-pre"><code class="language-b4x">cvs.<span class="tok-f">DrawText</span>(<span class="tok-s">"B4X"</span>, 20dip, 180dip, xui.<span class="tok-f">CreateDefaultBoldFont</span>(<span class="tok-n">20</span>), xui.Color_Black, <span class="tok-s">"LEFT"</span>)
 cvs.Invalidate</code></pre>
-<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-008.png"/></p>
 <p><img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-014.png"/></p>
 <p><img alt="第 35 页截图" decoding="async" loading="lazy" src="images/img-035-015.png"/></p>
 <h3 id="sec-2-8-绘图程序-simpledrawmethods"><a aria-hidden="true" class="heading-anchor" href="#sec-2-8-绘图程序-simpledrawmethods">#</a>2.8 绘图程序：SimpleDrawMethods</h3>
@@ -231,24 +231,35 @@ cvs.Invalidate</code></pre>
 <p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-020.png"/></p>
 <p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-021.png"/></p>
 <h3 id="sec-2-9-bitmapcreator-示例程序"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-bitmapcreator-示例程序">#</a>2.9 BitmapCreator 示例程序</h3>
-<h4 id="sec-2-9-1-bitmapcreatordemo1"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-bitmapcreatordemo1">#</a>2.9.1 BitmapCreatorDemo1</h4>
-<p>演示像素处理与绘制。</p>
-<h5 id="sec-2-9-1-1-去除绿色"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-1-去除绿色">#</a>2.9.1.1 去除绿色</h5>
-<p>通过遍历像素并修改颜色分量实现。</p>
-<p><img alt="第 42 页截图" decoding="async" loading="lazy" src="images/img-042-024.png"/></p>
-<h4 id="sec-2-9-2-bitmapcreatordemo2"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-2-bitmapcreatordemo2">#</a>2.9.2 BitmapCreatorDemo2</h4>
-<p>演示 B4XCanvas 与 BitmapCreator 的对比。</p>
 <p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-022.png"/></p>
 <p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-023.png"/></p>
+<h4 id="sec-2-9-1-bitmapcreatordemo1"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-bitmapcreatordemo1">#</a>2.9.1 BitmapCreatorDemo1</h4>
+<p>演示像素处理与绘制。</p>
+<p><img alt="第 42 页截图" decoding="async" loading="lazy" src="images/img-042-024.png"/></p>
+<h5 id="sec-2-9-1-1-去除绿色"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-1-1-去除绿色">#</a>2.9.1.1 去除绿色</h5>
+<p>通过遍历像素并修改颜色分量实现。</p>
+<h4 id="sec-2-9-2-bitmapcreatordemo2"><a aria-hidden="true" class="heading-anchor" href="#sec-2-9-2-bitmapcreatordemo2">#</a>2.9.2 BitmapCreatorDemo2</h4>
+<p>演示 B4XCanvas 与 BitmapCreator 的对比。</p>
+<p><img alt="第 44 页截图" decoding="async" loading="lazy" src="images/img-044-026.png"/></p>
 <p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-028.png"/></p>
 <p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-029.png"/></p>
 <p><img alt="第 46 页截图" decoding="async" loading="lazy" src="images/img-046-030.png"/></p>
 <p><img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-031.png"/></p>
 <p><img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-032.png"/></p>
 <p><img alt="第 47 页截图" decoding="async" loading="lazy" src="images/img-047-033.png"/></p>
-<p><img alt="第 44 页截图" decoding="async" loading="lazy" src="images/img-044-026.png"/></p>
 <h2 id="sec-3-图表-graphs"><a aria-hidden="true" class="heading-anchor" href="#sec-3-图表-graphs">#</a>3 图表（Graphs）</h2>
 <p>本章展示如何使用 Canvas/BitmapCreator 绘制自定义图表（坐标轴、网格、刻度、曲线）。</p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-034.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-042.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-036.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-044.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-054.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-052.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-040.png"/></p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-038.png"/></p>
+<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-058.png"/></p>
+<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-059.png"/></p>
+<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-060.png"/></p>
 <h3 id="sec-3-1-图表变量定义"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-图表变量定义">#</a>3.1 图表变量定义</h3>
 <p>定义图表区域、边距、数据范围等变量。</p>
 <p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-062.png"/></p>
@@ -289,21 +300,16 @@ cvs.Invalidate</code></pre>
 <span class="tok-k">Private</span> <span class="tok-k">Sub</span> DrawCurves
 <span class="tok-k">End Sub</span></code></pre>
 <p>（完整实现见原书源码，跨平台版本在 B4A/B4i/B4J 文件夹中。）</p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-034.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-042.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-036.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-044.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-054.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-052.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-040.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-038.png"/></p>
-<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-058.png"/></p>
-<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-059.png"/></p>
-<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-060.png"/></p>
+<h2 id="sec-4-xgraph-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-4-xgraph-xui-customview">#</a>4 xGraph XUI CustomView</h2>
+<p><code>xGraph</code> 是基于 XUI 的图表自定义视图，可在 B4A、B4i、B4J 中复用。</p>
 <p><img alt="第 60 页截图" decoding="async" loading="lazy" src="images/img-060-094.png"/></p>
+<h2 id="sec-5-xchart-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-5-xchart-xui-customview">#</a>5 xChart XUI CustomView</h2>
+<p><code>xChart</code> 是 XUI 图表自定义视图，支持常见图表类型（如折线图/柱状图，具体以库版本为准）。</p>
 <p><img alt="第 62 页截图" decoding="async" loading="lazy" src="images/img-062-096.png"/></p>
 <p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-104.png"/></p>
 <p><img alt="第 64 页截图" decoding="async" loading="lazy" src="images/img-064-105.png"/></p>
+<h2 id="sec-6-xgauges-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-6-xgauges-xui-customview">#</a>6 xGauges XUI CustomView</h2>
+<p><code>xGauges</code> 用于仪表盘类显示（指针、刻度、范围等）。</p>
 <p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-106.png"/></p>
 <p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-112.png"/></p>
 <p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-108.png"/></p>
@@ -311,12 +317,6 @@ cvs.Invalidate</code></pre>
 <p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-114.png"/></p>
 <p><img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-116.png"/></p>
 <p><img alt="第 66 页截图" decoding="async" loading="lazy" src="images/img-066-117.png"/></p>
-<h2 id="sec-4-xgraph-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-4-xgraph-xui-customview">#</a>4 xGraph XUI CustomView</h2>
-<p><code>xGraph</code> 是基于 XUI 的图表自定义视图，可在 B4A、B4i、B4J 中复用。</p>
-<h2 id="sec-5-xchart-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-5-xchart-xui-customview">#</a>5 xChart XUI CustomView</h2>
-<p><code>xChart</code> 是 XUI 图表自定义视图，支持常见图表类型（如折线图/柱状图，具体以库版本为准）。</p>
-<h2 id="sec-6-xgauges-xui-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-6-xgauges-xui-customview">#</a>6 xGauges XUI CustomView</h2>
-<p><code>xGauges</code> 用于仪表盘类显示（指针、刻度、范围等）。</p>
 <h2 id="sec-7-b4a-视图背景绘制"><a aria-hidden="true" class="heading-anchor" href="#sec-7-b4a-视图背景绘制">#</a>7 B4A 视图背景绘制</h2>
 <p>本章为 B4A 特有内容，介绍 Drawable 背景。</p>
 <h3 id="sec-7-1-view-drawables"><a aria-hidden="true" class="heading-anchor" href="#sec-7-1-view-drawables">#</a>7.1 View Drawables</h3>

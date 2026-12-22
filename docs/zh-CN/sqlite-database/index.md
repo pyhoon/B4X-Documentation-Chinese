@@ -416,8 +416,6 @@ Wait For (SenderFilter) SQL_NonQueryComplete (Success As Boolean)
 Log("Success = " & Success)
 ```
 
-![第 32 页截图](images/img-032-008.png)
-
 ### 2.3 多表
 
 数据库可以包含多个表。示例（SQLiteLight4）使用 3 个表：`Stock`、`Products`、`Suppliers`。
@@ -434,6 +432,8 @@ Query = Query & " WHERE Products.rowid = Stock.ProductID AND Suppliers.rowid = P
 - 通过 `WHERE` 建立表关联（如 `Products.rowid = Stock.ProductID`）。
 - 可用 `AS` 指定列别名。
 - 日期若以 B4X `Ticks` 存储，需除以 1000 再用 SQLite `date(..., 'unixepoch')`。
+
+![第 32 页截图](images/img-032-008.png)
 
 ### 2.4 事务速度
 
@@ -560,6 +560,16 @@ SQLite Viewer 是一个 B4J 工具程序，可用于查看/调试 SQLite 数据�
 
 DBUtils 是一个代码模块（非库），封装了常见 SQLite 操作，减少重复代码。它有 B4A/B4i/B4J 版本，接口基本一致。
 
+![第 57 页截图](images/img-057-027.png)
+
+![第 57 页截图](images/img-057-028.png)
+
+![第 65 页截图](images/img-065-032.png)
+
+![第 65 页截图](images/img-065-030.png)
+
+![第 65 页截图](images/img-065-031.png)
+
 ### 3.1 DBUtils 函数（常用）
 
 - `CopyDBFromAssets(FileName As String)`（B4A/B4i）：将数据库从 assets 复制到可写目录。
@@ -594,13 +604,3 @@ DBUtils.InsertMaps(SQL1, "persons", Array(m))
 ### 3.2 DBUtilsDemo 示例（B4XPages 项目）
 
 DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作。不同平台代码差异较小，主要是数据库路径与 UI 控件差异；数据库逻辑可复用。
-
-![第 57 页截图](images/img-057-027.png)
-
-![第 57 页截图](images/img-057-028.png)
-
-![第 65 页截图](images/img-065-032.png)
-
-![第 65 页截图](images/img-065-030.png)
-
-![第 65 页截图](images/img-065-031.png)

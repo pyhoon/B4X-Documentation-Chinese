@@ -128,6 +128,7 @@
 <p>你应该在一开始就决定要使用哪些平台。
 即使只做单平台项目，遵循上述简单规则也很有价值。因为 B4XViews 具有一些对应平台视图未直接暴露的属性，而且它们是跨平台的。</p>
 <p>开发时，我更喜欢先从 B4J 开始（测试不需要设备），然后再适配其他平台。</p>
+<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-008.png"/></p>
 <h3 id="sec-2-1-additionallibraries-文件夹结构"><a aria-hidden="true" class="heading-anchor" href="#sec-2-1-additionallibraries-文件夹结构">#</a>2.1 AdditionalLibraries 文件夹结构</h3>
 <p>如果尚未设置，建议按如下方式组织 AdditionalLibraries 文件夹结构：</p>
 <ul>
@@ -175,6 +176,25 @@
 <p><img alt="第 6 页截图" decoding="async" loading="lazy" src="images/img-006-013.png"/></p>
 <p><img alt="第 6 页截图" decoding="async" loading="lazy" src="images/img-006-012.png"/></p>
 <p><img alt="第 6 页截图" decoding="async" loading="lazy" src="images/img-006-010.png"/></p>
+<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-014.png"/></p>
+<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-015.png"/></p>
+<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-016.png"/></p>
+<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-017.png"/></p>
+<p><img alt="第 11 页截图" decoding="async" loading="lazy" src="images/img-011-018.png"/></p>
+<p><img alt="第 11 页截图" decoding="async" loading="lazy" src="images/img-011-019.png"/></p>
+<p><img alt="第 11 页截图" decoding="async" loading="lazy" src="images/img-011-023.png"/></p>
+<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-024.png"/></p>
+<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-025.png"/></p>
+<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-027.png"/></p>
+<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-026.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-029.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-037.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-031.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-033.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-032.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-034.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-035.png"/></p>
+<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-036.png"/></p>
 <h3 id="sec-3-6-1-b4xpage-事件"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-b4xpage-事件">#</a>3.6.1 B4XPage 事件</h3>
 <p>B4XPagesManager 对象中可以看到与页面相关的事件列表。事件名统一为 <code>B4XPage</code> 前缀。</p>
 <p>常用事件包括：</p>
@@ -187,6 +207,12 @@
 <li><code>B4XPage_Resize (Width As Int, Height As Int)</code>：页面尺寸改变时调用。</li>
 <li><code>B4XPage_CloseRequest As ResumableSub</code>：页面请求关闭时调用（可用于拦截返回/关闭）。</li>
 </ul>
+<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-043.png"/></p>
+<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-042.png"/></p>
+<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-038.png"/></p>
+<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-039.png"/></p>
+<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-040.png"/></p>
+<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-041.png"/></p>
 <h4 id="sec-3-6-1-1-b4xpage_closerequest"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-1-1-b4xpage_closerequest">#</a>3.6.1.1 B4XPage_CloseRequest</h4>
 <p><code>B4XPage_CloseRequest</code> 是一个 <code>ResumableSub</code>，可以返回 <code>True</code> 或 <code>False</code> 来决定是否允许关闭。</p>
 <p>示例：</p>
@@ -198,12 +224,6 @@
    <span class="tok-k">End If</span>
    <span class="tok-k">Return</span> <span class="tok-k">False</span>
 <span class="tok-k">End Sub</span></code></pre>
-<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-043.png"/></p>
-<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-042.png"/></p>
-<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-038.png"/></p>
-<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-039.png"/></p>
-<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-040.png"/></p>
-<p><img alt="第 16 页截图" decoding="async" loading="lazy" src="images/img-016-041.png"/></p>
 <h3 id="sec-3-6-2-b4xpage-方法"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-2-b4xpage-方法">#</a>3.6.2 B4XPage 方法</h3>
 <p>常用方法（通过 <code>B4XPages</code> 对象访问）：</p>
 <ul>
@@ -253,26 +273,6 @@ B4XPages.<span class="tok-f">SetTitle</span>(Page2, <span class="tok-s">"This is
 <h3 id="sec-3-6-4-生成项目-zip-文件"><a aria-hidden="true" class="heading-anchor" href="#sec-3-6-4-生成项目-zip-文件">#</a>3.6.4 生成项目 zip 文件</h3>
 <p>可使用以下链接导出 zip：</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&amp;Args=\%PROJECT_NAME%.zip</span></code></pre>
-<p><img alt="第 5 页截图" decoding="async" loading="lazy" src="images/img-005-008.png"/></p>
-<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-014.png"/></p>
-<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-015.png"/></p>
-<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-016.png"/></p>
-<p><img alt="第 10 页截图" decoding="async" loading="lazy" src="images/img-010-017.png"/></p>
-<p><img alt="第 11 页截图" decoding="async" loading="lazy" src="images/img-011-018.png"/></p>
-<p><img alt="第 11 页截图" decoding="async" loading="lazy" src="images/img-011-019.png"/></p>
-<p><img alt="第 11 页截图" decoding="async" loading="lazy" src="images/img-011-023.png"/></p>
-<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-024.png"/></p>
-<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-025.png"/></p>
-<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-027.png"/></p>
-<p><img alt="第 12 页截图" decoding="async" loading="lazy" src="images/img-012-026.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-029.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-037.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-031.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-033.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-032.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-034.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-035.png"/></p>
-<p><img alt="第 13 页截图" decoding="async" loading="lazy" src="images/img-013-036.png"/></p>
 <h2 id="sec-4-b4a-b4i-b4j-xui-兼容性"><a aria-hidden="true" class="heading-anchor" href="#sec-4-b4a-b4i-b4j-xui-兼容性">#</a>4 B4A / B4i / B4J / XUI 兼容性</h2>
 <p>跨平台项目应优先使用 XUI 视图与跨平台自定义视图。下表列出常见对应关系：</p>
 <div class="table-wrap"><table class="doc-table">
@@ -426,6 +426,13 @@ Page2.lblTest.Text = <span class="tok-s">"Page 3 was displayed."</span></code></
 <p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-056.png"/></p>
 <h2 id="sec-8-两页项目示例-b4xpagestwopages"><a aria-hidden="true" class="heading-anchor" href="#sec-8-两页项目示例-b4xpagestwopages">#</a>8 两页项目示例：B4XPagesTwoPages</h2>
 <p>本章演示一个包含两个页面的 B4XPages 项目（B4XTwoPages）。</p>
+<p><img alt="第 27 页截图" decoding="async" loading="lazy" src="images/img-027-060.png"/></p>
+<p><img alt="第 27 页截图" decoding="async" loading="lazy" src="images/img-027-058.png"/></p>
+<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-084.png"/></p>
+<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-085.png"/></p>
+<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-086.png"/></p>
+<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-087.png"/></p>
+<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-088.png"/></p>
 <h3 id="sec-8-1-操作步骤"><a aria-hidden="true" class="heading-anchor" href="#sec-8-1-操作步骤">#</a>8.1 操作步骤</h3>
 <ol>
 <li>创建新的 B4XPages 项目。</li>
@@ -564,13 +571,6 @@ Page2.lblTest.Text = <span class="tok-s">"Page 3 was displayed."</span></code></
 <p>可使用 B4XMainPage 顶部的导出链接生成整个项目的 zip 文件：</p>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&amp;Args=\%PROJECT_NAME%.zip</span></code></pre>
 <p>按住 Ctrl 并点击该行即可生成 zip。</p>
-<p><img alt="第 27 页截图" decoding="async" loading="lazy" src="images/img-027-060.png"/></p>
-<p><img alt="第 27 页截图" decoding="async" loading="lazy" src="images/img-027-058.png"/></p>
-<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-084.png"/></p>
-<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-085.png"/></p>
-<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-086.png"/></p>
-<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-087.png"/></p>
-<p><img alt="第 37 页截图" decoding="async" loading="lazy" src="images/img-037-088.png"/></p>
 <h2 id="sec-9-secondprogram-项目的-b4xpages-版本"><a aria-hidden="true" class="heading-anchor" href="#sec-9-secondprogram-项目的-b4xpages-版本">#</a>9 SecondProgram 项目的 B4XPages 版本</h2>
 <p>本章说明如何将 SecondProgram 项目改造为 B4XPages 版本。</p>
 <h3 id="sec-9-1-项目结构"><a aria-hidden="true" class="heading-anchor" href="#sec-9-1-项目结构">#</a>9.1 项目结构</h3>
@@ -580,6 +580,15 @@ Page2.lblTest.Text = <span class="tok-s">"Page 3 was displayed."</span></code></
 <p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-089.png"/></p>
 <p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-090.png"/></p>
 <p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-092.png"/></p>
+<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-095.png"/></p>
+<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-101.png"/></p>
+<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-096.png"/></p>
+<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-098.png"/></p>
+<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-100.png"/></p>
+<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-105.png"/></p>
+<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-102.png"/></p>
+<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-103.png"/></p>
+<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-104.png"/></p>
 <h3 id="sec-9-2-b4j-代码适配"><a aria-hidden="true" class="heading-anchor" href="#sec-9-2-b4j-代码适配">#</a>9.2 B4J 代码适配</h3>
 <p>B4J 中页面对应窗体 (Form)；使用 B4XPages 后由框架管理页面显示与生命周期事件。</p>
 <p><img alt="第 41 页截图" decoding="async" loading="lazy" src="images/img-041-106.png"/></p>
@@ -595,15 +604,6 @@ Page2.lblTest.Text = <span class="tok-s">"Page 3 was displayed."</span></code></
 <p>B4i 中页面由 NavBarController 中的页面表示。</p>
 <h3 id="sec-9-5-结论"><a aria-hidden="true" class="heading-anchor" href="#sec-9-5-结论">#</a>9.5 结论</h3>
 <p>B4XPages 让跨平台页面管理更统一，也让 B4A 的程序流程更接近 B4J/B4i。</p>
-<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-095.png"/></p>
-<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-101.png"/></p>
-<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-096.png"/></p>
-<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-098.png"/></p>
-<p><img alt="第 39 页截图" decoding="async" loading="lazy" src="images/img-039-100.png"/></p>
-<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-105.png"/></p>
-<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-102.png"/></p>
-<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-103.png"/></p>
-<p><img alt="第 40 页截图" decoding="async" loading="lazy" src="images/img-040-104.png"/></p>
 <h2 id="sec-10-b4xpages-页面导航与程序流程"><a aria-hidden="true" class="heading-anchor" href="#sec-10-b4xpages-页面导航与程序流程">#</a>10 B4XPages：页面导航与程序流程</h2>
 <p>B4XPages 提供统一的页面栈与导航模型：</p>
 <ul>

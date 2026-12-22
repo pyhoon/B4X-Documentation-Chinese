@@ -31,6 +31,7 @@ GUIDES = {
     "b4x-visual-designer": "Booklets/VisualDesigner/B4XVisualDesignerV2_5.pdf",
     "b4xpages": "Booklets/B4XPagesCrossPlatformProjects/B4XPagesCrossPlatformProjectsV2_5.pdf",
     "getting-started": "Booklets/GettingStarted/B4XGettingStartedV2_5.pdf",
+    "help-tools": "Booklets/HelpTools/B4XHelpToolsV2_5.pdf",
     "sqlite-database": "Booklets/SQLiteDatabase/B4XSQLiteDatabaseV2_5.pdf",
     "xui": "Booklets/XUI/B4XXUIV2_5.pdf",
     "javaobject-nativeobject": "Booklets/JavaObjectNativeObject/B4XJavaObject_NativeObjectV2_5.pdf",
@@ -102,6 +103,11 @@ def pdftohtml_xml(pdf: Path, workdir: Path):
     prefix = workdir / "doc"
     run(["pdftohtml", "-xml", "-hidden", "-q", str(pdf), str(prefix)])
     xml = (workdir / "doc.xml").read_text(encoding="utf-8", errors="replace")
+    fontspecs = {}
+    for fm in re.finditer(
+        r'<fontspec id="(\d+)" size="([^"]+)" family="([^"]+)"', xml
+    ):
+        fontspecs[fm.group(1)] = (float(fm.group(2)), fm.group(3))
     pages = {}
     for m in re.finditer(r'<page number="(\d+)"[^>]*>(.*?)</page>', xml, re.S):
         pno = int(m.group(1))
@@ -120,36 +126,47 @@ def pdftohtml_xml(pdf: Path, workdir: Path):
                          "n": int(n.group(1)) if n else None})
         texts = []
         for tm in re.finditer(r'<text\b([^>]*)>(.*?)</text>', body, re.S):
-            attrs, content = tm.group(1), tm.group(2)
+            attrs, raw = tm.group(1), tm.group(2)
             top = re.search(r'top="(-?\d+)"', attrs)
             if not top:
                 continue
-            content = re.sub(r"<[^>]+>", "", content)
-            texts.append({"top": int(top.group(1)), "text": content})
+            font = re.search(r'font="(\d+)"', attrs)
+            size, family = fontspecs.get(font.group(1), (None, "")) if font else (None, "")
+            bold = "<b>" in raw or "<b " in raw
+            content = re.sub(r"<[^>]+>", "", raw)
+            texts.append({"top": int(top.group(1)), "text": content,
+                          "bold": bold, "font_family": family,
+                          "font_size": size})
         pages[pno] = {"images": imgs, "texts": texts}
     return pages
 
 
-def build_section_map(pages, md_numbers, md_number_set, initial_active=None):
-    """Return dict (page, N) -> section_str, plus set of all section strings seen."""
-    # collect heading events per page (number must be a markdown heading)
+def pdf_heading_number(t):
+    """Return the section number if this text node is a real PDF heading.
+
+    Real headings use bold Arial (sizes 18-24).  Numbered body text, circuit
+    labels and bold captions use Times/Arial 18 non-heading fonts, and the
+    running page header sits above top=60.
+    """
+    if t.get("top", 0) < 60:
+        return None
+    if not t.get("bold"):
+        return None
+    if not (t.get("font_family") or "").startswith("Arial"):
+        return None
+    m = re.match(r"^(\d+(?:\.\d+){0,4})(?=\s|$)", t["text"].strip())
+    return m.group(1) if m else None
+
+
+def build_section_map(pages, initial_active=None):
+    """Return dict (page, N) -> PDF section string, and per-page defaults."""
     page_events = {}
     for pno, data in pages.items():
         events = []
         for t in data["texts"]:
-            txt = t["text"].strip()
-            m = re.match(r"^(\d+(?:\.\d+){0,4})\b", txt)
-            if not m:
-                continue
-            num = m.group(1)
-            if num not in md_number_set:
-                continue
-            # require a dot (subsection) or top-level followed by a space + capital
-            rest = txt[m.end():].strip()
-            if "." not in num:
-                if not rest or not rest[0].isupper():
-                    continue
-            events.append((t["top"], "h", num))
+            num = pdf_heading_number(t)
+            if num:
+                events.append((t["top"], "h", num))
         for im in data["images"]:
             if im["n"] is not None:
                 events.append((im["top"], "i", im["n"]))
@@ -164,17 +181,108 @@ def build_section_map(pages, md_numbers, md_number_set, initial_active=None):
         for top, kind, val in page_events[pno]:
             if kind == "h":
                 active = val
-            else:
-                if active is not None:
-                    section_of[(pno, val)] = active
+            elif active is not None:
+                section_of[(pno, val)] = active
         if active is not None:
             page_default[pno] = active
     return section_of, page_default
 
 
+def _heading_at_body_parse(body):
+    headings = []
+    for i, l in enumerate(body):
+        m = HEADING_RE.match(l)
+        if m:
+            num = m.group(2)
+            headings.append((i, len(m.group(1)),
+                             tuple(int(x) for x in num.split(".")), num))
+    return headings
+
+
+def collapse_blank_lines(lines):
+    out = []
+    in_code = False
+    prev_blank = False
+    for line in lines:
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            prev_blank = False
+            out.append(line)
+            continue
+        if not in_code and line.strip() == "":
+            if prev_blank:
+                continue
+            prev_blank = True
+        else:
+            prev_blank = False
+        out.append(line)
+    return out
+
+
+def body_heading_at(headings, nlines):
+    hidx = {h[0]: h[3] for h in headings}
+    out = []
+    cur = None
+    for i in range(nlines):
+        if i in hidx:
+            cur = hidx[i]
+        out.append(cur)
+    return out
+
+
+def collect_bad_images(body, headings, target_of):
+    """Remove only standalone image lines that sit in the wrong section.
+
+    Inline images (icons in sentences/bullets, multi-image logo rows) are part
+    of the running text and are always preserved verbatim.  A line containing
+    a single standalone image is kept when it is already in the target section
+    and removed otherwise so it can be re-inserted at the correct place.
+    Returns the cleaned body, the set of image names kept in place, and the
+    removed images with their old alt text.
+    """
+    heading_at = body_heading_at(headings, len(body))
+    clean = []
+    kept = set()
+    removed = {}  # name -> original alt (first removed occurrence)
+    in_code = False
+    for i, line in enumerate(body):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            clean.append(line)
+            continue
+        if in_code:
+            clean.append(line)
+            continue
+        matches = [m for m in IMG_RE.finditer(line)
+                   if IMG_FILE_RE.search(Path(m.group(2)).name)]
+        if not matches:
+            clean.append(line)
+            continue
+        standalone = (len(matches) == 1 and
+                      IMG_RE.sub("", line).strip() == "")
+        if not standalone:
+            # Inline image(s): keep the whole line untouched.
+            for m in matches:
+                kept.add(Path(m.group(2)).name)
+            clean.append(line)
+            continue
+        m = matches[0]
+        name = Path(m.group(2)).name
+        cur = heading_at[i]
+        tgt = target_of.get(name)
+        if tgt and cur != tgt:
+            removed.setdefault(name, m.group(1))
+            continue
+        kept.add(name)
+        clean.append(line)
+    return collapse_blank_lines(clean), kept, removed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug", choices=sorted(GUIDES))
+    ap.add_argument("--all", action="store_true",
+                    help="reposition all images, not only those in the appendix")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
@@ -184,14 +292,35 @@ def main():
     md_path = root / "docs/zh-CN" / args.slug / "index.md"
     img_dir = md_path.parent / "images"
 
-    lines, body, appendix_idx, headings = parse_markdown(md_path)
-    if appendix_idx is None:
+    lines, orig_body, appendix_idx, orig_headings = parse_markdown(md_path)
+    if appendix_idx is None and not args.all:
         print(f"[{args.slug}] no appendix found; skipping")
         return
-    appendix_lines = lines[appendix_idx:]
+    appendix_lines = lines[appendix_idx:] if appendix_idx is not None else []
     alt_map = parse_appendix_images(appendix_lines)
 
-    md_number_set = {h[3] for h in headings}
+    # image names referenced in the body (and their original alt texts)
+    body_alt = {}
+    body_names = []
+    in_code = False
+    for line in orig_body:
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        for m in IMG_RE.finditer(line):
+            name = Path(m.group(2)).name
+            if IMG_FILE_RE.search(name) and name not in body_alt:
+                body_alt[name] = m.group(1)
+                body_names.append(name)
+
+    if args.all:
+        target_names = list(dict.fromkeys(list(alt_map.keys()) + body_names))
+    else:
+        target_names = list(alt_map.keys())
+
+    headings = orig_headings
     md_by_num = {}
     for h in headings:
         md_by_num.setdefault(h[3], h)  # first occurrence
@@ -204,7 +333,9 @@ def main():
             my_files[p.name] = (int(m.group(1)), int(m.group(2)), p)
 
     pages_needed = sorted({v[0] for v in my_files.values()})
-    print(f"[{args.slug}] appendix at line {appendix_idx+1}, appendix imgs={len(alt_map)}, pages={len(pages_needed)}")
+    mode = "all" if args.all else "appendix"
+    print(f"[{args.slug}] mode={mode}, appendix={'line ' + str(appendix_idx + 1) if appendix_idx is not None else 'none'}, "
+          f"refs={len(target_names)}, pages={len(pages_needed)}")
 
     with tempfile.TemporaryDirectory(dir="/tmp/opencode") as td:
         td = Path(td)
@@ -264,13 +395,13 @@ def main():
                     pos_lookup[(pno, im["n"])] = im["top"]
 
         initial_active = headings[0][3] if headings else None
-        section_of, page_default = build_section_map(pages, None, md_number_set, initial_active=initial_active)
+        section_of, page_default = build_section_map(pages, initial_active=initial_active)
 
-    # assign each appendix image a section
+    # assign each image a section
     # filename -> (page, top, section)
     placed = {}
     no_section = []
-    for name in alt_map:
+    for name in target_names:
         if name not in my_files:
             continue
         page, seq, path = my_files[name]
@@ -286,7 +417,7 @@ def main():
             no_section.append(name)
             continue
         placed[name] = {"page": page, "top": top if top is not None else 0,
-                        "section": sec, "alt": alt_map[name]}
+                        "section": sec, "alt": alt_map.get(name)}
 
     # resolve target heading for each section (with fallback)
     def resolve(num):
@@ -307,17 +438,47 @@ def main():
                     best = h
         return best[3] if best else None
 
-    # group images by target heading number
+    target_section = {}
+    for name, info in placed.items():
+        target_section[name] = resolve(info["section"])
+
+    kept_names = set()
+    removed_alt = {}
+    if args.all:
+        target_of = {n: t for n, t in target_section.items() if t}
+        body, kept_names, removed_alt = collect_bad_images(
+            orig_body, orig_headings, target_of
+        )
+        headings = _heading_at_body_parse(body)
+        md_by_num = {}
+        for h in headings:
+            md_by_num.setdefault(h[3], h)
+    else:
+        body = orig_body
+
+    # group images by target heading number (skip images already in place)
     groups = {}
     unresolved = []
     for name, info in placed.items():
-        tgt = resolve(info["section"])
+        if args.all and name in kept_names:
+            continue
+        tgt = target_section.get(name)
         if tgt is None:
             unresolved.append(name)
             continue
-        groups.setdefault(tgt, []).append((info["page"], info["top"], name, info["alt"]))
+        groups.setdefault(tgt, []).append((info["page"], info["top"], name))
     for tgt in groups:
         groups[tgt].sort(key=lambda x: (x[0], x[1]))
+
+    def alt_for(name, page, tgt):
+        if not args.all:
+            return alt_map.get(name) or f"第 {page} 页截图"
+        if name in alt_map and alt_map[name]:
+            return alt_map[name]
+        a = removed_alt.get(name) or body_alt.get(name)
+        if a:
+            return a
+        return f"第 {page} 页截图"
 
     print(f"  placed={len(placed)}, groups={len(groups)}, no_section={len(no_section)}, unresolved={len(unresolved)}")
 
@@ -329,39 +490,54 @@ def main():
         print("  DRY RUN - not writing")
         return
 
-    # Build insertion map: heading line idx -> list of image md lines
-    # section end = line index of next heading (any level) or body end
-    heading_line_level = {h[0]: h[1] for h in headings}
-    sorted_heading_lines = sorted(heading_line_level)
+    # Build insertion map: heading line idx -> list of image md lines.
+    # A section ends at the next heading that is not a numeric descendant
+    # (handles duplicate/mis-nested headings in the condensed Markdown).
+    sorted_headings = sorted(headings, key=lambda h: h[0])
 
-    def section_end(line_idx, level):
-        # end of section = next heading with level <= this heading's level
-        for li in sorted_heading_lines:
-            if li > line_idx and heading_line_level[li] <= level:
-                return li
+    def section_end(heading):
+        line_idx, _, _, num = heading
+        for hh in sorted_headings:
+            if hh[0] <= line_idx:
+                continue
+            if not hh[3].startswith(num + "."):
+                return hh[0]
         return len(body)
 
     insert_at = {}  # end line idx -> list of lines
     for tgt, items in groups.items():
         h = md_by_num[tgt]
-        end = section_end(h[0], h[1])
+        end = section_end(h)
+        # Prefer placing images at the end of the section's own text, before
+        # its first numbered subheading (PDF images occur before the next
+        # heading in the original).
+        insert_idx = end
+        for hh in sorted_headings:
+            if h[0] < hh[0] < end and hh[3].startswith(tgt + "."):
+                insert_idx = hh[0]
+                break
         block = []
-        for page, top, name, alt in items:
-            alt_text = alt or f"第 {page} 页截图"
+        for page, top, name in items:
+            alt_text = alt_for(name, page, tgt)
             block.append(f"![{alt_text}](images/{name})")
             block.append("")
-        insert_at.setdefault(end, []).extend(block)
+        insert_at.setdefault(insert_idx, []).extend(block)
 
     # leftover: no_section/unresolved -> append to last body section (before appendix)
-    leftovers = [n for n in alt_map if n not in placed or n in unresolved]
-    # exclude those already referenced inline in body
-    body_text = "\n".join(body)
-    leftovers = [n for n in leftovers if f"images/{n}" not in body_text]
+    if args.all:
+        placed_names = {name for items in groups.values() for _, _, name in items}
+        leftovers = [n for n in target_names
+                     if n not in kept_names and n not in placed_names]
+    else:
+        leftovers = [n for n in target_names if n not in placed or n in unresolved]
+        # exclude those already referenced inline in body (legacy non-all mode)
+        body_text = "\n".join(body)
+        leftovers = [n for n in leftovers if f"images/{n}" not in body_text]
     if leftovers:
         last_end = len(body)
         block = ["", "<!-- 未能定位的截图 -->"]
         for name in leftovers:
-            alt_text = alt_map.get(name, "原文截图")
+            alt_text = alt_map.get(name) or removed_alt.get(name) or body_alt.get(name, "原文截图")
             page = my_files[name][0] if name in my_files else "?"
             block.append(f"![{alt_text}](images/{name})")
             block.append("")

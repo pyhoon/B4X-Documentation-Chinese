@@ -163,6 +163,14 @@ bmp.WriteToStream(out, 100, "JPEG")
 
 #### 3.3.1 示例
 
+![第 19 页截图](images/img-019-015.png)
+
+![第 19 页截图](images/img-019-014.png)
+
+![第 19 页截图](images/img-019-016.png)
+
+![第 19 页截图](images/img-019-017.png)
+
 ##### 3.3.1.1 声明目标 B4XView
 
 ```b4x
@@ -231,14 +239,6 @@ cvs.DrawPath(p, xui.Color_Green, True, 1dip)
 ```b4x
 Dim r As B4XRect = cvs.MeasureText("Hello", xui.CreateDefaultFont(16))
 ```
-
-![第 19 页截图](images/img-019-015.png)
-
-![第 19 页截图](images/img-019-014.png)
-
-![第 19 页截图](images/img-019-016.png)
-
-![第 19 页截图](images/img-019-017.png)
 
 ![第 21 页截图](images/img-021-019.png)
 
@@ -410,13 +410,12 @@ End Sub
 
 B4X 库是跨平台库包（`.b4xlib`），可包含代码、布局和资源。
 
-#### 11.1.1 B4X 库的 XML 帮助文件
-
-要在 B4X Help Viewer 中显示 b4xlib 帮助，可使用 b4xlib2XML 工具生成 XML 帮助文件（参见《B4X 帮助工具》手册）。
-
-
 ![第 52 页截图](images/img-052-044.png)
 
 ![第 52 页截图](images/img-052-045.png)
+
+#### 11.1.1 B4X 库的 XML 帮助文件
+
+要在 B4X Help Viewer 中显示 b4xlib 帮助，可使用 b4xlib2XML 工具生成 XML 帮助文件（参见《B4X 帮助工具》手册）。
 
 ![第 53 页截图](images/img-053-046.png)

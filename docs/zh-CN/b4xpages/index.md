@@ -77,6 +77,8 @@ ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 | 以�
 
 开发时，我更喜欢先从 B4J 开始（测试不需要设备），然后再适配其他平台。
 
+![第 5 页截图](images/img-005-008.png)
+
 ### 2.1 AdditionalLibraries 文件夹结构
 
 如果尚未设置，建议按如下方式组织 AdditionalLibraries 文件夹结构：
@@ -139,6 +141,44 @@ End Sub
 
 ![第 6 页截图](images/img-006-010.png)
 
+![第 10 页截图](images/img-010-014.png)
+
+![第 10 页截图](images/img-010-015.png)
+
+![第 10 页截图](images/img-010-016.png)
+
+![第 10 页截图](images/img-010-017.png)
+
+![第 11 页截图](images/img-011-018.png)
+
+![第 11 页截图](images/img-011-019.png)
+
+![第 11 页截图](images/img-011-023.png)
+
+![第 12 页截图](images/img-012-024.png)
+
+![第 12 页截图](images/img-012-025.png)
+
+![第 12 页截图](images/img-012-027.png)
+
+![第 12 页截图](images/img-012-026.png)
+
+![第 13 页截图](images/img-013-029.png)
+
+![第 13 页截图](images/img-013-037.png)
+
+![第 13 页截图](images/img-013-031.png)
+
+![第 13 页截图](images/img-013-033.png)
+
+![第 13 页截图](images/img-013-032.png)
+
+![第 13 页截图](images/img-013-034.png)
+
+![第 13 页截图](images/img-013-035.png)
+
+![第 13 页截图](images/img-013-036.png)
+
 ### 3.6.1 B4XPage 事件
 
 B4XPagesManager 对象中可以看到与页面相关的事件列表。事件名统一为 `B4XPage` 前缀。
@@ -152,6 +192,18 @@ B4XPagesManager 对象中可以看到与页面相关的事件列表。事件名�
 - `B4XPage_Foreground`：应用回到前台时调用。
 - `B4XPage_Resize (Width As Int, Height As Int)`：页面尺寸改变时调用。
 - `B4XPage_CloseRequest As ResumableSub`：页面请求关闭时调用（可用于拦截返回/关闭）。
+
+![第 16 页截图](images/img-016-043.png)
+
+![第 16 页截图](images/img-016-042.png)
+
+![第 16 页截图](images/img-016-038.png)
+
+![第 16 页截图](images/img-016-039.png)
+
+![第 16 页截图](images/img-016-040.png)
+
+![第 16 页截图](images/img-016-041.png)
 
 #### 3.6.1.1 B4XPage_CloseRequest
 
@@ -169,18 +221,6 @@ Private Sub B4XPage_CloseRequest As ResumableSub
    Return False
 End Sub
 ```
-
-![第 16 页截图](images/img-016-043.png)
-
-![第 16 页截图](images/img-016-042.png)
-
-![第 16 页截图](images/img-016-038.png)
-
-![第 16 页截图](images/img-016-039.png)
-
-![第 16 页截图](images/img-016-040.png)
-
-![第 16 页截图](images/img-016-041.png)
 
 ### 3.6.2 B4XPage 方法
 
@@ -249,46 +289,6 @@ Private Page3ID As String = B4XPages.GetPageId(Page3)
 ```b4x
 'Ctrl + click to export as zip: ide://run?File=%B4X%\Zipper.jar&Args=\%PROJECT_NAME%.zip
 ```
-
-![第 5 页截图](images/img-005-008.png)
-
-![第 10 页截图](images/img-010-014.png)
-
-![第 10 页截图](images/img-010-015.png)
-
-![第 10 页截图](images/img-010-016.png)
-
-![第 10 页截图](images/img-010-017.png)
-
-![第 11 页截图](images/img-011-018.png)
-
-![第 11 页截图](images/img-011-019.png)
-
-![第 11 页截图](images/img-011-023.png)
-
-![第 12 页截图](images/img-012-024.png)
-
-![第 12 页截图](images/img-012-025.png)
-
-![第 12 页截图](images/img-012-027.png)
-
-![第 12 页截图](images/img-012-026.png)
-
-![第 13 页截图](images/img-013-029.png)
-
-![第 13 页截图](images/img-013-037.png)
-
-![第 13 页截图](images/img-013-031.png)
-
-![第 13 页截图](images/img-013-033.png)
-
-![第 13 页截图](images/img-013-032.png)
-
-![第 13 页截图](images/img-013-034.png)
-
-![第 13 页截图](images/img-013-035.png)
-
-![第 13 页截图](images/img-013-036.png)
 
 ## 4 B4A / B4i / B4J / XUI 兼容性
 
@@ -385,6 +385,20 @@ Page2.lblTest.Text = "Page 3 was displayed."
 ## 8 两页项目示例：B4XPagesTwoPages
 
 本章演示一个包含两个页面的 B4XPages 项目（B4XTwoPages）。
+
+![第 27 页截图](images/img-027-060.png)
+
+![第 27 页截图](images/img-027-058.png)
+
+![第 37 页截图](images/img-037-084.png)
+
+![第 37 页截图](images/img-037-085.png)
+
+![第 37 页截图](images/img-037-086.png)
+
+![第 37 页截图](images/img-037-087.png)
+
+![第 37 页截图](images/img-037-088.png)
 
 ### 8.1 操作步骤
 
@@ -561,20 +575,6 @@ End Sub
 
 按住 Ctrl 并点击该行即可生成 zip。
 
-![第 27 页截图](images/img-027-060.png)
-
-![第 27 页截图](images/img-027-058.png)
-
-![第 37 页截图](images/img-037-084.png)
-
-![第 37 页截图](images/img-037-085.png)
-
-![第 37 页截图](images/img-037-086.png)
-
-![第 37 页截图](images/img-037-087.png)
-
-![第 37 页截图](images/img-037-088.png)
-
 ## 9 SecondProgram 项目的 B4XPages 版本
 
 本章说明如何将 SecondProgram 项目改造为 B4XPages 版本。
@@ -592,6 +592,24 @@ End Sub
 ![第 38 页截图](images/img-038-090.png)
 
 ![第 38 页截图](images/img-038-092.png)
+
+![第 39 页截图](images/img-039-095.png)
+
+![第 39 页截图](images/img-039-101.png)
+
+![第 39 页截图](images/img-039-096.png)
+
+![第 39 页截图](images/img-039-098.png)
+
+![第 39 页截图](images/img-039-100.png)
+
+![第 40 页截图](images/img-040-105.png)
+
+![第 40 页截图](images/img-040-102.png)
+
+![第 40 页截图](images/img-040-103.png)
+
+![第 40 页截图](images/img-040-104.png)
 
 ### 9.2 B4J 代码适配
 
@@ -623,24 +641,6 @@ B4i 中页面由 NavBarController 中的页面表示。
 
 B4XPages 让跨平台页面管理更统一，也让 B4A 的程序流程更接近 B4J/B4i。
 
-![第 39 页截图](images/img-039-095.png)
-
-![第 39 页截图](images/img-039-101.png)
-
-![第 39 页截图](images/img-039-096.png)
-
-![第 39 页截图](images/img-039-098.png)
-
-![第 39 页截图](images/img-039-100.png)
-
-![第 40 页截图](images/img-040-105.png)
-
-![第 40 页截图](images/img-040-102.png)
-
-![第 40 页截图](images/img-040-103.png)
-
-![第 40 页截图](images/img-040-104.png)
-
 ## 10 B4XPages：页面导航与程序流程
 
 B4XPages 提供统一的页面栈与导航模型：
@@ -664,6 +664,5 @@ B4XPagesNavBar 是与导航栏相关的示例/工具（见原文与论坛示例�
 
 - B4XPages 示例与讨论：<https://www.b4x.com/android/forum/pages/results/?query=b4xpages>
 - 官方文档与手册：<https://www.b4x.com/android/documentation.html>
-
 
 ![第 47 页截图](images/img-047-116.png)

@@ -35,18 +35,34 @@ B4R 遵循其他 B4X 工具（B4A、B4i、B4J）相同的理念，提供简单�
 - B4X Language
 - B4X IDE
 
+![第 1 页截图](images/img-001-000.png)
+
 ### 1.1 有用链接
 
 - Arduino UNO 官方信息：<https://www.arduino.cc/en/Main/ArduinoBoardUno>
 - Arduino 语言参考：<https://www.arduino.cc/reference/en/>
 
-![第 1 页截图](images/img-001-000.png)
-
-![第 79 页截图](images/img-079-070.png)
-
 ## 2 Arduino UNO 开发板
 
 本章介绍 Arduino UNO 的基本功能。
+
+![第 7 页截图](images/img-007-002.png)
+
+![第 7 页截图](images/img-007-004.png)
+
+![第 7 页截图](images/img-007-006.png)
+
+![第 7 页截图](images/img-007-007.png)
+
+![第 7 页截图](images/img-007-009.png)
+
+![第 7 页截图](images/img-007-011.png)
+
+![第 7 页截图](images/img-007-013.png)
+
+![第 7 页截图](images/img-007-017.png)
+
+![第 7 页截图](images/img-007-015.png)
 
 ### 2.1 电源
 
@@ -120,24 +136,6 @@ void MyNative(B4R::Object* o) {
 }
 #end if
 ```
-
-![第 7 页截图](images/img-007-002.png)
-
-![第 7 页截图](images/img-007-004.png)
-
-![第 7 页截图](images/img-007-006.png)
-
-![第 7 页截图](images/img-007-007.png)
-
-![第 7 页截图](images/img-007-009.png)
-
-![第 7 页截图](images/img-007-011.png)
-
-![第 7 页截图](images/img-007-013.png)
-
-![第 7 页截图](images/img-007-017.png)
-
-![第 7 页截图](images/img-007-015.png)
 
 ## 3 B4R 与 B4A/B4J/B4i 的差异
 
@@ -666,15 +664,21 @@ Next
 
 ![第 72 页截图](images/img-072-059.png)
 
-![第 79 页截图](images/img-079-064.png)
-
 ## 6 HC-05 蓝牙
 
 HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。项目通常包含两部分：B4R（Arduino 端）和 B4A（Android 端）。
 
+![第 77 页截图](images/img-077-060.png)
+
 ### 6.1 HC05LedOnOff.b4r
 
 通过 Android 设备经 HC-05 控制 LED 开关；Arduino 端每秒回传运行时间消息。
+
+![第 78 页截图](images/img-078-062.png)
+
+![第 78 页截图](images/img-078-063.png)
+
+![第 78 页截图](images/img-078-061.png)
 
 #### 6.1.1 接线要点
 
@@ -686,6 +690,10 @@ HC-05 模块用于 Arduino 与 Android（B4A）之间的蓝牙串口通信。项
 > 注意：HC-05 RX 侧是 3.3V 逻辑，Arduino TX 的 5V 需分压。
 
 ![第 79 页截图](images/img-079-076.png)
+
+![第 79 页截图](images/img-079-070.png)
+
+![第 79 页截图](images/img-079-064.png)
 
 #### 6.1.2 B4R 代码（Arduino UNO）
 
@@ -740,12 +748,6 @@ Sub tbtLED_CheckedChange(Checked As Boolean)
    CallSub2(Starter, "SendMessage", Array As Byte(b))
 End Sub
 ```
-
-![第 78 页截图](images/img-078-062.png)
-
-![第 78 页截图](images/img-078-063.png)
-
-![第 78 页截图](images/img-078-061.png)
 
 ### 6.2 HC05LightDimmer
 
@@ -870,8 +872,6 @@ B4A 端发送示例：
 CallSub2(Starter, "SendMessage", Array As Byte(MsgMotorOnOff, b))
 ```
 
-![第 77 页截图](images/img-077-060.png)
-
 ![第 91 页截图](images/img-091-082.png)
 
 ![第 91 页截图](images/img-091-081.png)
@@ -879,6 +879,8 @@ CallSub2(Starter, "SendMessage", Array As Byte(MsgMotorOnOff, b))
 ![第 92 页截图](images/img-092-083.png)
 
 ## 7 HC-SR04 超声波测距传感器
+
+![第 95 页截图](images/img-095-084.png)
 
 ### 7.1 HC-SR04 简单演示项目
 
@@ -897,8 +899,6 @@ CallSub2(Starter, "SendMessage", Array As Byte(MsgMotorOnOff, b))
 ' 典型思路：Trig 发脉冲，测 Echo 高电平时间，再换算距离
 ```
 
-![第 95 页截图](images/img-095-084.png)
-
 ![第 96 页截图](images/img-096-085.png)
 
 ## 8 ESP8266 / WeMos D1 R2
@@ -908,6 +908,18 @@ ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目�
 相关库/类型（按原文）：
 - `rESP8266`：包含 `ESP8266`（如重启板卡）和 `D1Pins`（WeMos 引脚映射）。
 - `rESP8266WiFi`：`ESP8266WiFi`、`WiFiSocket`、`WiFiServerSocket`、`WiFiUDP`（用法与 Ethernet 类似）。
+
+![第 98 页截图](images/img-098-087.png)
+
+![第 98 页截图](images/img-098-086.png)
+
+![第 98 页截图](images/img-098-091.png)
+
+![第 98 页截图](images/img-098-089.png)
+
+![第 98 页截图](images/img-098-095.png)
+
+![第 98 页截图](images/img-098-093.png)
 
 ### 8.1 引脚分配差异（Arduino Uno -> WeMos）
 
@@ -934,6 +946,12 @@ ESP8266（如 WeMos D1 R2）是带 WiFi 的微控制器板，适合 IoT 项目�
 ![第 100 页截图](images/img-100-105.png)
 
 ![第 100 页截图](images/img-100-106.png)
+
+![第 101 页截图](images/img-101-108.png)
+
+![第 101 页截图](images/img-101-110.png)
+
+![第 101 页截图](images/img-101-109.png)
 
 ### 8.3 ESD_LEDGreen.b4r
 
@@ -968,24 +986,6 @@ End Sub
 ### 8.4 WiFi 远程配置
 
 原书该小节在当前版本中为空（`Empty.`），可结合 `rESP8266WiFi` 示例实现远程配置。
-
-![第 98 页截图](images/img-098-087.png)
-
-![第 98 页截图](images/img-098-086.png)
-
-![第 98 页截图](images/img-098-091.png)
-
-![第 98 页截图](images/img-098-089.png)
-
-![第 98 页截图](images/img-098-095.png)
-
-![第 98 页截图](images/img-098-093.png)
-
-![第 101 页截图](images/img-101-108.png)
-
-![第 101 页截图](images/img-101-110.png)
-
-![第 101 页截图](images/img-101-109.png)
 
 ## 9 FAQ
 
@@ -1056,6 +1056,5 @@ End Select
 ### 10.2 PWM（脉宽调制）
 
 PWM 通过改变高电平占空比来模拟不同输出功率，常用于调光和电机调速。
-
 
 ![第 110 页截图](images/img-110-118.png)

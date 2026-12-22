@@ -59,12 +59,6 @@ B4R 是 100% 免费的原生 Arduino / ESP8266 / ESP32 程序开发工具，适�
 
 B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项目。它能简化程序流程（尤其 B4A）。注意：使用 B4XPages 时设备方向会被固定为竖屏或横屏之一（按项目设置）。
 
-![第 1 页截图](images/img-001-002.png)
-
-![第 1 页截图](images/img-001-004.png)
-
-![第 1 页截图](images/img-001-001.png)
-
 ## 2 入门准备
 
 ### 2.1 安装各平台
@@ -88,6 +82,10 @@ B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项
 
 在 IDE 中通过 `Tools`（工具）> `Configure Paths`（配置路径）设置：
 
+![第 11 页截图](images/img-011-011.png)
+
+![第 11 页截图](images/img-011-012.png)
+
 #### 2.3.1 B4J
 配置 javac、附加库等路径。
 
@@ -100,10 +98,6 @@ B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项
 
 #### 2.3.3 B4i
 配置构建工具相关路径。
-
-![第 11 页截图](images/img-011-011.png)
-
-![第 11 页截图](images/img-011-012.png)
 
 ![第 12 页截图](images/img-012-017.png)
 
@@ -121,6 +115,12 @@ B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项
 
 本章通过 `MyFirstProgram` 演示基本流程：创建项目、设置包名/应用名、设计布局、编写代码、编译运行。
 
+![第 14 页截图](images/img-014-023.png)
+
+![第 14 页截图](images/img-014-022.png)
+
+![第 14 页截图](images/img-014-020.png)
+
 ### 3.1 项目设置
 
 - 创建新项目
@@ -136,6 +136,20 @@ B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项
 ![第 15 页截图](images/img-015-027.png)
 
 ![第 15 页截图](images/img-015-029.png)
+
+![第 16 页截图](images/img-016-030.png)
+
+![第 16 页截图](images/img-016-032.png)
+
+![第 16 页截图](images/img-016-033.png)
+
+![第 16 页截图](images/img-016-034.png)
+
+![第 16 页截图](images/img-016-037.png)
+
+![第 17 页截图](images/img-017-039.png)
+
+![第 17 页截图](images/img-017-041.png)
 
 ### 3.2 B4J 版本
 
@@ -176,76 +190,6 @@ B4XPages 是 B4A、B4i、B4J 的内部库，用于更简单地开发跨平台项
 ![第 20 页截图](images/img-020-058.png)
 
 ![第 20 页截图](images/img-020-055.png)
-
-#### 3.2.4 编写代码
-
-回到 IDE 输入代码。B4XPages 项目中，`B4XMainPage` 的基础结构如下：
-
-```b4x
-Sub Class_Globals
-   Private Root As B4XView
-   Private xui As XUI
-   Private btnAction As B4XView
-   Private edtResult As B4XView
-   Private lblComments As B4XView
-   Private lblMathSign As B4XView
-   Private lblNumber1 As B4XView
-   Private lblNumber2 As B4XView
-   Private Number1, Number2 As Int
-End Sub
-
-Private Sub B4XPage_Created (Root1 As B4XView)
-   Root = Root1
-   Root.LoadLayout("MainPage")
-   B4XPages.SetTitle(Me, "Calc trainer")
-   NewProblem
-End Sub
-```
-
-生成新题目：
-
-```b4x
-Private Sub NewProblem
-   Number1 = Rnd(1, 10) ' 生成 1 到 9 的随机数
-   Number2 = Rnd(1, 10)
-   lblNumber1.Text = Number1
-   lblNumber2.Text = Number2
-   lblComments.Text = "Enter the result" & CRLF & "and click on OK"
-   edtResult.Text = ""
-End Sub
-```
-
-按钮点击事件（根据按钮文本判断状态）：
-
-```b4x
-Private Sub btnAction_Click
-   If btnAction.Text = "O K" Then
-      If edtResult.Text = "" Then
-         lblComments.Text = "No result entered" & CRLF & "Enter a result" & CRLF & "and click on OK"
-      Else
-         CheckResult
-      End If
-   Else
-      NewProblem
-      btnAction.Text = "O K"
-   End If
-End Sub
-```
-
-检查结果（示例逻辑）：
-
-```b4x
-Private Sub CheckResult
-   If edtResult.Text = (Number1 + Number2) Then
-      lblComments.Text = "GOOD RESULT" & CRLF & "Click on NEW" & CRLF & "for a new problem"
-      btnAction.Text = "NEW"
-   Else
-      lblComments.Text = "WRONG RESULT" & CRLF & "Enter a new result" & CRLF & "and click on OK"
-   End If
-End Sub
-```
-
-> 说明：控件名称需与布局中的名称一致；原书还包含完整的逐步截图（见本页附录截图）。
 
 ![第 21 页截图](images/img-021-060.png)
 
@@ -391,6 +335,76 @@ End Sub
 
 ![第 32 页截图](images/img-032-137.png)
 
+#### 3.2.4 编写代码
+
+回到 IDE 输入代码。B4XPages 项目中，`B4XMainPage` 的基础结构如下：
+
+```b4x
+Sub Class_Globals
+   Private Root As B4XView
+   Private xui As XUI
+   Private btnAction As B4XView
+   Private edtResult As B4XView
+   Private lblComments As B4XView
+   Private lblMathSign As B4XView
+   Private lblNumber1 As B4XView
+   Private lblNumber2 As B4XView
+   Private Number1, Number2 As Int
+End Sub
+
+Private Sub B4XPage_Created (Root1 As B4XView)
+   Root = Root1
+   Root.LoadLayout("MainPage")
+   B4XPages.SetTitle(Me, "Calc trainer")
+   NewProblem
+End Sub
+```
+
+生成新题目：
+
+```b4x
+Private Sub NewProblem
+   Number1 = Rnd(1, 10) ' 生成 1 到 9 的随机数
+   Number2 = Rnd(1, 10)
+   lblNumber1.Text = Number1
+   lblNumber2.Text = Number2
+   lblComments.Text = "Enter the result" & CRLF & "and click on OK"
+   edtResult.Text = ""
+End Sub
+```
+
+按钮点击事件（根据按钮文本判断状态）：
+
+```b4x
+Private Sub btnAction_Click
+   If btnAction.Text = "O K" Then
+      If edtResult.Text = "" Then
+         lblComments.Text = "No result entered" & CRLF & "Enter a result" & CRLF & "and click on OK"
+      Else
+         CheckResult
+      End If
+   Else
+      NewProblem
+      btnAction.Text = "O K"
+   End If
+End Sub
+```
+
+检查结果（示例逻辑）：
+
+```b4x
+Private Sub CheckResult
+   If edtResult.Text = (Number1 + Number2) Then
+      lblComments.Text = "GOOD RESULT" & CRLF & "Click on NEW" & CRLF & "for a new problem"
+      btnAction.Text = "NEW"
+   Else
+      lblComments.Text = "WRONG RESULT" & CRLF & "Enter a new result" & CRLF & "and click on OK"
+   End If
+End Sub
+```
+
+> 说明：控件名称需与布局中的名称一致；原书还包含完整的逐步截图（见本页附录截图）。
+
 ![第 36 页截图](images/img-036-141.png)
 
 ![第 36 页截图](images/img-036-142.png)
@@ -408,6 +422,12 @@ End Sub
 ![第 37 页截图](images/img-037-148.png)
 
 ### 3.3 B4A 版本
+
+![第 38 页截图](images/img-038-153.png)
+
+![第 38 页截图](images/img-038-154.png)
+
+![第 38 页截图](images/img-038-156.png)
 
 #### 3.3.1 设置 ApplicationLabel
 ![第 39 页截图](images/img-039-158.png)
@@ -439,11 +459,11 @@ Sub Button1_Click
 End Sub
 ```
 
-![第 38 页截图](images/img-038-153.png)
+![第 41 页截图](images/img-041-168.png)
 
-![第 38 页截图](images/img-038-154.png)
+![第 41 页截图](images/img-041-169.png)
 
-![第 38 页截图](images/img-038-156.png)
+![第 41 页截图](images/img-041-170.png)
 
 ![第 42 页截图](images/img-042-171.png)
 
@@ -479,12 +499,6 @@ End Sub
 
 ![第 46 页截图](images/img-046-188.png)
 
-![第 41 页截图](images/img-041-168.png)
-
-![第 41 页截图](images/img-041-169.png)
-
-![第 41 页截图](images/img-041-170.png)
-
 ### 3.4 B4i 版本
 
 #### 3.4.1 设置 ApplicationLabel
@@ -513,26 +527,6 @@ Private Sub Application_Start (Nav As NavigationController)
    NavControl.ShowPage(Page1)
 End Sub
 ```
-
-![第 14 页截图](images/img-014-023.png)
-
-![第 14 页截图](images/img-014-022.png)
-
-![第 14 页截图](images/img-014-020.png)
-
-![第 16 页截图](images/img-016-030.png)
-
-![第 16 页截图](images/img-016-032.png)
-
-![第 16 页截图](images/img-016-033.png)
-
-![第 16 页截图](images/img-016-034.png)
-
-![第 16 页截图](images/img-016-037.png)
-
-![第 17 页截图](images/img-017-039.png)
-
-![第 17 页截图](images/img-017-041.png)
 
 ![第 49 页截图](images/img-049-199.png)
 
@@ -577,6 +571,12 @@ End Sub
 ## 4 SecondProgram
 
 `SecondProgram` 在第一个程序基础上增加更多交互与布局练习。
+
+![第 55 页截图](images/img-055-224.png)
+
+![第 55 页截图](images/img-055-225.png)
+
+![第 55 页截图](images/img-055-223.png)
 
 ### 4.1 B4A 版本
 ![第 56 页截图](images/img-056-230.png)
@@ -754,6 +754,50 @@ End Sub
 
 B4J 版本的 SecondProgram 与 B4A/B4i 保持相似的逻辑，演示代码复用的思想。
 
+![第 76 页截图](images/img-076-322.png)
+
+![第 76 页截图](images/img-076-323.png)
+
+![第 76 页截图](images/img-076-319.png)
+
+![第 76 页截图](images/img-076-320.png)
+
+![第 76 页截图](images/img-076-324.png)
+
+![第 76 页截图](images/img-076-321.png)
+
+![第 77 页截图](images/img-077-330.png)
+
+![第 77 页截图](images/img-077-326.png)
+
+![第 77 页截图](images/img-077-327.png)
+
+![第 77 页截图](images/img-077-331.png)
+
+![第 77 页截图](images/img-077-328.png)
+
+![第 77 页截图](images/img-077-329.png)
+
+![第 78 页截图](images/img-078-334.png)
+
+![第 78 页截图](images/img-078-332.png)
+
+![第 78 页截图](images/img-078-333.png)
+
+![第 78 页截图](images/img-078-335.png)
+
+![第 78 页截图](images/img-078-336.png)
+
+![第 78 页截图](images/img-078-337.png)
+
+![第 79 页截图](images/img-079-338.png)
+
+![第 79 页截图](images/img-079-339.png)
+
+![第 79 页截图](images/img-079-341.png)
+
+![第 79 页截图](images/img-079-343.png)
+
 #### 4.3.1 项目设置
 
 - 创建新的 B4J 项目，保留默认结构。
@@ -805,56 +849,6 @@ End Sub
 
 > 说明：控件名称需与布局文件（`Main`）中的名称一致。完整的逐步截图请参考本页附录截图。
 
-![第 55 页截图](images/img-055-224.png)
-
-![第 55 页截图](images/img-055-225.png)
-
-![第 55 页截图](images/img-055-223.png)
-
-![第 76 页截图](images/img-076-322.png)
-
-![第 76 页截图](images/img-076-323.png)
-
-![第 76 页截图](images/img-076-319.png)
-
-![第 76 页截图](images/img-076-320.png)
-
-![第 76 页截图](images/img-076-324.png)
-
-![第 76 页截图](images/img-076-321.png)
-
-![第 77 页截图](images/img-077-330.png)
-
-![第 77 页截图](images/img-077-326.png)
-
-![第 77 页截图](images/img-077-327.png)
-
-![第 77 页截图](images/img-077-331.png)
-
-![第 77 页截图](images/img-077-328.png)
-
-![第 77 页截图](images/img-077-329.png)
-
-![第 78 页截图](images/img-078-334.png)
-
-![第 78 页截图](images/img-078-332.png)
-
-![第 78 页截图](images/img-078-333.png)
-
-![第 78 页截图](images/img-078-335.png)
-
-![第 78 页截图](images/img-078-336.png)
-
-![第 78 页截图](images/img-078-337.png)
-
-![第 79 页截图](images/img-079-338.png)
-
-![第 79 页截图](images/img-079-339.png)
-
-![第 79 页截图](images/img-079-341.png)
-
-![第 79 页截图](images/img-079-343.png)
-
 ## 5 B4A 入门
 
 ### 5.1 安装 B4A 和 Android SDK
@@ -865,10 +859,6 @@ End Sub
 
 在 `Tools > Configure Paths` 中设置 `javac.exe`、`android.jar`（SDK 平台）及附加库路径。
 
-#### 5.2.1 配置附加库文件夹
-
-建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并让 IDE 指向该目录（避免 IDE 升级覆盖）。
-
 ![第 80 页截图](images/img-080-348.png)
 
 ![第 80 页截图](images/img-080-345.png)
@@ -876,6 +866,10 @@ End Sub
 ![第 80 页截图](images/img-080-344.png)
 
 ![第 80 页截图](images/img-080-346.png)
+
+#### 5.2.1 配置附加库文件夹
+
+建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并让 IDE 指向该目录（避免 IDE 升级覆盖）。
 
 ![第 81 页截图](images/img-081-349.png)
 
@@ -1332,13 +1326,13 @@ iOS 编译需要 Mac。两种方式：
 
 在 IDE 中配置 `javac.exe`、Keys 文件夹等路径（`Tools > Configure Paths`）。
 
-#### 6.2.1 配置附加库文件夹
-
-建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并在 IDE 中设置 Additional Libraries 路径。
-
 ![第 131 页截图](images/img-131-564.png)
 
 ![第 131 页截图](images/img-131-562.png)
+
+#### 6.2.1 配置附加库文件夹
+
+建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并在 IDE 中设置 Additional Libraries 路径。
 
 ![第 132 页截图](images/img-132-565.png)
 
@@ -1359,9 +1353,6 @@ iOS 编译需要 Mac。两种方式：
 
 ![第 133 页截图](images/img-133-568.png)
 
-#### 6.3.2 证书与配置文件
-证书用于签名；Provisioning Profile 绑定证书与可安装设备列表。
-
 ![第 134 页截图](images/img-134-570.png)
 
 ![第 134 页截图](images/img-134-571.png)
@@ -1374,6 +1365,9 @@ iOS 编译需要 Mac。两种方式：
 
 ![第 134 页截图](images/img-134-576.png)
 
+#### 6.3.2 证书与配置文件
+证书用于签名；Provisioning Profile 绑定证书与可安装设备列表。
+
 ### 6.4 安装 B4i-Bridge 并调试第一个应用
 
 使用 B4i-Bridge 可在开发阶段将应用安装到设备进行调试（按原书步骤）。
@@ -1382,6 +1376,16 @@ iOS 编译需要 Mac。两种方式：
 按 Apple/原书流程安装所需证书。
 
 ### 6.6 构建/安装 B4i-Bridge
+
+![第 135 页截图](images/img-135-577.png)
+
+![第 135 页截图](images/img-135-578.png)
+
+![第 135 页截图](images/img-135-579.png)
+
+![第 135 页截图](images/img-135-580.png)
+
+![第 135 页截图](images/img-135-581.png)
 
 #### 6.6.1 加载 B4i-Bridge
 在 B4i 中打开/构建 B4i-Bridge 项目。
@@ -1400,16 +1404,6 @@ iOS 编译需要 Mac。两种方式：
 
 #### 6.6.2 安装并运行 B4i-Bridge
 将 B4i-Bridge 安装到 iOS 设备并运行，然后在 IDE 中连接。
-
-![第 135 页截图](images/img-135-577.png)
-
-![第 135 页截图](images/img-135-578.png)
-
-![第 135 页截图](images/img-135-579.png)
-
-![第 135 页截图](images/img-135-580.png)
-
-![第 135 页截图](images/img-135-581.png)
 
 ![第 136 页截图](images/img-136-585.png)
 
@@ -1751,10 +1745,6 @@ B4JPackager11 是非 UI 项目，用于打包 Java 11+ 应用。设置 `InputJar
 
 在 `Tools > Configure Paths` 中配置 `javac.exe` 等路径。
 
-#### 7.2.1 配置附加库文件夹
-
-建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并将 IDE 的 Additional Libraries 指向该目录。
-
 ![第 178 页截图](images/img-178-762.png)
 
 ![第 178 页截图](images/img-178-758.png)
@@ -1762,6 +1752,10 @@ B4JPackager11 是非 UI 项目，用于打包 Java 11+ 应用。设置 `InputJar
 ![第 178 页截图](images/img-178-759.png)
 
 ![第 178 页截图](images/img-178-760.png)
+
+#### 7.2.1 配置附加库文件夹
+
+建议为 B4A/B4i/B4J/B4R/B4X 分别创建附加库目录，并将 IDE 的 Additional Libraries 指向该目录。
 
 ![第 179 页截图](images/img-179-763.png)
 
@@ -2114,11 +2108,11 @@ B4R 需要 Arduino IDE（原文要求 2.2.1+，以官方最新说明为准）。
 
 ![第 220 页截图](images/img-220-952.png)
 
+![第 221 页截图](images/img-221-954.png)
+
 ### 8.3 连接开发板
 
 用 USB 连接开发板后，系统会加载驱动并分配串口（COM 端口）。
-
-![第 221 页截图](images/img-221-954.png)
 
 ### 8.4 选择开发板
 
@@ -2139,6 +2133,24 @@ B4R 需要 Arduino IDE（原文要求 2.2.1+，以官方最新说明为准）。
 ![第 223 页截图](images/img-223-959.png)
 
 ### 8.5 Arduino UNO 开发板
+
+![第 224 页截图](images/img-224-961.png)
+
+![第 224 页截图](images/img-224-963.png)
+
+![第 224 页截图](images/img-224-965.png)
+
+![第 224 页截图](images/img-224-966.png)
+
+![第 224 页截图](images/img-224-968.png)
+
+![第 224 页截图](images/img-224-970.png)
+
+![第 224 页截图](images/img-224-972.png)
+
+![第 224 页截图](images/img-224-974.png)
+
+![第 224 页截图](images/img-224-976.png)
 
 #### 8.5.1 电源
 可通过 USB 或外部电源供电（按板卡规格）。
@@ -2173,25 +2185,11 @@ pinTest4.Initialize(pinTest4.A4, pinTest4.MODE_INPUT)
 
 模式：`MODE_INPUT` / `MODE_INPUT_PULLUP` / `MODE_OUTPUT`。UNO 上 `A0..A5` 也可对应 14..19。
 
-![第 224 页截图](images/img-224-961.png)
-
-![第 224 页截图](images/img-224-963.png)
-
-![第 224 页截图](images/img-224-965.png)
-
-![第 224 页截图](images/img-224-966.png)
-
-![第 224 页截图](images/img-224-968.png)
-
-![第 224 页截图](images/img-224-970.png)
-
-![第 224 页截图](images/img-224-972.png)
-
-![第 224 页截图](images/img-224-974.png)
-
-![第 224 页截图](images/img-224-976.png)
-
 ### 8.6 第一个示例程序
+
+![第 230 页截图](images/img-230-978.png)
+
+![第 230 页截图](images/img-230-979.png)
 
 #### 8.6.1 Button.b4r
 ![第 232 页截图](images/img-232-983.png)
@@ -2219,8 +2217,6 @@ pinTest4.Initialize(pinTest4.A4, pinTest4.MODE_INPUT)
 - 将 B4R 接线图与示例代码按原项目逐个补全。
 - 对照 PDF 修正术语与 UI 文案首次出现的中英对照格式。
 
-
-
 ## 详细章节目录（按原书）
 
 以下为原书主要小节（用于对照与后续补全）：
@@ -2246,8 +2242,4 @@ pinTest4.Initialize(pinTest4.A4, pinTest4.MODE_INPUT)
 - 8 Getting started B4R（Arduino IDE、配置、连板、选板、UNO 引脚/基础函数、Button/LedGreen/LedGreenNoSwitchBounce/TraficLight 等示例）
 
 > 后续补全建议：优先补 3.x/5.x/6.x/7.x 的逐步截图与代码说明（对应本页附录截图），再补 8.x B4R 示例接线与代码细节。
-![第 230 页截图](images/img-230-978.png)
-
-![第 230 页截图](images/img-230-979.png)
-
 ![第 239 页截图](images/img-239-988.png)

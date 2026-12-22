@@ -300,7 +300,6 @@ SQL1.EndTransaction</code></pre>
 <span class="tok-k">Dim</span> SenderFilter <span class="tok-k">As</span> <span class="tok-t">Object</span> = SQL1.<span class="tok-f">ExecNonQueryBatch</span>(<span class="tok-s">"SQL"</span>)
 <span class="tok-k">Wait For</span> (SenderFilter) <span class="tok-f">SQL_NonQueryComplete</span> (Success <span class="tok-k">As</span> <span class="tok-t">Boolean</span>)
 <span class="tok-f">Log</span>(<span class="tok-s">"Success = "</span> &amp; Success)</code></pre>
-<p><img alt="第 32 页截图" decoding="async" loading="lazy" src="images/img-032-008.png"/></p>
 <h3 id="sec-2-3-多表"><a aria-hidden="true" class="heading-anchor" href="#sec-2-3-多表">#</a>2.3 多表</h3>
 <p>数据库可以包含多个表。示例（SQLiteLight4）使用 3 个表：<code>Stock</code>、<code>Products</code>、<code>Suppliers</code>。</p>
 <pre class="code-pre"><code class="language-b4x">Query = <span class="tok-s">"SELECT Stock.Number, Products.Name AS Product, Suppliers.Name AS Supplier, "</span> &amp; _
@@ -314,6 +313,7 @@ Query = Query &amp; <span class="tok-s">" WHERE Products.rowid = Stock.ProductID
 <li>可用 <code>AS</code> 指定列别名。</li>
 <li>日期若以 B4X <code>Ticks</code> 存储，需除以 1000 再用 SQLite <code>date(..., 'unixepoch')</code>。</li>
 </ul>
+<p><img alt="第 32 页截图" decoding="async" loading="lazy" src="images/img-032-008.png"/></p>
 <h3 id="sec-2-4-事务速度"><a aria-hidden="true" class="heading-anchor" href="#sec-2-4-事务速度">#</a>2.4 事务速度</h3>
 <p>当需要执行大量插入时，应使用 <code>BeginTransaction</code> / <code>EndTransaction</code>，速度会显著提升。只有调用 <code>TransactionSuccessful</code> 才会提交；异常时不提交更改。</p>
 <pre class="code-pre"><code class="language-b4x">SQL1.BeginTransaction
@@ -391,6 +391,11 @@ SQL1.<span class="tok-f">Initialize</span>(SQLDataBasePath, SQLDataBaseName, <sp
 <p><img alt="第 56 页截图" decoding="async" loading="lazy" src="images/img-056-025.png"/></p>
 <h2 id="sec-3-dbutils-版本-2"><a aria-hidden="true" class="heading-anchor" href="#sec-3-dbutils-版本-2">#</a>3 DBUtils 版本 2</h2>
 <p>DBUtils 是一个代码模块（非库），封装了常见 SQLite 操作，减少重复代码。它有 B4A/B4i/B4J 版本，接口基本一致。</p>
+<p><img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-027.png"/></p>
+<p><img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-028.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-032.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-030.png"/></p>
+<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-031.png"/></p>
 <h3 id="sec-3-1-dbutils-函数-常用"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-dbutils-函数-常用">#</a>3.1 DBUtils 函数（常用）</h3>
 <ul>
 <li><code>CopyDBFromAssets(FileName As String)</code>（B4A/B4i）：将数据库从 assets 复制到可写目录。</li>
@@ -420,11 +425,6 @@ SQL1.<span class="tok-f">Initialize</span>(SQLDataBasePath, SQLDataBaseName, <sp
 DBUtils.<span class="tok-f">InsertMaps</span>(SQL1, <span class="tok-s">"persons"</span>, <span class="tok-t">Array</span>(m))</code></pre>
 <h3 id="sec-3-2-dbutilsdemo-示例-b4xpages-项目"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-dbutilsdemo-示例-b4xpages-项目">#</a>3.2 DBUtilsDemo 示例（B4XPages 项目）</h3>
 <p>DBUtilsDemo 展示了在 B4XPages 项目中使用 DBUtils 进行数据库操作。不同平台代码差异较小，主要是数据库路径与 UI 控件差异；数据库逻辑可复用。</p>
-<p><img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-027.png"/></p>
-<p><img alt="第 57 页截图" decoding="async" loading="lazy" src="images/img-057-028.png"/></p>
-<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-032.png"/></p>
-<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-030.png"/></p>
-<p><img alt="第 65 页截图" decoding="async" loading="lazy" src="images/img-065-031.png"/></p>
 
       </article>
     <footer class="page-footer">

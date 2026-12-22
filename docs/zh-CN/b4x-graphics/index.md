@@ -224,6 +224,8 @@ BitmapCreator 提供异步绘制能力，可避免阻塞 UI。
 
 示例程序展示如何初始化画布并绘制基本图形。
 
+![第 31 页截图](images/img-031-008.png)
+
 #### 2.7.1 / 2.7.2 初始化
 
 ```b4x
@@ -269,8 +271,6 @@ cvs.DrawText("B4X", 20dip, 180dip, xui.CreateDefaultBoldFont(20), xui.Color_Blac
 cvs.Invalidate
 ```
 
-![第 31 页截图](images/img-031-008.png)
-
 ![第 35 页截图](images/img-035-014.png)
 
 ![第 35 页截图](images/img-035-015.png)
@@ -293,23 +293,25 @@ cvs.Invalidate
 
 ### 2.9 BitmapCreator 示例程序
 
+![第 41 页截图](images/img-041-022.png)
+
+![第 41 页截图](images/img-041-023.png)
+
 #### 2.9.1 BitmapCreatorDemo1
 
 演示像素处理与绘制。
+
+![第 42 页截图](images/img-042-024.png)
 
 ##### 2.9.1.1 去除绿色
 
 通过遍历像素并修改颜色分量实现。
 
-![第 42 页截图](images/img-042-024.png)
-
 #### 2.9.2 BitmapCreatorDemo2
 
 演示 B4XCanvas 与 BitmapCreator 的对比。
 
-![第 41 页截图](images/img-041-022.png)
-
-![第 41 页截图](images/img-041-023.png)
+![第 44 页截图](images/img-044-026.png)
 
 ![第 45 页截图](images/img-045-028.png)
 
@@ -323,11 +325,31 @@ cvs.Invalidate
 
 ![第 47 页截图](images/img-047-033.png)
 
-![第 44 页截图](images/img-044-026.png)
-
 ## 3 图表（Graphs）
 
 本章展示如何使用 Canvas/BitmapCreator 绘制自定义图表（坐标轴、网格、刻度、曲线）。
+
+![第 48 页截图](images/img-048-034.png)
+
+![第 48 页截图](images/img-048-042.png)
+
+![第 48 页截图](images/img-048-036.png)
+
+![第 48 页截图](images/img-048-044.png)
+
+![第 48 页截图](images/img-048-054.png)
+
+![第 48 页截图](images/img-048-052.png)
+
+![第 48 页截图](images/img-048-040.png)
+
+![第 48 页截图](images/img-048-038.png)
+
+![第 49 页截图](images/img-049-058.png)
+
+![第 49 页截图](images/img-049-059.png)
+
+![第 49 页截图](images/img-049-060.png)
 
 ### 3.1 图表变量定义
 
@@ -393,35 +415,25 @@ End Sub
 
 （完整实现见原书源码，跨平台版本在 B4A/B4i/B4J 文件夹中。）
 
-![第 48 页截图](images/img-048-034.png)
+## 4 xGraph XUI CustomView
 
-![第 48 页截图](images/img-048-042.png)
-
-![第 48 页截图](images/img-048-036.png)
-
-![第 48 页截图](images/img-048-044.png)
-
-![第 48 页截图](images/img-048-054.png)
-
-![第 48 页截图](images/img-048-052.png)
-
-![第 48 页截图](images/img-048-040.png)
-
-![第 48 页截图](images/img-048-038.png)
-
-![第 49 页截图](images/img-049-058.png)
-
-![第 49 页截图](images/img-049-059.png)
-
-![第 49 页截图](images/img-049-060.png)
+`xGraph` 是基于 XUI 的图表自定义视图，可在 B4A、B4i、B4J 中复用。
 
 ![第 60 页截图](images/img-060-094.png)
+
+## 5 xChart XUI CustomView
+
+`xChart` 是 XUI 图表自定义视图，支持常见图表类型（如折线图/柱状图，具体以库版本为准）。
 
 ![第 62 页截图](images/img-062-096.png)
 
 ![第 63 页截图](images/img-063-104.png)
 
 ![第 64 页截图](images/img-064-105.png)
+
+## 6 xGauges XUI CustomView
+
+`xGauges` 用于仪表盘类显示（指针、刻度、范围等）。
 
 ![第 65 页截图](images/img-065-106.png)
 
@@ -436,18 +448,6 @@ End Sub
 ![第 66 页截图](images/img-066-116.png)
 
 ![第 66 页截图](images/img-066-117.png)
-
-## 4 xGraph XUI CustomView
-
-`xGraph` 是基于 XUI 的图表自定义视图，可在 B4A、B4i、B4J 中复用。
-
-## 5 xChart XUI CustomView
-
-`xChart` 是 XUI 图表自定义视图，支持常见图表类型（如折线图/柱状图，具体以库版本为准）。
-
-## 6 xGauges XUI CustomView
-
-`xGauges` 用于仪表盘类显示（指针、刻度、范围等）。
 
 ## 7 B4A 视图背景绘制
 
@@ -490,6 +490,5 @@ Button1.Background = gd
 用于可拉伸的九宫格图片背景。
 
 > 说明：本章为 Phase 2 初稿，已覆盖图形手册的主要章节与关键代码；原书中大量截图与部分示例细节可在后续校订时继续补图与逐段精校。
-
 
 ![第 74 页截图](images/img-074-121.png)

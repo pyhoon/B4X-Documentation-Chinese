@@ -41,10 +41,6 @@ B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R），�
 
 ![第 6 页截图](images/img-006-007.png)
 
-![第 89 页截图](images/img-089-312.png)
-
-![第 89 页截图](images/img-089-313.png)
-
 ## 2 布局
 
 设计布局是开发者的重要工作。良好、清晰的界面会直接影响用户对应用的第一印象。
@@ -70,10 +66,14 @@ Visual Designer 用于可视化地创建和编辑布局文件（`.bal`）。
 
 ![Visual Designer 概览](images/img-008-009.png)
 
+![第 8 页截图](images/img-008-008.png)
+
 ### 3.1 菜单
 
 The menu bar provides access to all major operations for your visual design project. 
 Each platform (B4A, B4i, B4J) has slight variations in available commands.
+
+![第 9 页截图](images/img-009-011.png)
 
 #### 3.1.1 File Menu
 
@@ -180,8 +180,6 @@ When you right-click a view in the design surface, a context menu appears with q
 
 The menu structure may vary slightly depending on your B4X edition and version, but the core functionality remains consistent across platforms.
 
-![第 9 页截图](images/img-009-011.png)
-
 ### 3.2 AddView（添加视图）菜单
 
 用于向布局中添加视图。
@@ -228,6 +226,8 @@ B4A/B4J 支持所见即所得 (WYSIWYG) 连接方式。
 
 #### 3.3.1 Views 窗口（Views Tree / Files / Variants）
 
+![第 14 页截图](images/img-014-021.png)
+
 ##### 3.3.1.1 Views Tree（视图树）窗口
 
 显示当前布局中的视图层级结构，可选择、重命名、组织视图。
@@ -249,8 +249,6 @@ B4A/B4J 支持所见即所得 (WYSIWYG) 连接方式。
 ##### 3.3.1.3 Variants（变体）窗口
 
 管理布局变体（例如不同屏幕尺寸、方向、平台变体）。
-
-![第 14 页截图](images/img-014-021.png)
 
 ![第 16 页截图](images/img-016-026.png)
 
@@ -280,6 +278,14 @@ B4A/B4J 支持所见即所得 (WYSIWYG) 连接方式。
 ![Floating windows](images/img-019-031.png)
 
 Designer 窗口支持多种停靠方式：
+
+![第 19 页截图](images/img-019-032.png)
+
+![第 19 页截图](images/img-019-033.png)
+
+![第 19 页截图](images/img-019-038.png)
+
+![第 19 页截图](images/img-019-039.png)
 
 #### 3.4.1 Float（浮动）
 ![第 19 页截图](images/img-019-034.png)
@@ -325,16 +331,6 @@ Designer 窗口支持多种停靠方式：
 ![第 22 页截图](images/img-022-056.png)
 
 #### 3.4.6 New Horizontal / Vertical Tab Group（新建水平/垂直选项卡组）
-
-![第 19 页截图](images/img-019-032.png)
-
-![第 19 页截图](images/img-019-033.png)
-
-![第 19 页截图](images/img-019-038.png)
-
-![第 19 页截图](images/img-019-031.png)
-
-![第 19 页截图](images/img-019-039.png)
 
 ![第 23 页截图](images/img-023-062.png)
 
@@ -447,6 +443,12 @@ B4A/B4J 可连接设备/模拟器或桌面运行环境进行所见即所得预�
 
 ### 3.8 属性列表
 
+![第 29 页截图](images/img-029-103.png)
+
+![第 29 页截图](images/img-029-101.png)
+
+![第 29 页截图](images/img-029-102.png)
+
 #### 3.8.1 Main properties（主要属性）
 
 常见属性：`Name`、`Text`、`Enabled`、`Visible`、`Tag` 等。
@@ -485,18 +487,6 @@ B4A/B4J 可连接设备/模拟器或桌面运行环境进行所见即所得预�
 
 可在属性窗口中设置颜色，也可通过 Designer Script 或代码设置。
 
-![第 29 页截图](images/img-029-103.png)
-
-![第 29 页截图](images/img-029-101.png)
-
-![第 29 页截图](images/img-029-102.png)
-
-![第 36 页截图](images/img-036-121.png)
-
-![第 36 页截图](images/img-036-122.png)
-
-![第 36 页截图](images/img-036-123.png)
-
 ![第 35 页截图](images/img-035-120.png)
 
 ![第 35 页截图](images/img-035-118.png)
@@ -505,9 +495,13 @@ B4A/B4J 可连接设备/模拟器或桌面运行环境进行所见即所得预�
 
 ![第 35 页截图](images/img-035-119.png)
 
-### 3.9 布局变体（Layout variants）
+![第 36 页截图](images/img-036-121.png)
 
-![Layout variants](images/img-034-112.png)
+![第 36 页截图](images/img-036-122.png)
+
+![第 36 页截图](images/img-036-123.png)
+
+### 3.9 布局变体（Layout variants）
 
 布局变体用于在同一个布局文件中适配不同屏幕尺寸/方向。
 
@@ -564,6 +558,12 @@ B4A/B4J 可连接设备/模拟器或桌面运行环境进行所见即所得预�
 
 Abstract Designer 让你在不依赖具体设备分辨率的情况下编辑布局。
 
+![第 41 页截图](images/img-041-148.png)
+
+![第 41 页截图](images/img-041-145.png)
+
+![第 41 页截图](images/img-041-146.png)
+
 #### 3.10.1 选择屏幕尺寸
 
 ##### 3.10.1.1 B4A 选择屏幕尺寸
@@ -607,26 +607,6 @@ Abstract Designer 让你在不依赖具体设备分辨率的情况下编辑布�
 
 ![第 45 页截图](images/img-045-160.png)
 
-#### 3.10.4 选择视图
-
-可在 Abstract Designer 或 Views Tree 中选择视图；复杂布局建议用视图树。
-
-![第 50 页截图](images/img-050-185.png)
-
-![第 50 页截图](images/img-050-184.png)
-
-![第 50 页截图](images/img-050-186.png)
-
-#### 3.10.5 示例
-
-通过选择屏幕尺寸、放置视图、设置锚点和变体，可构建适配不同设备的界面。
-
-![第 41 页截图](images/img-041-148.png)
-
-![第 41 页截图](images/img-041-145.png)
-
-![第 41 页截图](images/img-041-146.png)
-
 ![第 46 页截图](images/img-046-161.png)
 
 ![第 46 页截图](images/img-046-162.png)
@@ -659,6 +639,16 @@ Abstract Designer 让你在不依赖具体设备分辨率的情况下编辑布�
 
 ![第 49 页截图](images/img-049-183.png)
 
+#### 3.10.4 选择视图
+
+可在 Abstract Designer 或 Views Tree 中选择视图；复杂布局建议用视图树。
+
+![第 50 页截图](images/img-050-185.png)
+
+![第 50 页截图](images/img-050-184.png)
+
+![第 50 页截图](images/img-050-186.png)
+
 ![第 51 页截图](images/img-051-188.png)
 
 ![第 51 页截图](images/img-051-189.png)
@@ -669,13 +659,9 @@ Abstract Designer 让你在不依赖具体设备分辨率的情况下编辑布�
 
 ![第 51 页截图](images/img-051-191.png)
 
-![第 53 页截图](images/img-053-199.png)
+#### 3.10.5 示例
 
-![第 53 页截图](images/img-053-201.png)
-
-![第 53 页截图](images/img-053-202.png)
-
-![第 53 页截图](images/img-053-200.png)
+通过选择屏幕尺寸、放置视图、设置锚点和变体，可构建适配不同设备的界面。
 
 ![第 52 页截图](images/img-052-198.png)
 
@@ -686,6 +672,14 @@ Abstract Designer 让你在不依赖具体设备分辨率的情况下编辑布�
 ![第 52 页截图](images/img-052-196.png)
 
 ![第 52 页截图](images/img-052-197.png)
+
+![第 53 页截图](images/img-053-199.png)
+
+![第 53 页截图](images/img-053-201.png)
+
+![第 53 页截图](images/img-053-202.png)
+
+![第 53 页截图](images/img-053-200.png)
 
 ### 3.11 跨平台复制布局（B4A、B4i、B4J）
 
@@ -704,6 +698,8 @@ Dim btn As Button
 btn.Initialize("btn")
 Activity.AddView(btn, 10dip, 10dip, 100dip, 50dip)
 ```
+
+![第 57 页截图](images/img-057-203.png)
 
 #### 3.12.2 B4i 用代码添加视图
 
@@ -725,8 +721,6 @@ MainForm.RootPane.AddNode(btn, 10, 10, 100, 50)
 
 （实际项目中建议优先使用 B4XPages 与 B4XView。）
 
-![第 57 页截图](images/img-057-203.png)
-
 ![第 62 页截图](images/img-062-205.png)
 
 ![第 64 页截图](images/img-064-207.png)
@@ -734,8 +728,6 @@ MainForm.RootPane.AddNode(btn, 10, 10, 100, 50)
 ![第 64 页截图](images/img-064-209.png)
 
 ### 3.13 锚点（Anchors）
-
-![Anchors](images/img-052-193.png)
 
 锚点（Horizontal/Vertical Anchor）用于让布局适配不同屏幕尺寸。
 
@@ -785,6 +777,10 @@ MainForm.RootPane.AddNode(btn, 10, 10, 100, 50)
 
 ![第 66 页截图](images/img-066-228.png)
 
+![第 67 页截图](images/img-067-233.png)
+
+![第 67 页截图](images/img-067-235.png)
+
 #### 3.13.3 AnchorChecker
 
 AnchorChecker 用于检查锚点设置是否合理，帮助发现布局缩放问题。
@@ -794,6 +790,16 @@ AnchorChecker 用于检查锚点设置是否合理，帮助发现布局缩放问
 ![第 68 页截图](images/img-068-238.png)
 
 ![第 68 页截图](images/img-068-240.png)
+
+![第 69 页截图](images/img-069-241.png)
+
+![第 69 页截图](images/img-069-242.png)
+
+![第 69 页截图](images/img-069-243.png)
+
+![第 70 页截图](images/img-070-244.png)
+
+![第 70 页截图](images/img-070-246.png)
 
 #### 3.13.4 示例项目
 
@@ -808,24 +814,6 @@ AnchorChecker 用于检查锚点设置是否合理，帮助发现布局缩放问
 ![第 71 页截图](images/img-071-251.png)
 
 ![第 71 页截图](images/img-071-252.png)
-
-#### 3.13.5 嵌套布局
-
-嵌套布局时，锚点相对于直接父容器生效；复杂界面可拆分为多个 Panel/Pane。
-
-![第 67 页截图](images/img-067-233.png)
-
-![第 67 页截图](images/img-067-235.png)
-
-![第 69 页截图](images/img-069-241.png)
-
-![第 69 页截图](images/img-069-242.png)
-
-![第 69 页截图](images/img-069-243.png)
-
-![第 70 页截图](images/img-070-244.png)
-
-![第 70 页截图](images/img-070-246.png)
 
 ![第 72 页截图](images/img-072-258.png)
 
@@ -895,23 +883,27 @@ AnchorChecker 用于检查锚点设置是否合理，帮助发现布局缩放问
 
 ![第 78 页截图](images/img-078-288.png)
 
+#### 3.13.5 嵌套布局
+
+嵌套布局时，锚点相对于直接父容器生效；复杂界面可拆分为多个 Panel/Pane。
+
+![第 79 页截图](images/img-079-289.png)
+
 ![第 80 页截图](images/img-080-291.png)
 
 ![第 80 页截图](images/img-080-292.png)
 
 ![第 80 页截图](images/img-080-290.png)
 
-![第 79 页截图](images/img-079-289.png)
-
 ### 3.14 Designer Scripts（设计器脚本）
-
-![Designer Scripts](images/img-064-207.png)
 
 Designer Scripts 用于在布局加载时按规则调整视图位置/大小，是比多变体更灵活的适配方案。
 
 有两个作用域：
 - **General（通用）脚本**：对所有变体生效
 - **Variant（变体）脚本**：仅对当前变体生效
+
+![第 81 页截图](images/img-081-293.png)
 
 #### 3.14.1 总体说明
 
@@ -984,8 +976,6 @@ Label1.VerticalCenter = 50%y
 - 调试技巧：使用 `AutoScaleRate(0.3)` 作为起点，根据实际设备比例微调 `rate` 参数；在脚本中使用 `Log()` 辅助定位问题。
 - 版本兼容性：部分 `Autocomplete` 和 `Ctrl+Click` 功能取决于 B4X IDE 版本，建议保持 IDE 更新至最新版。
 
-![第 81 页截图](images/img-081-293.png)
-
 ### 3.15 AutoScale
 
 AutoScale 用于按屏幕物理尺寸缩放视图和文字（比单纯 `%x/%y` 更自然）。
@@ -1011,20 +1001,9 @@ scale = 1 + rate * delta
 
 ![第 89 页截图](images/img-089-314.png)
 
-#### 3.15.2 竖屏和横屏两个变体的 AutoScale 示例
+![第 89 页截图](images/img-089-312.png)
 
-当横竖屏结构差异较大时，可分别设置变体并配合 AutoScale。
-
-**示例流程**：
-1. 在 Variants 窗口分别创建“竖屏（320×480）”和“横屏（480×320）”两个变体。
-2. 为每个变体设置不同的 `AutoScaleRate`：竖屏通常使用 `0.3`，横屏可根据比例调整至 `0.2` 或 `0.4`。
-3. 使用 `AutoScaleAll` 一键缩放当前变体的所有控件，或使用 `AutoScale(View)` 对单个控件进行微调。
-4. 检查文字大小是否清晰，以及控件是否在屏幕边界内；必要时调整 `AutoScaleRate` 以获得最佳视觉效果。
-
-**实用技巧**：
-- 先在 320×480 的基准变体上调好 `AutoScaleRate`，再依比例转换至其他尺寸。
-- 若横竖屏控件完全相同，可仅使用一个变体，通过 `AutoScale` 的 `rate` 参数自动适配；若结构差异大，必须分别设置变体。
-- 结合 `锚点` 与 `AutoScale` 可获得最佳布局适配效果。
+![第 89 页截图](images/img-089-313.png)
 
 ![第 90 页截图](images/img-090-315.png)
 
@@ -1049,6 +1028,21 @@ scale = 1 + rate * delta
 ![第 93 页截图](images/img-093-324.png)
 
 ![第 93 页截图](images/img-093-329.png)
+
+#### 3.15.2 竖屏和横屏两个变体的 AutoScale 示例
+
+当横竖屏结构差异较大时，可分别设置变体并配合 AutoScale。
+
+**示例流程**：
+1. 在 Variants 窗口分别创建“竖屏（320×480）”和“横屏（480×320）”两个变体。
+2. 为每个变体设置不同的 `AutoScaleRate`：竖屏通常使用 `0.3`，横屏可根据比例调整至 `0.2` 或 `0.4`。
+3. 使用 `AutoScaleAll` 一键缩放当前变体的所有控件，或使用 `AutoScale(View)` 对单个控件进行微调。
+4. 检查文字大小是否清晰，以及控件是否在屏幕边界内；必要时调整 `AutoScaleRate` 以获得最佳视觉效果。
+
+**实用技巧**：
+- 先在 320×480 的基准变体上调好 `AutoScaleRate`，再依比例转换至其他尺寸。
+- 若横竖屏控件完全相同，可仅使用一个变体，通过 `AutoScale` 的 `rate` 参数自动适配；若结构差异大，必须分别设置变体。
+- 结合 `锚点` 与 `AutoScale` 可获得最佳布局适配效果。
 
 ![第 94 页截图](images/img-094-330.png)
 
@@ -1079,9 +1073,25 @@ DesignerUtils（Designer Script Extensions）扩展了 Designer Script 的能力
 - 水平分布控件
 - 创建工具栏等辅助布局逻辑
 
+![第 99 页截图](images/img-099-337.png)
+
+![第 102 页截图](images/img-102-339.png)
+
+![第 102 页截图](images/img-102-340.png)
+
+![第 102 页截图](images/img-102-341.png)
+
+![第 102 页截图](images/img-102-342.png)
+
 #### 3.17.1 为 Designer 定义例程
 
 可在代码中定义供脚本调用的方法（按 DesignerUtils 机制）。
+
+![第 104 页截图](images/img-104-343.png)
+
+![第 104 页截图](images/img-104-344.png)
+
+![第 104 页截图](images/img-104-345.png)
 
 #### 3.17.2 制作 b4xlib 库
 
@@ -1115,25 +1125,9 @@ DesignerUtils（Designer Script Extensions）扩展了 Designer Script 的能力
 
 （具体参数与行为以随书源码/库版本为准。）
 
-![第 8 页截图](images/img-008-008.png)
-
-![第 99 页截图](images/img-099-337.png)
-
-![第 102 页截图](images/img-102-339.png)
-
-![第 102 页截图](images/img-102-340.png)
-
-![第 102 页截图](images/img-102-341.png)
-
-![第 102 页截图](images/img-102-342.png)
-
-![第 104 页截图](images/img-104-343.png)
-
-![第 104 页截图](images/img-104-344.png)
-
-![第 104 页截图](images/img-104-345.png)
-
 ## 4 直接从 IDE 打开布局文件
+
+![第 110 页截图](images/img-110-348.png)
 
 ### 4.1 在代码中直接打开
 
@@ -1144,8 +1138,5 @@ DesignerUtils（Designer Script Extensions）扩展了 Designer Script 的能力
 ### 4.2 从 Files Manager 选项卡打开
 
 也可在 Files Manager（文件管理器）中直接打开布局文件。
-
-
-![第 110 页截图](images/img-110-348.png)
 
 ![第 110 页截图](images/img-110-350.png)

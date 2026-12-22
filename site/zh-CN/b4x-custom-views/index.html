@@ -155,6 +155,8 @@
 <p>标准类用于封装数据与逻辑，不直接作为 Designer 自定义视图使用。</p>
 <h2 id="sec-4-自定义视图-customviews"><a aria-hidden="true" class="heading-anchor" href="#sec-4-自定义视图-customviews">#</a>4 自定义视图（CustomViews）</h2>
 <p>CustomView 是可在 Designer 中使用或通过代码添加的可复用视图组件。</p>
+<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-053.png"/></p>
+<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-054.png"/></p>
 <h3 id="sec-4-1-customview-类型"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-customview-类型">#</a>4.1 CustomView 类型</h3>
 <ul>
 <li>平台特定 CustomView</li>
@@ -257,22 +259,37 @@ cv.<span class="tok-f">DesignerCreateView</span>(BasePanel, DummyLabel, Props)</
 <h3 id="sec-4-6-designer-中的自定义视图与属性"><a aria-hidden="true" class="heading-anchor" href="#sec-4-6-designer-中的自定义视图与属性">#</a>4.6 Designer 中的自定义视图与属性</h3>
 <p>在 Designer（可视化设计器）中添加 CustomView 后，可在属性面板中设置 <code>#DesignerProperty</code> 定义的属性。</p>
 <p><img alt="第 25 页截图" decoding="async" loading="lazy" src="images/img-025-016.png"/></p>
+<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-018.png"/></p>
+<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-017.png"/></p>
+<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-019.png"/></p>
+<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-020.png"/></p>
 <h3 id="sec-4-7-给-customview-添加布局"><a aria-hidden="true" class="heading-anchor" href="#sec-4-7-给-customview-添加布局">#</a>4.7 给 CustomView 添加布局</h3>
 <p>可以在 <code>DesignerCreateView</code> 中加载布局：</p>
 <pre class="code-pre"><code class="language-b4x">mBase.<span class="tok-f">LoadLayout</span>(<span class="tok-s">"MyLayout"</span>)</code></pre>
 <h3 id="sec-4-8-库"><a aria-hidden="true" class="heading-anchor" href="#sec-4-8-库">#</a>4.8 库</h3>
 <h4 id="sec-4-8-1-生成-b4x-库-b4xlib"><a aria-hidden="true" class="heading-anchor" href="#sec-4-8-1-生成-b4x-库-b4xlib">#</a>4.8.1 生成 B4X 库 (*.b4xlib)</h4>
 <p>B4XLibrary 是跨平台库格式。可将类模块、布局和资源打包为 <code>.b4xlib</code>。</p>
+<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-021.png"/></p>
+<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-022.png"/></p>
+<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-023.png"/></p>
+<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-027.png"/></p>
+<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-026.png"/></p>
+<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-028.png"/></p>
 <h5 id="sec-4-8-1-1-additionallibraries-文件夹"><a aria-hidden="true" class="heading-anchor" href="#sec-4-8-1-1-additionallibraries-文件夹">#</a>4.8.1.1 AdditionalLibraries 文件夹</h5>
 <p>将生成的 <code>.b4xlib</code> 放到附加库的 <code>B4X</code> 文件夹中。</p>
 <h5 id="sec-4-8-1-2-b4x-库的-xml-帮助文件"><a aria-hidden="true" class="heading-anchor" href="#sec-4-8-1-2-b4x-库的-xml-帮助文件">#</a>4.8.1.2 B4X 库的 XML 帮助文件</h5>
 <p>可使用 b4xlib2XML 工具生成帮助文件供 B4X Help Viewer 使用。</p>
-<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-021.png"/></p>
-<p><img alt="第 31 页截图" decoding="async" loading="lazy" src="images/img-031-022.png"/></p>
 <p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-025.png"/></p>
-<p><img alt="第 33 页截图" decoding="async" loading="lazy" src="images/img-033-023.png"/></p>
 <h4 id="sec-4-8-2-编译为平台专用库"><a aria-hidden="true" class="heading-anchor" href="#sec-4-8-2-编译为平台专用库">#</a>4.8.2 编译为平台专用库</h4>
 <p>也可编译为 jar/xml（B4A/B4J）或 iOS 库（B4i）等平台专用格式，但跨平台推荐 <code>.b4xlib</code>。</p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-029.png"/></p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-030.png"/></p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-031.png"/></p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-032.png"/></p>
+<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-033.png"/></p>
+<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-034.png"/></p>
+<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-035.png"/></p>
+<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-036.png"/></p>
 <h3 id="sec-4-9-程序流程"><a aria-hidden="true" class="heading-anchor" href="#sec-4-9-程序流程">#</a>4.9 程序流程</h3>
 <p>典型流程：</p>
 <ol>
@@ -299,6 +316,11 @@ cv.<span class="tok-f">DesignerCreateView</span>(BasePanel, DummyLabel, Props)</
 <p><img alt="第 42 页截图" decoding="async" loading="lazy" src="images/img-042-046.png"/></p>
 <h3 id="sec-4-11-xui-customviews"><a aria-hidden="true" class="heading-anchor" href="#sec-4-11-xui-customviews">#</a>4.11 XUI CustomViews</h3>
 <p>XUI 自定义视图使用 <code>B4XView</code> 和 <code>XUI</code>，可在 B4A/B4i/B4J 共用。</p>
+<p><img alt="第 44 页截图" decoding="async" loading="lazy" src="images/img-044-048.png"/></p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-049.png"/></p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-050.png"/></p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-051.png"/></p>
+<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-052.png"/></p>
 <h4 id="sec-4-11-1-xui-customview-类结构"><a aria-hidden="true" class="heading-anchor" href="#sec-4-11-1-xui-customview-类结构">#</a>4.11.1 XUI CustomView 类结构</h4>
 <pre class="code-pre"><code class="language-b4x">#DesignerProperty: Key: BooleanExample, DisplayName: <span class="tok-t">Boolean</span> Example, FieldType: <span class="tok-t">Boolean</span>, DefaultValue: <span class="tok-k">True</span>
 #Event: <span class="tok-f">ExampleEvent</span> (Value <span class="tok-k">As</span> <span class="tok-t">Int</span>)
@@ -322,34 +344,14 @@ cv.<span class="tok-f">DesignerCreateView</span>(BasePanel, DummyLabel, Props)</
    mBase.Tag = Me
 <span class="tok-k">End Sub</span></code></pre>
 <p><img alt="第 43 页截图" decoding="async" loading="lazy" src="images/img-043-047.png"/></p>
-<p><img alt="第 44 页截图" decoding="async" loading="lazy" src="images/img-044-048.png"/></p>
 <h3 id="sec-4-12-getview"><a aria-hidden="true" class="heading-anchor" href="#sec-4-12-getview">#</a>4.12 GetView</h3>
 <p>如果 CustomView 包含多个视图，可提供方法返回内部视图引用。</p>
 <h3 id="sec-4-13-在代码中添加多个-customview"><a aria-hidden="true" class="heading-anchor" href="#sec-4-13-在代码中添加多个-customview">#</a>4.13 在代码中添加多个 CustomView</h3>
 <p>可循环创建多个实例并设置不同属性/事件名前缀。</p>
-<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-018.png"/></p>
-<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-017.png"/></p>
-<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-019.png"/></p>
-<p><img alt="第 26 页截图" decoding="async" loading="lazy" src="images/img-026-020.png"/></p>
-<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-027.png"/></p>
-<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-026.png"/></p>
-<p><img alt="第 34 页截图" decoding="async" loading="lazy" src="images/img-034-028.png"/></p>
-<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-029.png"/></p>
-<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-030.png"/></p>
-<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-031.png"/></p>
-<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-032.png"/></p>
-<p><img alt="第 36 页截图" decoding="async" loading="lazy" src="images/img-036-033.png"/></p>
-<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-034.png"/></p>
-<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-035.png"/></p>
-<p><img alt="第 38 页截图" decoding="async" loading="lazy" src="images/img-038-036.png"/></p>
-<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-049.png"/></p>
-<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-050.png"/></p>
-<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-051.png"/></p>
-<p><img alt="第 45 页截图" decoding="async" loading="lazy" src="images/img-045-052.png"/></p>
-<p><img alt="第 48 页截图" decoding="async" loading="lazy" src="images/img-048-053.png"/></p>
-<p><img alt="第 49 页截图" decoding="async" loading="lazy" src="images/img-049-054.png"/></p>
 <h2 id="sec-5-第一个示例-xcustombutton"><a aria-hidden="true" class="heading-anchor" href="#sec-5-第一个示例-xcustombutton">#</a>5 第一个示例：xCustomButton</h2>
 <p>本示例演示一个简单的 XUI 自定义按钮。</p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-057.png"/></p>
+<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-055.png"/></p>
 <h3 id="sec-5-1-事件声明"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-事件声明">#</a>5.1 事件声明</h3>
 <pre class="code-pre"><code class="language-b4x">#Event: Click
 #Event: LongClick</code></pre>
@@ -394,12 +396,18 @@ cv.<span class="tok-f">DesignerCreateView</span>(BasePanel, DummyLabel, Props)</
 <span class="tok-k">End Sub</span></code></pre>
 <h3 id="sec-5-14-创建-b4xlib-库"><a aria-hidden="true" class="heading-anchor" href="#sec-5-14-创建-b4xlib-库">#</a>5.14 创建 b4xlib 库</h3>
 <p>将类打包为 <code>.b4xlib</code> 以便复用。</p>
-<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-057.png"/></p>
-<p><img alt="第 50 页截图" decoding="async" loading="lazy" src="images/img-050-055.png"/></p>
 <p><img alt="第 62 页截图" decoding="async" loading="lazy" src="images/img-062-060.png"/></p>
 <p><img alt="第 62 页截图" decoding="async" loading="lazy" src="images/img-062-062.png"/></p>
 <h2 id="sec-6-xui-xlimitbar"><a aria-hidden="true" class="heading-anchor" href="#sec-6-xui-xlimitbar">#</a>6 XUI xLimitBar</h2>
 <p><code>xLimitBar</code> 示例展示更复杂的自定义视图：带游标、范围限制和绘图。</p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-064.png"/></p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-063.png"/></p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-065.png"/></p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-066.png"/></p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-067.png"/></p>
+<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-068.png"/></p>
+<p><img alt="第 70 页截图" decoding="async" loading="lazy" src="images/img-070-069.png"/></p>
+<p><img alt="第 70 页截图" decoding="async" loading="lazy" src="images/img-070-070.png"/></p>
 <h3 id="sec-6-1-事件声明"><a aria-hidden="true" class="heading-anchor" href="#sec-6-1-事件声明">#</a>6.1 事件声明</h3>
 <p>声明值变化等事件。</p>
 <h3 id="sec-6-2-designer-属性"><a aria-hidden="true" class="heading-anchor" href="#sec-6-2-designer-属性">#</a>6.2 Designer 属性</h3>
@@ -416,8 +424,6 @@ cv.<span class="tok-f">DesignerCreateView</span>(BasePanel, DummyLabel, Props)</
 <p>支持代码创建。</p>
 <h3 id="sec-6-8-initclass-6-9-initcursors"><a aria-hidden="true" class="heading-anchor" href="#sec-6-8-initclass-6-9-initcursors">#</a>6.8 InitClass / 6.9 InitCursors</h3>
 <p>初始化状态与游标。</p>
-<p><img alt="第 70 页截图" decoding="async" loading="lazy" src="images/img-070-069.png"/></p>
-<p><img alt="第 70 页截图" decoding="async" loading="lazy" src="images/img-070-070.png"/></p>
 <h3 id="sec-6-10-绘制背景和背景线"><a aria-hidden="true" class="heading-anchor" href="#sec-6-10-绘制背景和背景线">#</a>6.10 绘制背景和背景线</h3>
 <p>使用 <code>B4XCanvas</code> 绘制。</p>
 <h3 id="sec-6-11-drawcursors"><a aria-hidden="true" class="heading-anchor" href="#sec-6-11-drawcursors">#</a>6.11 DrawCursors</h3>
@@ -431,12 +437,6 @@ cv.<span class="tok-f">DesignerCreateView</span>(BasePanel, DummyLabel, Props)</
 <blockquote>
 <p>说明：本章为 Phase 2 初稿，已覆盖 CustomView 的核心结构与两个示例的主流程；原书中的逐步截图和完整源码细节可在后续校订时继续补齐。</p>
 </blockquote>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-064.png"/></p>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-063.png"/></p>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-065.png"/></p>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-066.png"/></p>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-067.png"/></p>
-<p><img alt="第 63 页截图" decoding="async" loading="lazy" src="images/img-063-068.png"/></p>
 <p><img alt="第 76 页截图" decoding="async" loading="lazy" src="images/img-076-071.png"/></p>
 
       </article>

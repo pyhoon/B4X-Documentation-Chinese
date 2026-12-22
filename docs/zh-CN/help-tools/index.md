@@ -100,8 +100,6 @@ Erel 制作了涵盖不同主题的视频教程。
 
 以 B4i 为例：
 
-![B4i 筛选示例](images/img-009-019.png)
-
 ### 2.3 使用 Google 搜索论坛
 
 有时使用 Google 搜索引擎在论坛中搜索会很方便。
@@ -136,7 +134,7 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
 
 在右上角可以找到“最新库” (Latest libraries) 小组件，它列出了最近更新的库版本。
 
-![最新库小组件](images/img-010-020.png)
+![B4i 筛选示例](images/img-009-019.png)
 
 ### 2.5 库的 Google 表格
 
@@ -153,6 +151,8 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
 - Author：作者。
 - IDE Comment：IDE 注释，在 IDE 的库管理器 (Libraries Manager) 选项卡中显示。
 - Forum link：论坛链接（图中未显示）。
+
+![最新库小组件](images/img-010-020.png)
 
 ### 2.6 在论坛中提问
 
@@ -258,24 +258,16 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
     点击“视图” (View)。
     勾选“文件扩展名” (File name extensions)。
 
-    ![显示文件扩展名](images/img-016-041.png)
-
 11. 如果你在项目中使用了附加库或其他文件，请将它们添加到帖子中。否则，我们无法测试你的项目。
 
 12. 你可以将小图片添加到帖子中。
     点击工具栏上的此图标：
 
-    ![上传图片图标](images/img-017-042.png)
-
     会打开一个对话框：
-
-    ![上传图片对话框](images/img-017-044.png)
 
     点击“选择文件” (Choose File) 并选择要添加的图片。
 
     如果是大图片，请使用论坛的“附件” (Attach files) 功能。
-
-    ![附件功能](images/img-017-045.png)
 
 13. 如果你从某个网站下载了库，请在帖子中提供链接。
 
@@ -283,16 +275,14 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
 
     点击“Thread Tools” / “编辑主题” (Edit Thread)。
 
-    ![Thread Tools](images/img-017-046.png)
-
-    ![编辑主题](images/img-018-049.png)
-
     在标题前添加 `[SOLVED]`（已解决），然后点击“保存” (Save)。
-
-    ![添加 SOLVED 标签](images/img-018-050.png)
 
 15. 在发布问题之前，请检查拼写（在 Word 等文本编辑器中）！
     错误的单词可能导致意思完全不同。
+
+![代码标签按钮](images/img-014-034.png)
+
+![插入代码功能](images/img-014-036.png)
 
 ### 2.7 在论坛中回答问题
 
@@ -302,11 +292,7 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
 
    可以直接在工具箱 (ToolBox) 中使用：
 
-   ![代码标签按钮](images/img-014-034.png)
-
    或者在插入 (Insert) 功能中使用：
-
-   ![插入代码功能](images/img-014-036.png)
 
 2. 请不要以截图形式发布代码。
    我们需要能够复制代码进行测试。
@@ -322,9 +308,17 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
 
    不要为了说“谢谢”而专门发一条新帖子！
 
-   ![Like 按钮](images/img-019-051.png)
-
 8. 如果你已经得到答案，请在标题前加上 `[SOLVED]`（已解决）标签。
+
+![显示文件扩展名](images/img-016-041.png)
+
+![上传图片图标](images/img-017-042.png)
+
+![上传图片对话框](images/img-017-044.png)
+
+![附件功能](images/img-017-045.png)
+
+![Thread Tools](images/img-017-046.png)
 
 ### 2.8 B4X 帮助查看器
 
@@ -351,13 +345,13 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
 
 然后会显示所选库的对象列表。
 
-![对象列表](images/img-020-064.png)
-
 在对象列表下方，会显示所有字段 (F)、方法 (M)、事件 (E) 和属性 (P) 的列表。
 
 右侧显示所选项目的详细信息。
 
 左上角标题包含程序名称、版本以及当前所选库的完整路径。
+
+![Like 按钮](images/img-019-051.png)
 
 #### 2.8.1 工具栏
 
@@ -380,14 +374,14 @@ site:b4x.com -"Search Results" "[B4X] B4XPages" "Android Tutorial" -questions
 
 如果在按钮表面之外释放鼠标，则不会触发任何操作。
 
+![对象列表](images/img-020-064.png)
+
 #### 2.8.2 Setup paths
 
 首次运行程序时，或者点击 ![Setup paths](images/img-020-056.png) 时，会显示如下窗体。
 
 它已经预设了一些默认路径。
 你可以取消勾选不使用的平台，以后需要时再启用。
-
-![Setup paths 窗体](images/img-023-078.png)
 
 如果你的路径不同，请直接输入，或使用文件夹按钮选择目录。
 
@@ -397,8 +391,6 @@ B4A 的目录通常类似如下（其他平台类似）：
 - `C:\Program Files\Anywhere Software\B4A\Libraries\`（64 位）
 
 附加库 (Additional Libraries) 文件夹应具有如下结构：
-
-![附加库文件夹结构](images/img-023-081.png)
 
 - `B4A`、`B4i`、`B4J` 和 `B4R`：每个平台一个文件夹。
 - `B4X`：用于 b4xlib 库的文件夹。
@@ -417,8 +409,6 @@ b4xlib 库在《B4X XUI》手册中有详细说明。
 
 如果你看到以下消息：
 
-![找不到 B4A 路径](images/img-023-082.png)
-
 这表示 B4A 未安装在默认文件夹中。
 
 点击文件夹按钮，选择你保存 B4A 程序的文件夹，打开 `Libraries` 文件夹并选择 `Core.xml`。
@@ -427,21 +417,23 @@ b4xlib 库在《B4X XUI》手册中有详细说明。
 
 用于搜索当前选中的库。
 
-![Search engine](images/img-024-084.png)
-
 示例：
 - 选中的库：`Core`
 - 输入：`DrawRect`
 
 结果如下：
 
-![搜索结果](images/img-025-086.png)
-
 会得到 `Canvas` 对象和两个方法。
 
 点击列表中的项目即可显示其帮助。
 
 点击关闭按钮可离开搜索结果列表。
+
+![找不到 B4A 路径](images/img-023-082.png)
+
+![附加库文件夹结构](images/img-023-081.png)
+
+![Setup paths 窗体](images/img-023-078.png)
 
 ### 2.9 帮助文档 - B4A 对象浏览器
 
@@ -451,7 +443,7 @@ b4xlib 库在《B4X XUI》手册中有详细说明。
 
 下载包中包含一份关于如何使用该程序的 PDF 文档。
 
-![B4A Object Browser](images/img-025-087.png)
+![Search engine](images/img-024-084.png)
 
 ### 2.10 B4X 在线手册
 
@@ -461,20 +453,22 @@ B4X 文档手册（B4X Documentation Booklets）现已提供在线版本！
 
 在 IDE 的 `Help`（帮助）菜单中选择 `Online Help`（在线帮助），可以直接打开 B4X 文档主页。
 
-![IDE 在线帮助](images/img-026-088.png)
-
 下面的链接可以让你在浏览器中直接打开所选手册。
 这些页面唯一的缺点是外部链接无法工作，这是 PDF 转换工具的限制。
+
+![搜索结果](images/img-025-086.png)
+
+![B4A Object Browser](images/img-025-087.png)
 
 #### 2.10.2 从互联网浏览器打开
 
 通过这个链接，你可以在论坛中打开 B4X 文档手册页面。
 向下滚动一点即可看到：
 
-![论坛中的手册页面](images/img-027-092.png)
-
 蓝色的手册名称是链接，可以在浏览器中直接打开所选手册。
 这些页面唯一的缺点是外部链接无法工作，这是 PDF 转换工具的限制。
+
+![IDE 在线帮助](images/img-026-088.png)
 
 ### 2.11 常用链接
 
@@ -490,13 +484,13 @@ Android Developers 网站可用于搜索任何请求。
 
 在搜索框中输入 `View`：
 
-![搜索 View](images/img-028-095.png)
-
 点击 `View | Android Developers` 链接。
 
-![View 文档](images/img-029-096.png)
-
 即可获得有关 View 的全部信息。
+
+![Elektor book](images/img-027-089.png)
+
+![论坛中的手册页面](images/img-027-092.png)
 
 #### 2.11.2 B4i
 
@@ -506,7 +500,7 @@ iOS developers：
 
 这是 Apple 网站，包含有关 iOS 的全部信息。
 
-![iOS Human Interface Guidelines](images/img-030-097.png)
+![搜索 View](images/img-028-095.png)
 
 #### 2.11.3 B4J
 
@@ -514,7 +508,7 @@ Oracle JavaFX API 概览：
 
 <http://docs.oracle.com/javase/8/javafx/api/toc.htm>
 
-![JavaFX API](images/img-031-099.png)
+![View 文档](images/img-029-096.png)
 
 #### 2.11.4 B4R
 
@@ -522,7 +516,7 @@ Arduino 主页：
 
 <https://www.arduino.cc/en/Guide/HomePage>
 
-![Arduino HomePage](images/img-031-100.png)
+![iOS Human Interface Guidelines](images/img-030-097.png)
 
 ### 2.12 图书
 
@@ -544,6 +538,8 @@ Arduino 主页：
 
 **Elektor Android App development for electronics designers**
 
-![Elektor book](images/img-027-089.png)
-
 <https://www.elektormagazine.com/news/book-review-android-apps-development-with-basic-for-android-b4a>
+
+![JavaFX API](images/img-031-099.png)
+
+![Arduino HomePage](images/img-031-100.png)

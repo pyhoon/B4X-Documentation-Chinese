@@ -129,6 +129,10 @@ End Sub
 
 CustomView 是可在 Designer 中使用或通过代码添加的可复用视图组件。
 
+![第 48 页截图](images/img-048-053.png)
+
+![第 49 页截图](images/img-049-054.png)
+
 ### 4.1 CustomView 类型
 
 - 平台特定 CustomView
@@ -169,7 +173,6 @@ Public Sub GetBase As B4XView
     Return mBase
 End Sub
 ```
-
 
 常见组成：
 
@@ -293,6 +296,14 @@ End Sub
 
 ![第 25 页截图](images/img-025-016.png)
 
+![第 26 页截图](images/img-026-018.png)
+
+![第 26 页截图](images/img-026-017.png)
+
+![第 26 页截图](images/img-026-019.png)
+
+![第 26 页截图](images/img-026-020.png)
+
 ### 4.7 给 CustomView 添加布局
 
 可以在 `DesignerCreateView` 中加载布局：
@@ -307,6 +318,18 @@ mBase.LoadLayout("MyLayout")
 
 B4XLibrary 是跨平台库格式。可将类模块、布局和资源打包为 `.b4xlib`。
 
+![第 31 页截图](images/img-031-021.png)
+
+![第 31 页截图](images/img-031-022.png)
+
+![第 33 页截图](images/img-033-023.png)
+
+![第 34 页截图](images/img-034-027.png)
+
+![第 34 页截图](images/img-034-026.png)
+
+![第 34 页截图](images/img-034-028.png)
+
 ##### 4.8.1.1 AdditionalLibraries 文件夹
 
 将生成的 `.b4xlib` 放到附加库的 `B4X` 文件夹中。
@@ -315,17 +338,27 @@ B4XLibrary 是跨平台库格式。可将类模块、布局和资源打包为 `.
 
 可使用 b4xlib2XML 工具生成帮助文件供 B4X Help Viewer 使用。
 
-![第 31 页截图](images/img-031-021.png)
-
-![第 31 页截图](images/img-031-022.png)
-
 ![第 33 页截图](images/img-033-025.png)
-
-![第 33 页截图](images/img-033-023.png)
 
 #### 4.8.2 编译为平台专用库
 
 也可编译为 jar/xml（B4A/B4J）或 iOS 库（B4i）等平台专用格式，但跨平台推荐 `.b4xlib`。
+
+![第 36 页截图](images/img-036-029.png)
+
+![第 36 页截图](images/img-036-030.png)
+
+![第 36 页截图](images/img-036-031.png)
+
+![第 36 页截图](images/img-036-032.png)
+
+![第 36 页截图](images/img-036-033.png)
+
+![第 38 页截图](images/img-038-034.png)
+
+![第 38 页截图](images/img-038-035.png)
+
+![第 38 页截图](images/img-038-036.png)
 
 ### 4.9 程序流程
 
@@ -372,6 +405,16 @@ B4XLibrary 是跨平台库格式。可将类模块、布局和资源打包为 `.
 
 XUI 自定义视图使用 `B4XView` 和 `XUI`，可在 B4A/B4i/B4J 共用。
 
+![第 44 页截图](images/img-044-048.png)
+
+![第 45 页截图](images/img-045-049.png)
+
+![第 45 页截图](images/img-045-050.png)
+
+![第 45 页截图](images/img-045-051.png)
+
+![第 45 页截图](images/img-045-052.png)
+
 #### 4.11.1 XUI CustomView 类结构
 
 ```b4x
@@ -400,8 +443,6 @@ End Sub
 
 ![第 43 页截图](images/img-043-047.png)
 
-![第 44 页截图](images/img-044-048.png)
-
 ### 4.12 GetView
 
 如果 CustomView 包含多个视图，可提供方法返回内部视图引用。
@@ -410,51 +451,13 @@ End Sub
 
 可循环创建多个实例并设置不同属性/事件名前缀。
 
-![第 26 页截图](images/img-026-018.png)
-
-![第 26 页截图](images/img-026-017.png)
-
-![第 26 页截图](images/img-026-019.png)
-
-![第 26 页截图](images/img-026-020.png)
-
-![第 34 页截图](images/img-034-027.png)
-
-![第 34 页截图](images/img-034-026.png)
-
-![第 34 页截图](images/img-034-028.png)
-
-![第 36 页截图](images/img-036-029.png)
-
-![第 36 页截图](images/img-036-030.png)
-
-![第 36 页截图](images/img-036-031.png)
-
-![第 36 页截图](images/img-036-032.png)
-
-![第 36 页截图](images/img-036-033.png)
-
-![第 38 页截图](images/img-038-034.png)
-
-![第 38 页截图](images/img-038-035.png)
-
-![第 38 页截图](images/img-038-036.png)
-
-![第 45 页截图](images/img-045-049.png)
-
-![第 45 页截图](images/img-045-050.png)
-
-![第 45 页截图](images/img-045-051.png)
-
-![第 45 页截图](images/img-045-052.png)
-
-![第 48 页截图](images/img-048-053.png)
-
-![第 49 页截图](images/img-049-054.png)
-
 ## 5 第一个示例：xCustomButton
 
 本示例演示一个简单的 XUI 自定义按钮。
+
+![第 50 页截图](images/img-050-057.png)
+
+![第 50 页截图](images/img-050-055.png)
 
 ### 5.1 事件声明
 
@@ -545,10 +548,6 @@ End Sub
 
 将类打包为 `.b4xlib` 以便复用。
 
-![第 50 页截图](images/img-050-057.png)
-
-![第 50 页截图](images/img-050-055.png)
-
 ![第 62 页截图](images/img-062-060.png)
 
 ![第 62 页截图](images/img-062-062.png)
@@ -556,6 +555,22 @@ End Sub
 ## 6 XUI xLimitBar
 
 `xLimitBar` 示例展示更复杂的自定义视图：带游标、范围限制和绘图。
+
+![第 63 页截图](images/img-063-064.png)
+
+![第 63 页截图](images/img-063-063.png)
+
+![第 63 页截图](images/img-063-065.png)
+
+![第 63 页截图](images/img-063-066.png)
+
+![第 63 页截图](images/img-063-067.png)
+
+![第 63 页截图](images/img-063-068.png)
+
+![第 70 页截图](images/img-070-069.png)
+
+![第 70 页截图](images/img-070-070.png)
 
 ### 6.1 事件声明
 
@@ -589,10 +604,6 @@ End Sub
 
 初始化状态与游标。
 
-![第 70 页截图](images/img-070-069.png)
-
-![第 70 页截图](images/img-070-070.png)
-
 ### 6.10 绘制背景和背景线
 
 使用 `B4XCanvas` 绘制。
@@ -614,18 +625,5 @@ End Sub
 将 xLimitBar 打包为 `.b4xlib` 供跨平台使用。
 
 > 说明：本章为 Phase 2 初稿，已覆盖 CustomView 的核心结构与两个示例的主流程；原书中的逐步截图和完整源码细节可在后续校订时继续补齐。
-
-
-![第 63 页截图](images/img-063-064.png)
-
-![第 63 页截图](images/img-063-063.png)
-
-![第 63 页截图](images/img-063-065.png)
-
-![第 63 页截图](images/img-063-066.png)
-
-![第 63 页截图](images/img-063-067.png)
-
-![第 63 页截图](images/img-063-068.png)
 
 ![第 76 页截图](images/img-076-071.png)

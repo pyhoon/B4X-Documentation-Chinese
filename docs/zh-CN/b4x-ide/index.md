@@ -35,6 +35,38 @@ B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R）。
 
 ![第 1 页截图](images/img-001-004.png)
 
+![第 3 页截图](images/img-003-006.png)
+
+![第 3 页截图](images/img-003-007.png)
+
+![第 3 页截图](images/img-003-008.png)
+
+![第 3 页截图](images/img-003-010.png)
+
+![第 3 页截图](images/img-003-013.png)
+
+![第 3 页截图](images/img-003-014.png)
+
+![第 4 页截图](images/img-004-015.png)
+
+![第 4 页截图](images/img-004-016.png)
+
+![第 4 页截图](images/img-004-017.png)
+
+![第 4 页截图](images/img-004-018.png)
+
+![第 4 页截图](images/img-004-019.png)
+
+![第 4 页截图](images/img-004-020.png)
+
+![第 4 页截图](images/img-004-021.png)
+
+![第 4 页截图](images/img-004-022.png)
+
+![第 4 页截图](images/img-004-023.png)
+
+![第 5 页截图](images/img-005-024.png)
+
 ![第 7 页截图](images/img-007-030.png)
 
 ![第 7 页截图](images/img-007-031.png)
@@ -47,7 +79,13 @@ B4X 是一套适用于不同平台的编程语言（B4A / B4i / B4J / B4R）。
 
 B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Development Environment)。
 
+![第 8 页截图](images/img-008-034.png)
+
 ### 2.1 创建新项目
+
+![第 9 页截图](images/img-009-037.png)
+
+![第 9 页截图](images/img-009-036.png)
 
 #### 2.1.1 创建新的 B4A 或 B4i 项目
 
@@ -59,17 +97,7 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 
 同样通过新建项目对话框选择 B4J 模板。
 
-![第 9 页截图](images/img-009-037.png)
-
-![第 9 页截图](images/img-009-036.png)
-
 ![第 9 页截图](images/img-009-039.png)
-
-### 2.2 打开现有项目
-
-通过 `File`（文件）> `Open`（打开）选择项目文件（`.b4a` / `.b4i` / `.b4j` / `.b4r`）。
-
-![第 8 页截图](images/img-008-034.png)
 
 ![第 10 页截图](images/img-010-044.png)
 
@@ -77,15 +105,27 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 
 ![第 10 页截图](images/img-010-041.png)
 
+### 2.2 打开现有项目
+
+通过 `File`（文件）> `Open`（打开）选择项目文件（`.b4a` / `.b4i` / `.b4j` / `.b4r`）。
+
 ![第 10 页截图](images/img-010-042.png)
 
 ![第 10 页截图](images/img-010-043.png)
 
 ## 3 标题栏、菜单与工具栏
 
+![第 11 页截图](images/img-011-050.png)
+
+![第 11 页截图](images/img-011-052.png)
+
+![第 11 页截图](images/img-011-053.png)
+
 ### 3.1 标题栏
 
 显示当前项目/文件等信息。
+
+![第 11 页截图](images/img-011-054.png)
 
 #### 3.1.1 最近代码位置（AutoBookmarks）
 
@@ -105,8 +145,6 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 #### 3.1.2 快速搜索框
 
 用于在 IDE 中快速查找代码/符号（见“快速搜索”章节）。
-
-![第 11 页截图](images/img-011-054.png)
 
 ### 3.2 工具栏
 
@@ -169,6 +207,12 @@ B4X IDE 是 B4A、B4i、B4J、B4R 共用的集成开发环境 (Integrated Develo
 
 常见项（按平台略有差异）：Add New/Existing Module、Build Configurations、Compile to Library (Alt+5)、Libraries Manager、B4J Build Standalone Package 等。
 
+![第 14 页截图](images/img-014-092.png)
+
+![第 14 页截图](images/img-014-090.png)
+
+![第 14 页截图](images/img-014-091.png)
+
 #### 3.5.1 Build Configurations
 
 - **Debug**：调试版本，包含调试信息，输出路径通常为 `Bin/Debug`。
@@ -208,12 +252,6 @@ Build Configurations 中的 `Packager` 标签页提供以下关键属性：
 
 用于管理和浏览已安装的附加库。可查看库版本、来源和依赖关系。
 
-![第 14 页截图](images/img-014-092.png)
-
-![第 14 页截图](images/img-014-090.png)
-
-![第 14 页截图](images/img-014-091.png)
-
 ![第 17 页截图](images/img-017-108.png)
 
 ![第 17 页截图](images/img-017-106.png)
@@ -222,7 +260,19 @@ Build Configurations 中的 `Packager` 标签页提供以下关键属性：
 
 ### 3.6 Tools（工具）菜单
 
+![第 19 页截图](images/img-019-110.png)
+
+![第 19 页截图](images/img-019-112.png)
+
+![第 19 页截图](images/img-019-111.png)
+
+![第 19 页截图](images/img-019-109.png)
+
 #### 3.6.1 IDE Options（IDE 选项）
+
+![第 20 页截图](images/img-020-113.png)
+
+![第 20 页截图](images/img-020-114.png)
 
 ##### 3.6.1.1 Language（语言）
 
@@ -269,10 +319,6 @@ Build Configurations 中的 `Packager` 标签页提供以下关键属性：
 ##### 3.6.1.7 Disable Implicit Auto Completion（禁用隐式自动完成）
 
 关闭编辑器中的隐式自动完成功能。即使未启用 `Auto Complete`（显式自动完成），某些键入行为仍可能受隐式完成影响。勾选此选项可完全禁用此类行为。
-
-![第 20 页截图](images/img-020-113.png)
-
-![第 20 页截图](images/img-020-114.png)
 
 ![第 24 页截图](images/img-024-128.png)
 
@@ -337,6 +383,12 @@ Build Configurations 中的 `Packager` 标签页提供以下关键属性：
 
 ![第 28 页截图](images/img-028-148.png)
 
+![第 29 页截图](images/img-029-152.png)
+
+![第 29 页截图](images/img-029-154.png)
+
+![第 30 页截图](images/img-030-156.png)
+
 #### 3.6.7 SDK Manager（B4A）
 
 打开 Android SDK 管理器，查看和管理已安装的 SDK 版本、平台和工具。可用于下载缺失的平台版本或更新现有 SDK。
@@ -350,6 +402,16 @@ Build Configurations 中的 `Packager` 标签页提供以下关键属性：
 #### 3.6.8 Jetifier / AndroidX（B4A）
 
 自动将旧的 Android 支持库迁移到 AndroidX。勾选后 IDE 会在编译时自动转换，避免兼容性问题。
+
+![第 33 页截图](images/img-033-168.png)
+
+![第 33 页截图](images/img-033-162.png)
+
+![第 33 页截图](images/img-033-163.png)
+
+![第 33 页截图](images/img-033-165.png)
+
+![第 33 页截图](images/img-033-166.png)
 
 #### 3.5.1 添加新模块
 
@@ -372,14 +434,6 @@ Build Configurations 中的 `Packager` 标签页提供以下关键属性：
 #### 3.5.3 B4J Build Standalone Package
 
 B4J 可通过 Build Standalone Package 生成可分发包（配合 Java/JDK/打包工具）。
-
-![第 19 页截图](images/img-019-110.png)
-
-![第 19 页截图](images/img-019-112.png)
-
-![第 19 页截图](images/img-019-111.png)
-
-![第 19 页截图](images/img-019-109.png)
 
 ### 3.6 Tools（工具）菜单
 
@@ -437,6 +491,8 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 ![第 35 页截图](images/img-035-173.png)
 
+![第 36 页截图](images/img-036-176.png)
+
 ### 3.9 右键菜单
 
 代码区和标签页支持上下文菜单。
@@ -444,6 +500,12 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 ![第 37 页截图](images/img-037-177.png)
 
 ### 3.10 编译模式
+
+![第 38 页截图](images/img-038-178.png)
+
+![第 38 页截图](images/img-038-179.png)
+
+![第 38 页截图](images/img-038-180.png)
 
 #### 3.10.1 B4A 和 B4J
 
@@ -455,36 +517,6 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 ![第 40 页截图](images/img-040-182.png)
 
 #### 3.10.3 B4R
-
-![第 11 页截图](images/img-011-050.png)
-
-![第 11 页截图](images/img-011-052.png)
-
-![第 11 页截图](images/img-011-053.png)
-
-![第 29 页截图](images/img-029-152.png)
-
-![第 29 页截图](images/img-029-154.png)
-
-![第 30 页截图](images/img-030-156.png)
-
-![第 33 页截图](images/img-033-168.png)
-
-![第 33 页截图](images/img-033-162.png)
-
-![第 33 页截图](images/img-033-163.png)
-
-![第 33 页截图](images/img-033-165.png)
-
-![第 33 页截图](images/img-033-166.png)
-
-![第 36 页截图](images/img-036-176.png)
-
-![第 38 页截图](images/img-038-178.png)
-
-![第 38 页截图](images/img-038-179.png)
-
-![第 38 页截图](images/img-038-180.png)
 
 ## 4 代码区
 
@@ -511,18 +543,24 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 ### 4.4 代码头部属性
 
+![第 46 页截图](images/img-046-203.png)
+
+![第 46 页截图](images/img-046-204.png)
+
 #### 4.4.1 B4A
 - Project Attributes
 - Activity Attributes
 - Service Attributes
 
+![第 44 页截图](images/img-044-200.png)
+
+![第 44 页截图](images/img-044-201.png)
+
+![第 44 页截图](images/img-044-202.png)
+
 #### 4.4.2 B4i / 4.4.3 B4J / 4.4.4 B4R
 
 不同平台有对应的项目/模块属性。
-
-![第 3 页截图](images/img-003-006.png)
-
-![第 3 页截图](images/img-003-007.png)
 
 ### 4.5 撤销 / 重做
 ### 4.6 折叠子程序
@@ -582,8 +620,6 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 ![第 50 页截图](images/img-050-228.png)
 
 ### 4.12 查找 / 替换
-![第 3 页截图](images/img-003-008.png)
-
 ![第 51 页截图](images/img-051-235.png)
 
 ![第 51 页截图](images/img-051-230.png)
@@ -606,9 +642,9 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 ![第 51 页截图](images/img-051-238.png)
 
-### 4.13 注释与取消注释
-![第 3 页截图](images/img-003-010.png)
+![第 52 页截图](images/img-052-240.png)
 
+### 4.13 注释与取消注释
 ![第 52 页截图](images/img-052-247.png)
 
 ![第 52 页截图](images/img-052-246.png)
@@ -618,6 +654,8 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 ![第 52 页截图](images/img-052-244.png)
 
 ![第 52 页截图](images/img-052-245.png)
+
+![第 53 页截图](images/img-053-249.png)
 
 ### 4.14 书签
 ![第 53 页截图](images/img-053-250.png)
@@ -640,12 +678,28 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 ![第 53 页截图](images/img-053-259.png)
 
+![第 54 页截图](images/img-054-260.png)
+
 ### 4.15 缩进
 ![第 54 页截图](images/img-054-262.png)
 
 ![第 54 页截图](images/img-054-263.png)
 
 ![第 54 页截图](images/img-054-264.png)
+
+![第 55 页截图](images/img-055-269.png)
+
+![第 55 页截图](images/img-055-270.png)
+
+![第 55 页截图](images/img-055-265.png)
+
+![第 55 页截图](images/img-055-271.png)
+
+![第 55 页截图](images/img-055-267.png)
+
+![第 55 页截图](images/img-055-272.png)
+
+![第 55 页截图](images/img-055-268.png)
 
 ### 4.16 自动格式化
 
@@ -669,6 +723,26 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 ![第 57 页截图](images/img-057-281.png)
 
+![第 58 页截图](images/img-058-283.png)
+
+![第 58 页截图](images/img-058-284.png)
+
+![第 59 页截图](images/img-059-285.png)
+
+![第 59 页截图](images/img-059-287.png)
+
+![第 59 页截图](images/img-059-286.png)
+
+![第 60 页截图](images/img-060-288.png)
+
+![第 60 页截图](images/img-060-289.png)
+
+![第 60 页截图](images/img-060-290.png)
+
+![第 60 页截图](images/img-060-291.png)
+
+![第 61 页截图](images/img-061-292.png)
+
 ### 4.18 自动完成（Auto Completion）
 
 输入时显示成员和参数提示，提高编码效率。
@@ -682,6 +756,40 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 ![第 62 页截图](images/img-062-297.png)
 
 ![第 62 页截图](images/img-062-296.png)
+
+![第 63 页截图](images/img-063-303.png)
+
+![第 63 页截图](images/img-063-298.png)
+
+![第 63 页截图](images/img-063-299.png)
+
+![第 63 页截图](images/img-063-300.png)
+
+![第 63 页截图](images/img-063-304.png)
+
+![第 63 页截图](images/img-063-305.png)
+
+![第 63 页截图](images/img-063-302.png)
+
+![第 63 页截图](images/img-063-301.png)
+
+![第 64 页截图](images/img-064-306.png)
+
+![第 64 页截图](images/img-064-307.png)
+
+![第 64 页截图](images/img-064-308.png)
+
+![第 64 页截图](images/img-064-309.png)
+
+![第 64 页截图](images/img-064-310.png)
+
+![第 64 页截图](images/img-064-311.png)
+
+![第 65 页截图](images/img-065-312.png)
+
+![第 65 页截图](images/img-065-313.png)
+
+![第 65 页截图](images/img-065-314.png)
 
 ### 4.19 Goto Identifier
 ![第 66 页截图](images/img-066-315.png)
@@ -699,16 +807,22 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 可在 IDE 内查看对象/方法文档并复制示例。
 
+![第 68 页截图](images/img-068-320.png)
+
+![第 68 页截图](images/img-068-321.png)
+
+![第 69 页截图](images/img-069-322.png)
+
+![第 69 页截图](images/img-069-323.png)
+
+![第 69 页截图](images/img-069-324.png)
+
 #### 4.21.2 Create Type routine
 ![第 70 页截图](images/img-070-325.png)
 
 ![第 70 页截图](images/img-070-326.png)
 
 #### 4.21.3 在 IDE 中跳转到最近位置
-
-![第 68 页截图](images/img-068-320.png)
-
-![第 68 页截图](images/img-068-321.png)
 
 ![第 71 页截图](images/img-071-327.png)
 
@@ -745,8 +859,6 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 点击代码左侧边栏可设置/取消断点。
 
-![第 3 页截图](images/img-003-013.png)
-
 ![第 75 页截图](images/img-075-342.png)
 
 ![第 75 页截图](images/img-075-343.png)
@@ -761,9 +873,19 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 ![第 75 页截图](images/img-075-348.png)
 
-### 4.26 Color Picker（颜色选择器）
-![第 3 页截图](images/img-003-014.png)
+![第 76 页截图](images/img-076-349.png)
 
+![第 76 页截图](images/img-076-350.png)
+
+![第 76 页截图](images/img-076-351.png)
+
+![第 76 页截图](images/img-076-356.png)
+
+![第 76 页截图](images/img-076-357.png)
+
+![第 77 页截图](images/img-077-358.png)
+
+### 4.26 Color Picker（颜色选择器）
 ![第 77 页截图](images/img-077-359.png)
 
 ![第 77 页截图](images/img-077-360.png)
@@ -771,6 +893,8 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 ![第 77 页截图](images/img-077-362.png)
 
 ![第 77 页截图](images/img-077-364.png)
+
+![第 78 页截图](images/img-078-365.png)
 
 ### 4.27 Icon Picker（图标选择器）
 ![第 78 页截图](images/img-078-369.png)
@@ -792,119 +916,9 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 支持 `http(s)://`、`file://`、`ide://` 等链接。
 
-#### 4.29.3 ide://
-
-可用于跳转或运行命令，例如打开其他 IDE/项目。
-
 ![第 80 页截图](images/img-080-375.png)
 
 ![第 80 页截图](images/img-080-376.png)
-
-### 4.30 Ctrl + Click 布局文件名打开 Designer
-
-![第 44 页截图](images/img-044-200.png)
-
-![第 44 页截图](images/img-044-201.png)
-
-![第 44 页截图](images/img-044-202.png)
-
-![第 46 页截图](images/img-046-203.png)
-
-![第 46 页截图](images/img-046-204.png)
-
-![第 52 页截图](images/img-052-240.png)
-
-![第 53 页截图](images/img-053-249.png)
-
-![第 54 页截图](images/img-054-260.png)
-
-![第 55 页截图](images/img-055-269.png)
-
-![第 55 页截图](images/img-055-270.png)
-
-![第 55 页截图](images/img-055-265.png)
-
-![第 55 页截图](images/img-055-271.png)
-
-![第 55 页截图](images/img-055-267.png)
-
-![第 55 页截图](images/img-055-272.png)
-
-![第 55 页截图](images/img-055-268.png)
-
-![第 58 页截图](images/img-058-283.png)
-
-![第 58 页截图](images/img-058-284.png)
-
-![第 59 页截图](images/img-059-285.png)
-
-![第 59 页截图](images/img-059-287.png)
-
-![第 59 页截图](images/img-059-286.png)
-
-![第 60 页截图](images/img-060-288.png)
-
-![第 60 页截图](images/img-060-289.png)
-
-![第 60 页截图](images/img-060-290.png)
-
-![第 60 页截图](images/img-060-291.png)
-
-![第 61 页截图](images/img-061-292.png)
-
-![第 63 页截图](images/img-063-303.png)
-
-![第 63 页截图](images/img-063-298.png)
-
-![第 63 页截图](images/img-063-299.png)
-
-![第 63 页截图](images/img-063-300.png)
-
-![第 63 页截图](images/img-063-304.png)
-
-![第 63 页截图](images/img-063-305.png)
-
-![第 63 页截图](images/img-063-302.png)
-
-![第 63 页截图](images/img-063-301.png)
-
-![第 64 页截图](images/img-064-306.png)
-
-![第 64 页截图](images/img-064-307.png)
-
-![第 64 页截图](images/img-064-308.png)
-
-![第 64 页截图](images/img-064-309.png)
-
-![第 64 页截图](images/img-064-310.png)
-
-![第 64 页截图](images/img-064-311.png)
-
-![第 65 页截图](images/img-065-312.png)
-
-![第 65 页截图](images/img-065-313.png)
-
-![第 65 页截图](images/img-065-314.png)
-
-![第 69 页截图](images/img-069-322.png)
-
-![第 69 页截图](images/img-069-323.png)
-
-![第 69 页截图](images/img-069-324.png)
-
-![第 76 页截图](images/img-076-349.png)
-
-![第 76 页截图](images/img-076-350.png)
-
-![第 76 页截图](images/img-076-351.png)
-
-![第 76 页截图](images/img-076-356.png)
-
-![第 76 页截图](images/img-076-357.png)
-
-![第 77 页截图](images/img-077-358.png)
-
-![第 78 页截图](images/img-078-365.png)
 
 ![第 81 页截图](images/img-081-377.png)
 
@@ -912,22 +926,32 @@ Android Support Library 已迁移到 AndroidX。B4A IDE 会自动处理部分迁
 
 ![第 81 页截图](images/img-081-379.png)
 
+#### 4.29.3 ide://
+
+可用于跳转或运行命令，例如打开其他 IDE/项目。
+
+### 4.30 Ctrl + Click 布局文件名打开 Designer
+
 ![第 83 页截图](images/img-083-380.png)
 
 ## 5 标签页
 
 IDE 下方/侧边包含多个功能标签页。
 
-### 5.1 浮动标签页窗口
-![第 4 页截图](images/img-004-015.png)
+![第 84 页截图](images/img-084-384.png)
 
+![第 84 页截图](images/img-084-381.png)
+
+![第 84 页截图](images/img-084-383.png)
+
+### 5.1 浮动标签页窗口
 ![第 85 页截图](images/img-085-386.png)
 
 ![第 85 页截图](images/img-085-388.png)
 
-### 5.2 Float（浮动）
-![第 4 页截图](images/img-004-016.png)
+![第 86 页截图](images/img-086-390.png)
 
+### 5.2 Float（浮动）
 ![第 86 页截图](images/img-086-392.png)
 
 ![第 86 页截图](images/img-086-393.png)
@@ -940,6 +964,26 @@ IDE 下方/侧边包含多个功能标签页。
 
 ![第 86 页截图](images/img-086-396.png)
 
+![第 87 页截图](images/img-087-398.png)
+
+![第 87 页截图](images/img-087-399.png)
+
+![第 87 页截图](images/img-087-400.png)
+
+![第 87 页截图](images/img-087-401.png)
+
+![第 87 页截图](images/img-087-402.png)
+
+![第 87 页截图](images/img-087-403.png)
+
+![第 88 页截图](images/img-088-404.png)
+
+![第 88 页截图](images/img-088-405.png)
+
+![第 88 页截图](images/img-088-407.png)
+
+![第 89 页截图](images/img-089-408.png)
+
 ### 5.3 Auto Hide（自动隐藏）
 ![第 89 页截图](images/img-089-410.png)
 
@@ -949,9 +993,15 @@ IDE 下方/侧边包含多个功能标签页。
 
 ![第 89 页截图](images/img-089-413.png)
 
-### 5.4 Close（关闭）
+![第 90 页截图](images/img-090-414.png)
 
-![第 4 页截图](images/img-004-017.png)
+![第 90 页截图](images/img-090-415.png)
+
+![第 90 页截图](images/img-090-416.png)
+
+![第 90 页截图](images/img-090-417.png)
+
+### 5.4 Close（关闭）
 
 ![第 91 页截图](images/img-091-419.png)
 
@@ -963,6 +1013,8 @@ IDE 下方/侧边包含多个功能标签页。
 
 ![第 91 页截图](images/img-091-421.png)
 
+![第 92 页截图](images/img-092-423.png)
+
 ### 5.5 Modules（模块）与子程序列表
 
 显示模块、子程序，便于导航。
@@ -970,10 +1022,6 @@ IDE 下方/侧边包含多个功能标签页。
 - 支持模块分组
 - 支持相对/绝对路径链接模块
 - `Ctrl + E` 搜索子程序/模块/行号
-
-![第 4 页截图](images/img-004-018.png)
-
-![第 92 页截图](images/img-092-423.png)
 
 ![第 92 页截图](images/img-092-424.png)
 
@@ -1059,6 +1107,8 @@ IDE 下方/侧边包含多个功能标签页。
 
 ![第 100 页截图](images/img-100-469.png)
 
+![第 101 页截图](images/img-101-471.png)
+
 ### 5.6 Files Manager（文件管理器，B4A/B4i/B4J）
 
 用于管理项目 Files 文件夹中的资源。
@@ -1067,10 +1117,6 @@ IDE 下方/侧边包含多个功能标签页。
 - 同步文件
 - 过滤文件
 - 配置外部编辑器
-
-![第 4 页截图](images/img-004-019.png)
-
-![第 101 页截图](images/img-101-471.png)
 
 ![第 101 页截图](images/img-101-472.png)
 
@@ -1126,9 +1172,25 @@ IDE 下方/侧边包含多个功能标签页。
 
 ![第 106 页截图](images/img-106-500.png)
 
+![第 107 页截图](images/img-107-501.png)
+
 ### 5.7 Logs（日志）
 
 显示编译和运行日志。
+
+![第 107 页截图](images/img-107-502.png)
+
+![第 107 页截图](images/img-107-510.png)
+
+![第 107 页截图](images/img-107-503.png)
+
+![第 107 页截图](images/img-107-504.png)
+
+![第 107 页截图](images/img-107-507.png)
+
+![第 107 页截图](images/img-107-508.png)
+
+![第 107 页截图](images/img-107-509.png)
 
 #### 5.7.1 Jump to …
 可从日志跳转到代码位置。
@@ -1149,33 +1211,6 @@ IDE 下方/侧边包含多个功能标签页。
 
 #### 5.7.2 编译警告
 
-##### 5.7.2.1 忽略警告
-![第 110 页截图](images/img-110-522.png)
-
-![第 110 页截图](images/img-110-523.png)
-
-##### 5.7.2.2 警告列表
-
-![第 4 页截图](images/img-004-020.png)
-
-![第 107 页截图](images/img-107-501.png)
-
-![第 107 页截图](images/img-107-502.png)
-
-![第 107 页截图](images/img-107-510.png)
-
-![第 107 页截图](images/img-107-503.png)
-
-![第 107 页截图](images/img-107-504.png)
-
-![第 107 页截图](images/img-107-507.png)
-
-![第 107 页截图](images/img-107-508.png)
-
-![第 107 页截图](images/img-107-509.png)
-
-![第 115 页截图](images/img-115-524.png)
-
 ![第 109 页截图](images/img-109-518.png)
 
 ![第 109 页截图](images/img-109-519.png)
@@ -1183,6 +1218,17 @@ IDE 下方/侧边包含多个功能标签页。
 ![第 109 页截图](images/img-109-520.png)
 
 ![第 109 页截图](images/img-109-521.png)
+
+##### 5.7.2.1 忽略警告
+![第 110 页截图](images/img-110-522.png)
+
+![第 110 页截图](images/img-110-523.png)
+
+##### 5.7.2.2 警告列表
+
+![第 115 页截图](images/img-115-524.png)
+
+![第 118 页截图](images/img-118-526.png)
 
 ### 5.8 Libraries Manager（库管理器）
 
@@ -1192,10 +1238,6 @@ IDE 下方/侧边包含多个功能标签页。
 - 查看在线版本号
 - 过滤
 - 右键菜单
-
-![第 4 页截图](images/img-004-021.png)
-
-![第 118 页截图](images/img-118-526.png)
 
 ![第 118 页截图](images/img-118-527.png)
 
@@ -1225,13 +1267,11 @@ IDE 下方/侧边包含多个功能标签页。
 
 ![第 123 页截图](images/img-123-540.png)
 
+![第 124 页截图](images/img-124-541.png)
+
 ### 5.9 Quick Search（快速搜索）
 
 全局快速搜索代码内容。
-
-![第 4 页截图](images/img-004-022.png)
-
-![第 124 页截图](images/img-124-541.png)
 
 ![第 124 页截图](images/img-124-542.png)
 
@@ -1267,47 +1307,11 @@ IDE 下方/侧边包含多个功能标签页。
 
 ![第 125 页截图](images/img-125-558.png)
 
+![第 126 页截图](images/img-126-563.png)
+
 ### 5.10 Find All References（F7）
 
 查找变量/子程序/类型等引用位置。
-
-![第 84 页截图](images/img-084-384.png)
-
-![第 84 页截图](images/img-084-381.png)
-
-![第 84 页截图](images/img-084-383.png)
-
-![第 86 页截图](images/img-086-390.png)
-
-![第 87 页截图](images/img-087-398.png)
-
-![第 87 页截图](images/img-087-399.png)
-
-![第 87 页截图](images/img-087-400.png)
-
-![第 87 页截图](images/img-087-401.png)
-
-![第 87 页截图](images/img-087-402.png)
-
-![第 87 页截图](images/img-087-403.png)
-
-![第 88 页截图](images/img-088-404.png)
-
-![第 88 页截图](images/img-088-405.png)
-
-![第 88 页截图](images/img-088-407.png)
-
-![第 89 页截图](images/img-089-408.png)
-
-![第 90 页截图](images/img-090-414.png)
-
-![第 90 页截图](images/img-090-415.png)
-
-![第 90 页截图](images/img-090-416.png)
-
-![第 90 页截图](images/img-090-417.png)
-
-![第 126 页截图](images/img-126-563.png)
 
 ![第 126 页截图](images/img-126-565.png)
 
@@ -1319,6 +1323,8 @@ IDE 下方/侧边包含多个功能标签页。
 
 ## 6 直接从 IDE 打开布局文件
 
+![第 127 页截图](images/img-127-569.png)
+
 ### 6.1 在代码中直接打开
 
 Ctrl + 点击布局文件名。
@@ -1329,11 +1335,7 @@ Ctrl + 点击布局文件名。
 
 双击或通过上下文菜单打开。
 
-![第 4 页截图](images/img-004-023.png)
-
 ![第 127 页截图](images/img-127-571.png)
-
-![第 127 页截图](images/img-127-569.png)
 
 ## 7 IDE 导航
 
@@ -1380,6 +1382,8 @@ Ctrl + 点击布局文件名。
 
 ### 8.1 B4A、B4i、B4J
 
+![第 132 页截图](images/img-132-588.png)
+
 #### 8.1.1 Debug 模式
 
 使用 Debug 编译/运行，在断点处暂停并检查变量。
@@ -1393,8 +1397,6 @@ Ctrl + 点击布局文件名。
 - Stop
 - Restart（F11）
 
-![第 5 页截图](images/img-005-024.png)
-
 ![第 133 页截图](images/img-133-589.png)
 
 ![第 133 页截图](images/img-133-590.png)
@@ -1404,6 +1406,24 @@ Ctrl + 点击布局文件名。
 ![第 133 页截图](images/img-133-593.png)
 
 ![第 133 页截图](images/img-133-594.png)
+
+![第 134 页截图](images/img-134-601.png)
+
+![第 134 页截图](images/img-134-605.png)
+
+![第 134 页截图](images/img-134-607.png)
+
+![第 134 页截图](images/img-134-608.png)
+
+![第 135 页截图](images/img-135-610.png)
+
+![第 135 页截图](images/img-135-615.png)
+
+![第 135 页截图](images/img-135-621.png)
+
+![第 136 页截图](images/img-136-622.png)
+
+![第 136 页截图](images/img-136-624.png)
 
 #### 8.1.2 Debug 窗口
 
@@ -1430,6 +1450,32 @@ Ctrl + 点击布局文件名。
 
 ![第 137 页截图](images/img-137-633.png)
 
+![第 138 页截图](images/img-138-634.png)
+
+![第 138 页截图](images/img-138-640.png)
+
+![第 138 页截图](images/img-138-639.png)
+
+![第 138 页截图](images/img-138-635.png)
+
+![第 138 页截图](images/img-138-637.png)
+
+![第 138 页截图](images/img-138-638.png)
+
+![第 138 页截图](images/img-138-636.png)
+
+![第 139 页截图](images/img-139-644.png)
+
+![第 139 页截图](images/img-139-641.png)
+
+![第 139 页截图](images/img-139-643.png)
+
+![第 139 页截图](images/img-139-642.png)
+
+![第 139 页截图](images/img-139-645.png)
+
+![第 139 页截图](images/img-139-646.png)
+
 #### 8.1.3 断点
 
 在代码行左侧点击设置/取消断点；程序运行到断点会暂停，可配合单步执行观察流程。
@@ -1443,6 +1489,22 @@ Ctrl + 点击布局文件名。
 ![第 140 页截图](images/img-140-652.png)
 
 ![第 140 页截图](images/img-140-651.png)
+
+![第 141 页截图](images/img-141-661.png)
+
+![第 141 页截图](images/img-141-658.png)
+
+![第 141 页截图](images/img-141-662.png)
+
+![第 141 页截图](images/img-141-653.png)
+
+![第 141 页截图](images/img-141-659.png)
+
+![第 141 页截图](images/img-141-654.png)
+
+![第 141 页截图](images/img-141-663.png)
+
+![第 141 页截图](images/img-141-660.png)
 
 #### 8.1.4 使用日志
 
@@ -1488,68 +1550,6 @@ Log("value = " & value)
 
 旧版调试模式（兼容场景）。
 
-![第 132 页截图](images/img-132-588.png)
-
-![第 134 页截图](images/img-134-601.png)
-
-![第 134 页截图](images/img-134-605.png)
-
-![第 134 页截图](images/img-134-607.png)
-
-![第 134 页截图](images/img-134-608.png)
-
-![第 135 页截图](images/img-135-610.png)
-
-![第 135 页截图](images/img-135-615.png)
-
-![第 135 页截图](images/img-135-621.png)
-
-![第 136 页截图](images/img-136-622.png)
-
-![第 136 页截图](images/img-136-624.png)
-
-![第 138 页截图](images/img-138-634.png)
-
-![第 138 页截图](images/img-138-640.png)
-
-![第 138 页截图](images/img-138-639.png)
-
-![第 138 页截图](images/img-138-635.png)
-
-![第 138 页截图](images/img-138-637.png)
-
-![第 138 页截图](images/img-138-638.png)
-
-![第 138 页截图](images/img-138-636.png)
-
-![第 139 页截图](images/img-139-644.png)
-
-![第 139 页截图](images/img-139-641.png)
-
-![第 139 页截图](images/img-139-643.png)
-
-![第 139 页截图](images/img-139-642.png)
-
-![第 139 页截图](images/img-139-645.png)
-
-![第 139 页截图](images/img-139-646.png)
-
-![第 141 页截图](images/img-141-661.png)
-
-![第 141 页截图](images/img-141-658.png)
-
-![第 141 页截图](images/img-141-662.png)
-
-![第 141 页截图](images/img-141-653.png)
-
-![第 141 页截图](images/img-141-659.png)
-
-![第 141 页截图](images/img-141-654.png)
-
-![第 141 页截图](images/img-141-663.png)
-
-![第 141 页截图](images/img-141-660.png)
-
 ![第 144 页截图](images/img-144-679.png)
 
 ![第 144 页截图](images/img-144-680.png)
@@ -1559,6 +1559,5 @@ Log("value = " & value)
 ### 8.2 调试 B4R
 
 B4R 支持板载调试流程（按板卡和配置）。示例可参考 TrafficLight 项目。
-
 
 ![第 145 页截图](images/img-145-682.png)

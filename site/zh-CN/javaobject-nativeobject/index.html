@@ -170,6 +170,8 @@ B4A 和 B4J 使用相同的库。</p>
    <span class="tok-k">Return</span> <span class="tok-k">True</span>
 <span class="tok-k">End Sub</span></code></pre>
 <p>Android 文档：View.OnTouchListener、MotionEvent。</p>
+<p><img alt="Android 文档搜索" decoding="async" loading="lazy" src="images/img-008-008.png"/></p>
+<p><img alt="搜索 ellipsize" decoding="async" loading="lazy" src="images/img-008-009.png"/></p>
 <h4 id="sec-3-1-2-createeventfromui"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-2-createeventfromui">#</a>3.1.2 CreateEventFromUI</h4>
 <p><code>CreateEventFromUI (Interface As String, EventName As String, ReturnValue As Object)</code></p>
 <p>与 <code>CreateEvent</code> 类似。事件将被发送到消息队列，然后再处理（类似于 <code>CallSubDelayed</code>）。</p>
@@ -223,6 +225,7 @@ joLabel1.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setPadding"</
 <p><img alt="RunMethod 文档示例" decoding="async" loading="lazy" src="images/img-011-011.png"/>
 Android 文档：View。
 不要害怕！这是一个很大的章节！要查看 padding 方法，需要向下滚动很深。</p>
+<p><img alt="setEllipsize 文档" decoding="async" loading="lazy" src="images/img-011-010.png"/></p>
 <h4 id="sec-3-1-11-runmethodjo"><a aria-hidden="true" class="heading-anchor" href="#sec-3-1-11-runmethodjo">#</a>3.1.11 RunMethodJO</h4>
 <p><code>RunMethodJO (MethodName As String, Params As Object())</code></p>
 <p>与 <code>RunMethod</code> 类似，但返回 <code>JavaObject</code> 而不是 <code>Object</code>。</p>
@@ -232,16 +235,13 @@ Android 文档：View。
 <h3 id="sec-3-2-如何使用"><a aria-hidden="true" class="heading-anchor" href="#sec-3-2-如何使用">#</a>3.2 如何使用</h3>
 <p>下面以给 View 添加 <code>Ellipsize</code> 属性为例。该属性在 B4A 中已实现，但 <code>MARQUEE</code> 模式（允许在 TextView 中滚动文本）未直接暴露。</p>
 <p>首先，需要查看 Android 文档。</p>
-<p><img alt="Android 文档搜索" decoding="async" loading="lazy" src="images/img-008-008.png"/></p>
 <p>在右上角的搜索框中输入 <code>ellipsize</code>。</p>
-<p><img alt="搜索 ellipsize" decoding="async" loading="lazy" src="images/img-008-009.png"/></p>
 <p>第一个搜索结果：</p>
 <p>点击 <code>TextView</code> 链接。</p>
 <p><img alt="Android 文档（Ellipsize）" decoding="async" loading="lazy" src="images/img-013-012.png"/>
 在 <code>Public methods</code>（公共方法）下可以找到该类的所有公共方法。</p>
 <p>这是一个很大的章节！</p>
 <p>向下滚动，直到找到 <code>setEllipsize</code>。</p>
-<p><img alt="setEllipsize 文档" decoding="async" loading="lazy" src="images/img-011-010.png"/></p>
 <p><img alt="setEllipsize 说明" decoding="async" loading="lazy" src="images/img-013-014.png"/>
 从文档中可以看到，需要设置 <code>setSingleLine</code>，并且必须添加一个参数。点击 <code>TextUtils.TruncateAt</code> 可以看到可用参数。</p>
 <p><img alt="TextUtils.TruncateAt" decoding="async" loading="lazy" src="images/img-013-015.png"/></p>
@@ -516,7 +516,6 @@ jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setEllipsize"</sp
     <span class="tok-k">Dim</span> jo = <span class="tok-t">TextView</span> <span class="tok-k">As</span> JavaObject
     jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setSingleLine"</span>, <span class="tok-t">Array</span> <span class="tok-k">As</span> <span class="tok-t">Object</span>(SingleLine))
 <span class="tok-k">End Sub</span></code></pre>
-<p><img alt="setLines 示例" decoding="async" loading="lazy" src="images/img-023-023.png"/></p>
 <h5 id="sec-3-3-5-4-setlines"><a aria-hidden="true" class="heading-anchor" href="#sec-3-3-5-4-setlines">#</a>3.3.5.4 setLines</h5>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-c">'Limits the line number to the given value</span>
 <span class="tok-k">Sub</span> <span class="tok-f">setLines</span>(<span class="tok-t">TextView</span> <span class="tok-k">As</span> <span class="tok-t">Label</span>, LineNumber <span class="tok-k">As</span> <span class="tok-t">Int</span>)
@@ -546,7 +545,7 @@ jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setHorizontallySc
     <span class="tok-k">Dim</span> jo = lbl <span class="tok-k">As</span> JavaObject
     jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setShadowLayer"</span>, <span class="tok-t">Array</span>(Radius, dx, dy , Color))
 <span class="tok-k">End Sub</span></code></pre>
-<p><img alt="B4J JavaObject" decoding="async" loading="lazy" src="images/img-024-024.png"/></p>
+<p><img alt="setLines 示例" decoding="async" loading="lazy" src="images/img-023-023.png"/></p>
 <h2 id="sec-4-b4j-javaobject"><a aria-hidden="true" class="heading-anchor" href="#sec-4-b4j-javaobject">#</a>4 B4J JavaObject</h2>
 <h3 id="sec-4-1-b4j-javaobject-方法"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-b4j-javaobject-方法">#</a>4.1 B4J JavaObject 方法</h3>
 <h4 id="sec-4-1-1-createevent"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-1-createevent">#</a>4.1.1 CreateEvent</h4>
@@ -558,6 +557,8 @@ jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setHorizontallySc
 <li><code>DefaultReturnValue</code>：如果事件子程序未返回值，则返回该默认值。</li>
 </ul>
 <p>（用法与 B4A 类似；请参考对应平台的 Java/Android 文档与事件签名。）</p>
+<p><img alt="B4J JavaObject" decoding="async" loading="lazy" src="images/img-024-024.png"/></p>
+<p><img alt="Java 文档" decoding="async" loading="lazy" src="images/img-025-025.png"/></p>
 <h4 id="sec-4-1-2-createeventfromui"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-2-createeventfromui">#</a>4.1.2 CreateEventFromUI</h4>
 <p><code>CreateEventFromUI (Interface As String, EventName As String, ReturnValue As Object)</code></p>
 <p>与 <code>CreateEvent</code> 类似。事件将被发送到消息队列，然后再处理（类似于 <code>CallSubDelayed</code>）。</p>
@@ -577,11 +578,12 @@ jobj.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setHorizontallySc
 <p>返回 <code>Boolean</code>。</p>
 <h4 id="sec-4-1-10-runmethod"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-10-runmethod">#</a>4.1.10 RunMethod</h4>
 <p><code>RunMethod (MethodName As String, Params As Object())</code> — 运行指定方法并返回结果。</p>
+<p><img alt="B4i NativeObject" decoding="async" loading="lazy" src="images/img-028-026.png"/></p>
+<p><img alt="NativeObject 示例" decoding="async" loading="lazy" src="images/img-028-027.png"/></p>
 <h4 id="sec-4-1-11-runmethodjo"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-11-runmethodjo">#</a>4.1.11 RunMethodJO</h4>
 <p><code>RunMethodJO (MethodName As String, Params As Object())</code> — 与 <code>RunMethod</code> 类似，但返回 <code>JavaObject</code>。</p>
 <h4 id="sec-4-1-12-setfield"><a aria-hidden="true" class="heading-anchor" href="#sec-4-1-12-setfield">#</a>4.1.12 SetField</h4>
 <p><code>SetField (FieldName As String, Value As Object)</code> — 设置指定字段的值。</p>
-<p><img alt="Java 文档" decoding="async" loading="lazy" src="images/img-025-025.png"/></p>
 <h3 id="sec-4-2-如何使用"><a aria-hidden="true" class="heading-anchor" href="#sec-4-2-如何使用">#</a>4.2 如何使用</h3>
 <p>你需要查看 Java 文档。</p>
 <p>在左上角可以找到所有包 (Packages)，其下方是所有类 (Classes)。</p>
@@ -625,7 +627,6 @@ jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTextAlignment"</
 <li><a href="https://www.b4x.com/android/forum/threads/googlemapsdemo.91906/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/googlemapsdemo.91906/#content</a></li>
 <li><a href="https://www.b4x.com/android/forum/threads/class-googlemapsextra.56871/#content" rel="noopener" target="_blank">https://www.b4x.com/android/forum/threads/class-googlemapsextra.56871/#content</a></li>
 </ul>
-<p><img alt="B4i NativeObject" decoding="async" loading="lazy" src="images/img-028-026.png"/></p>
 <h2 id="sec-5-b4i-nativeobject"><a aria-hidden="true" class="heading-anchor" href="#sec-5-b4i-nativeobject">#</a>5 B4i NativeObject</h2>
 <h3 id="sec-5-1-b4i-nativeobject-方法"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-b4i-nativeobject-方法">#</a>5.1 B4i NativeObject 方法</h3>
 <h4 id="sec-5-1-1-arrayfromedgeinsets"><a aria-hidden="true" class="heading-anchor" href="#sec-5-1-1-arrayfromedgeinsets">#</a>5.1.1 ArrayFromEdgeInsets</h4>
@@ -680,7 +681,6 @@ jo.<span class="tok-f">RunMethod</span>(<span class="tok-s">"setTextAlignment"</
 <p><code>UIColorToColor (UIColor As Object)</code> — 将 <code>UIColor</code> 转换为 B4i 颜色。返回 <code>Int</code>。</p>
 <h3 id="sec-5-2-如何使用"><a aria-hidden="true" class="heading-anchor" href="#sec-5-2-如何使用">#</a>5.2 如何使用</h3>
 <p>与 JavaObject 类似，NativeObject 用于访问 B4i 中未直接暴露的 iOS 原生 API。你需要查阅 Apple/iOS 文档，了解目标类、方法和属性名称，然后通过 <code>RunMethod</code>、<code>GetField</code>、<code>SetField</code> 等进行调用。</p>
-<p><img alt="NativeObject 示例" decoding="async" loading="lazy" src="images/img-028-027.png"/></p>
 <h3 id="sec-5-3-b4i-示例"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-b4i-示例">#</a>5.3 B4i 示例</h3>
 <h4 id="sec-5-3-1-设置按钮文本颜色"><a aria-hidden="true" class="heading-anchor" href="#sec-5-3-1-设置按钮文本颜色">#</a>5.3.1 设置按钮文本颜色</h4>
 <pre class="code-pre"><code class="language-b4x"><span class="tok-k">Private</span> <span class="tok-k">Sub</span> <span class="tok-f">SetButtonTextColor</span>(btn <span class="tok-k">As</span> <span class="tok-t">Button</span>, State <span class="tok-k">As</span> <span class="tok-t">Int</span>, Color <span class="tok-k">As</span> <span class="tok-t">Int</span>)

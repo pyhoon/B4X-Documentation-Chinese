@@ -33,7 +33,6 @@ ANDROID | IOS | WINDOWS | MAC | LINUX | ARDUINO | RASPBERRY PI | ESP8266 | 以�
 
 ![B4A](images/img-005-004.png) ![B4i](images/img-005-005.png) ![B4J](images/img-005-006.png) ![B4R](images/img-005-007.png)
 
-
 - **B4A** — Android
 
   B4A 是一款 100% 免费的 Android 应用开发工具，包含快速开发任何类型 Android 应用所需的全部功能。
@@ -135,6 +134,10 @@ End Sub
 
 Android 文档：View.OnTouchListener、MotionEvent。
 
+![Android 文档搜索](images/img-008-008.png)
+
+![搜索 ellipsize](images/img-008-009.png)
+
 #### 3.1.2 CreateEventFromUI
 
 `CreateEventFromUI (Interface As String, EventName As String, ReturnValue As Object)`
@@ -216,10 +219,11 @@ Log("Label1 Bottom padding = " & joLabel1.RunMethod("getPaddingBottom", Null))
 joLabel1.RunMethod("setPadding", Array As Object(10dip, 10dip, 10dip, 10dip))
 ```
 
-
 ![RunMethod 文档示例](images/img-011-011.png)
 Android 文档：View。
 不要害怕！这是一个很大的章节！要查看 padding 方法，需要向下滚动很深。
+
+![setEllipsize 文档](images/img-011-010.png)
 
 #### 3.1.11 RunMethodJO
 
@@ -239,16 +243,11 @@ Android 文档：View。
 
 首先，需要查看 Android 文档。
 
-![Android 文档搜索](images/img-008-008.png)
-
 在右上角的搜索框中输入 `ellipsize`。
-
-![搜索 ellipsize](images/img-008-009.png)
 
 第一个搜索结果：
 
 点击 `TextView` 链接。
-
 
 ![Android 文档（Ellipsize）](images/img-013-012.png)
 在 `Public methods`（公共方法）下可以找到该类的所有公共方法。
@@ -257,12 +256,8 @@ Android 文档：View。
 
 向下滚动，直到找到 `setEllipsize`。
 
-![setEllipsize 文档](images/img-011-010.png)
-
-
 ![setEllipsize 说明](images/img-013-014.png)
 从文档中可以看到，需要设置 `setSingleLine`，并且必须添加一个参数。点击 `TextUtils.TruncateAt` 可以看到可用参数。
-
 
 ![TextUtils.TruncateAt](images/img-013-015.png)
 
@@ -680,8 +675,6 @@ Sub setSingleLine(TextView As Label, SingleLine As Boolean)
 End Sub
 ```
 
-
-![setLines 示例](images/img-023-023.png)
 ##### 3.3.5.4 setLines
 
 ```b4x
@@ -727,8 +720,8 @@ Sub setShadowLayer(lbl As View, Radius As Float, dx As Float, dy As Float, Color
 End Sub
 ```
 
+![setLines 示例](images/img-023-023.png)
 
-![B4J JavaObject](images/img-024-024.png)
 ## 4 B4J JavaObject
 
 ### 4.1 B4J JavaObject 方法
@@ -744,6 +737,10 @@ End Sub
 - `DefaultReturnValue`：如果事件子程序未返回值，则返回该默认值。
 
 （用法与 B4A 类似；请参考对应平台的 Java/Android 文档与事件签名。）
+
+![B4J JavaObject](images/img-024-024.png)
+
+![Java 文档](images/img-025-025.png)
 
 #### 4.1.2 CreateEventFromUI
 
@@ -783,6 +780,10 @@ End Sub
 
 `RunMethod (MethodName As String, Params As Object())` — 运行指定方法并返回结果。
 
+![B4i NativeObject](images/img-028-026.png)
+
+![NativeObject 示例](images/img-028-027.png)
+
 #### 4.1.11 RunMethodJO
 
 `RunMethodJO (MethodName As String, Params As Object())` — 与 `RunMethod` 类似，但返回 `JavaObject`。
@@ -791,8 +792,6 @@ End Sub
 
 `SetField (FieldName As String, Value As Object)` — 设置指定字段的值。
 
-
-![Java 文档](images/img-025-025.png)
 ### 4.2 如何使用
 
 你需要查看 Java 文档。
@@ -861,8 +860,6 @@ GoogleMaps 库基于开源项目 GMapsFX。
 - <https://www.b4x.com/android/forum/threads/googlemapsdemo.91906/#content>
 - <https://www.b4x.com/android/forum/threads/class-googlemapsextra.56871/#content>
 
-
-![B4i NativeObject](images/img-028-026.png)
 ## 5 B4i NativeObject
 
 ### 5.1 B4i NativeObject 方法
@@ -971,8 +968,6 @@ GoogleMaps 库基于开源项目 GMapsFX。
 
 与 JavaObject 类似，NativeObject 用于访问 B4i 中未直接暴露的 iOS 原生 API。你需要查阅 Apple/iOS 文档，了解目标类、方法和属性名称，然后通过 `RunMethod`、`GetField`、`SetField` 等进行调用。
 
-
-![NativeObject 示例](images/img-028-027.png)
 ### 5.3 B4i 示例
 
 #### 5.3.1 设置按钮文本颜色
